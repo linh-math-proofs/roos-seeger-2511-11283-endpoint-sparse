@@ -1,0 +1,146 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{microtype}
+\usepackage{mathrsfs}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.5pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{5pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{5pt plus 2pt minus 2pt}%
+}
+\usepackage{enumitem}
+\setlist[itemize,enumerate]{leftmargin=1.4em, topsep=1.5pt, itemsep=1.2pt, parsep=0pt}
+\usepackage{titlesec}
+\titlespacing*{\section}{0pt}{5.5pt}{2.5pt}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\RH}{\mathrm{RH}}
+\newcommand{\M}{\mathcal{M}}
+\newcommand{\E}{\mathcal{E}}
+\newcommand{\D}{\mathscr{D}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cQ}{\mathcal{Q}}
+\newcommand{\fQ}{\mathfrak{Q}}
+\newcommand{\fS}{\mathfrak{S}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\avg}[2]{\langle #1 \rangle_{#2}}
+\newcommand{\Mlac}{\mathcal{M}_{\mathrm{lac}}}
+
+\begin{document}
+
+\begin{center}
+{\Large\bfseries Endpoint Sparse Domination on Critical Boundary Edges\\[2pt] for Spherical Maximal Operators}\\[4pt]
+{\normalsize Specialist Overview \quad$\cdot$\quad Linh V. H. Le}
+\end{center}
+\vspace{1pt}
+\hrule
+\vspace{3pt}
+
+\section*{1. Sharpest Result}
+
+Let $d \ge 2$ and let $\M f(x) := \sup_{t > 0} |f * \sigma_t(x)|$ be the full Euclidean spherical maximal operator on $\R^d$. We resolve affirmatively \textbf{Problem~4.3(i)} of Roos and Seeger (\texttt{arXiv:2511.11283}, \S 4) in every dimension $d \ge 2$, upgraded directly to Lacey's finite single-lattice $m$-sparse forms: for every $(\frac{1}{r}, \frac{1}{s})$ on either open critical boundary edge $(P_1 P_4)$ or $(P_4 P_3)$ of Lacey's quadrangle
+\[
+P_1 = (0, 1), \quad P_2 = \Bigl(\frac{d-1}{d}, \frac{1}{d}\Bigr), \quad P_3 = \Bigl(\frac{d-1}{d}, \frac{d-1}{d}\Bigr), \quad P_4 = \Bigl(\frac{d^2-d}{d^2+1}, \frac{d^2-d+2}{d^2+1}\Bigr),
+\]
+there exist a shifted dyadic lattice $\D^{(\omega)} \subset \fQ$, a finite $\frac{1}{2}$-sparse collection $\fS \subset \D^{(\omega)}$, and \emph{pairwise disjoint} measurable subsets $F_Q \subseteq Q$ such that
+\begin{equation*}
+\boxed{\;
+\Bigl|\int_{\R^d} (\M f)(x)\,g(x)\,dx\Bigr|
+\;\le\; C(d, r, s) \sum_{Q \in \fS} |Q|\,\avg{|f|}{Q, r}\,\avg{|g|\one_{F_Q}}{Q, s}
+\;\le\; C(d, r, s)\,\Lambda^*_{r, s}(f, g).\;}
+\end{equation*}
+The proof uses only single-scale wave estimates and recovers Stein ($d \ge 3$) and Bourgain ($d = 2$) as unweighted corollaries. Pushing the same engine to the boundary vertices, weighted theory, fractal dilation sets, and Fourier-free limitations yields four further results:
+\begin{itemize}
+\item \textbf{Critical corners $P_4$ and $P_3$:} At $P_4 = (\frac{1}{r_4}, \frac{1}{s_4})$, $\M \in \Sp_m(\Phi_{r_4, \theta\kappa r_4}, \Phi_{s_4, (1-\theta)\kappa s_4})$ holds for all $\kappa > \kappa_*(d)$ ($\le \frac{1}{3}$), along with \emph{both} one-sided log-free mixed Lorentz bounds: $\Sp_m(L^{r_4}, L^{s_4, 1})$ and (without Lee--Zhao \texttt{arXiv:2610.27803}) $\Sp_m(\one_F, L^{s_4})$ and hence $\Sp_1(L^{r_4, 1}, L^{s_4})$. At $P_3$ ($d \ge 3$, $p_3 = \frac{d}{d-1}$), $\M \in \Sp_1(L^{p_3, 1}, L^{p_3, 1})$ with sharp Orlicz threshold $\eta_1, \eta_2 > \frac{1}{d-1}$ (refuted for $0 \le \eta_1 \le \frac{1}{d-1}$).
+\item \textbf{Sharp weighted theory without BFP:} Disjointness of $\{F_Q\}$ gives, on $(P_1 P_4) \cup (P_4 P_3)$ for all $p \in (r, s')$, $w \in A_{p/r} \cap \RH_{(s'/p)'}$, and $u := w^{-1/(p/r - 1)}$,
+\[
+\|\M f\|_{L^p(w)} \lesssim_{d, r, s} \Bigl(\frac{p}{p-r}\Bigr)^{\frac{1}{r}}\Bigl([w]_{A_{p/r}}\,[w]_{\RH_{(s'/p)'}}\,[u]_{A_\infty}\Bigr)^{\frac{1}{p}}\|f\|_{L^p(w)},
+\]
+with zero $(s'-p)^{-1}$ blow-up, exact $\upsilon_{\RH} = 1/p$, sharp weight-class optimality (Lacey 2019, \S\S 7.2--7.3), and lowered-$A_\infty$ endpoint weak-type bounds at $p = r$, $P_4$, and $P_3$.
+\item \textbf{Fractal quadrilaterals $\cP_{\mathrm{sp}}(\mu, \alpha)$:} Under $\M^\mu_{\mathrm{unif}}(\E), \mathcal{A}^\alpha_{\mathrm{unif}}(\E) < \infty$, $\M_\E \in \Sp_m(r, s)$ holds on all three open critical edges $(P_1, P_4(\alpha))$, $(P_4(\alpha), P_3(\mu))$, and $(P_3(\mu), P_2(\mu))$ ($\mu < 1$, recovering Seeger--Wainger--Wright 1995), plus log-free Lorentz and sub-unit log Orlicz bounds at $P_3(0)$, $P_3(\mu)$, and $P_4(\alpha)$.
+\item \textbf{Fourier-free obstruction:} A scale-invariant positive linear operator obeys $\overline{Q_1 Q_2 Q_3 Q_4}$, global $L^p$ ($p > \frac{d}{d-1}$), and interior $\Sp(r, s)$, yet fails $\Sp(r, s)$ throughout $(P_1 P_4) \cup \{P_4\} \cup (P_4 P_3)$, settling Beltran--Roos--Seeger (2024, Remark~(iii) after Theorem~1.3) negatively at $\varepsilon = 0$.
+\end{itemize}
+
+\section*{2. Prior Barrier and Key New Mechanism}
+
+Two distinct barriers blocked endpoint sparse domination for the full operator $\M$:
+\begin{enumerate}
+\item \emph{Vanishing continuity modulus:} Lacey (2019) and Beltran--Roos--Seeger (2024) require single-scale frequency gain $2^{-\varepsilon m}$ ($\varepsilon > 0$), which vanishes on $(P_1 P_4)$ and $(P_4 P_3)$.
+\item \emph{Diagonal local-smoothing obstruction:} Hu and Zhou (\texttt{arXiv:2611.25511}) proved $\Mlac$ via a single-function tree with a diagonal $L^p \to L^p$ tail; for $\M$ this would require $\varepsilon = 0$ diagonal local smoothing down to $p = 2d/(d - 1)$ (false at the endpoint and open in low dimensions).
+\end{enumerate}
+
+\begin{center}
+\vspace{-4pt}
+\begin{tikzpicture}[>=Stealth, font=\small]
+\begin{scope}[scale=3.15]
+  \draw[->] (0,0) -- (1.08,0) node[right] {$\frac{1}{r}$};
+  \draw[->] (0,0) -- (0,1.08) node[above] {$\frac{1}{s}$};
+  \draw[thin, gray!50, dashed] (0,1) -- (1,0);
+  \draw[thin, gray!35] (1,0) -- (1,1) -- (0,1);
+
+  \coordinate (P1) at (0,1);
+  \coordinate (P2) at (0.6667, 0.3333);
+  \coordinate (P3) at (0.6667, 0.6667);
+  \coordinate (P4) at (0.6, 0.8);
+  \coordinate (P30) at (0.75, 0.75);
+  \coordinate (P20) at (1, 0);
+
+  \fill[blue!6] (P1) -- (P30) -- (P20) -- cycle;
+  \draw[blue!65!black, densely dashed, line width=0.8pt] (P1) -- (P30) -- (P20);
+  \fill[green!12!gray!16] (P1) -- (P4) -- (P3) -- (P2) -- cycle;
+
+  \draw[green!55!black, line width=1.7pt] (P1) -- (P4);
+  \draw[green!55!black, line width=1.7pt] (P4) -- (P3);
+  \draw[red!75!black, dashed, line width=1.4pt] (P2) -- (P3);
+
+  \fill[black] (P1) circle (0.015) node[left, font=\scriptsize] {$P_1$};
+  \fill[black] (P2) circle (0.015) node[below left, font=\scriptsize] {$P_2$};
+  \fill[red!75!black] (P3) circle (0.017) node[left, font=\scriptsize, xshift=-2pt, yshift=1pt] {$P_3$};
+  \fill[orange!85!black] (P4) circle (0.018) node[above, font=\scriptsize, xshift=-1pt] {$P_4$};
+  \fill[blue!70!black] (P30) circle (0.015) node[above, font=\scriptsize, xshift=6pt] {$P_3(0)$};
+  \fill[blue!70!black] (P20) circle (0.014) node[below, font=\scriptsize] {$P_2(0)$};
+
+  \node[font=\scriptsize, black!75] at (0.34, 0.72) {$\cQ_{\mathrm{Lacey}}$};
+  \node[font=\tiny, red!75!black, rotate=90] at (0.71, 0.50) {Stein fails};
+  \node[font=\scriptsize, blue!65!black, anchor=west] at (0.95, 0.48) {$\cP_{\mathrm{sp}}(0,0)$};
+  \draw[->, thin, blue!65!black] (0.95, 0.46) -- (0.865, 0.42);
+\end{scope}
+
+\begin{scope}[xshift=5.35cm]
+  \tikzstyle{box}=[draw=black!75, rounded corners=3pt, fill=gray!6, inner sep=2.8pt, text width=9.05cm, align=left, font=\footnotesize]
+  \node[box, anchor=north west] (b1) at (0, 3.50) {\textbf{1. Two-stage stopping (Prop.~2.2):} Outer $f$-tree yields disjoint winning sets $F_Q \subseteq Q$; inner $g\one_{F_Q}$-tree collapses via Orlicz--Kolmogorov ($s > 1$) to good cubes.};
+  \node[box, below=0.33cm of b1] (b2) {\textbf{2. Off-diagonal local density (Prop.~3.1):} Spatial shift splitting \emph{inside} $\cP_{k+m'}$ localizes $L^q(R)$; $|G^{(k)}\cap R| \le \delta_G 2^{-kd}$ cancels $2^{\pm kd(\frac{1}{p}-\frac{1}{q})}$ identically.};
+  \node[box, below=0.33cm of b2] (b3) {\textbf{3. Collinear straddling \& corner engines:} Generators map to $W(p, q, \beta_*)$; straddling sums edges geometrically, bilinear high-low closes Slot~2 at $P_4$, and shell-cube Schur closes Slot~1 at $P_4(\alpha)$.};
+  \draw[->, thick, black!70] (b1.south) -- (b2.north);
+  \draw[->, thick, black!70] (b2.south) -- (b3.north);
+\end{scope}
+\end{tikzpicture}
+\vspace{-5pt}
+\end{center}
+
+\textbf{How the mechanism works.} On each inner cube $S$, any $\varepsilon = 0$ single-scale wave bound ($2 \le p \le q < \infty$, $\beta_* > 0$) of the form $\|\sup_{t \in \E_R}|A_t\cP_m h|\|_{L^q} \le A 2^{-m\beta_*}\|h\|_{L^p}$ lifts across all good scales to
+\[
+\int_G T_{S, \E}^{\cG_S}\one_F\,dx \;\lesssim\; N\,\delta_F\,|G| + N^{-\beta_*}\,\delta_G^{\frac{1}{p} - \frac{1}{q}}\,|F|^{\frac{1}{p}}\,|G|^{1 - \frac{1}{p}} \qquad \text{for all } N \ge 1.
+\]
+Optimizing $N = 2^{\alpha_i i + \alpha_j j}$ maps $(p, q, \beta_*)$ to $W(p, q, \beta_*) = ((\beta_* + 1/p)/(1 + \beta_*),\, (q(1 + \beta_*) - 1)/(q(1 + \beta_*)))$: wave Strichartz ($d \ge 3$) and S.~Lee's $(8/3, 24/5)$ bound ($d = 2$) land at $P_4$, while Plancherel ($d \ge 3$) or Riesz--Thorin ($d = 2$) gives the $P_3$-direction. On any edge $P(u) = (u, a - bu)$, $\kappa_i(P(w))i + \kappa_j(P(w))j = -r(w - u)(i - mj)$ lets straddling generators $W_- < P(u) < W_+$ sum the $(i, j)$ plane geometrically without Stein or Bourgain. Inside the vertex cone $c_1 j \le i \le c_2 j$, bilinear high-low orthogonality closes Slot~2 at $P_4$ ($\alpha = 1$, giving $\Sp_m(L^{r_4}, L^{s_4, 1})$ and $\kappa > \kappa_*(d)$), while global frequency regrouping plus a shell-cube Schur test on $\sigma_{t_1} * \sigma_{t_2} * \Phi$ closes Slot~1 across all $P_4(\alpha)$ ($0 < \alpha \le 1$, giving $\Sp_1(L^{r_4(\alpha), 1}, L^{s_4(\alpha)})$ without \texttt{arXiv:2610.27803}); $P_3, P_3(\mu)$ use indicator-to-Lorentz domination (with linear grouping for Orlicz), and $P_3(0)$ uses Plancherel $m$-orthogonality.
+
+\section*{3. Trust Boundary and Exact External Dependencies}
+
+The proofs are analytic prose arguments (not formalized in a proof assistant), with algebraic identities, Schur-kernel balances, and counterexample parameters cross-checked offline:
+\begin{itemize}
+\item \textbf{Theorem~1.1 (Problem~4.3(i)):} Uses only Littlewood--Paley theory, stationary phase on $\mathbb{S}^{d-1}$ (Stein 1993), wave Strichartz (Strichartz 1977; Keel--Tao 1998) for $d \ge 3$, and S.~Lee (2003, eq.~(1.4)) for $d = 2$. Independent of Stein (1976), Bourgain (1985, 1986), and Lee--Zhao (\texttt{arXiv:2610.27803}).
+\item \textbf{Theorem~1.2 \& Corollary~1.3:} Theorem~1.2(a), the $\Sp_m(L^{r_4}, L^{s_4, 1})$ half of Theorem~1.2(b), Corollary~1.3(b) ($L^p(w)$ at $P_4$), and the strong-domain $L^{r_4}(w)$ weak-type bound at $P_4$ in Corollary~1.3(c) use Lee--Zhao (\texttt{arXiv:2610.27803}, \S 7.2) with \texttt{arXiv:2506.20390}; $\Sp_1(L^{r_4, 1}, L^{s_4})$, all of $P_3$, Corollary~1.3(a), open-edge, $p = r$, and $L^{r_4, 1}(w)$ bounds, and Corollary~1.3(d)--(e) avoid \texttt{arXiv:2610.27803}. Weighted bounds rely on Theorem~6.7 (no BFP 2016), Hyt\"onen--P\'erez (2013, Theorem~2.3(a)), and Coifman--Rochberg (1980, Theorem~2).
+\item \textbf{Theorems~1.4 \&~1.5:} Fractal edges $(P_1, P_4(\alpha))$, $(P_4(\alpha), P_3(\mu))$, and $P_4(\alpha)$ use \texttt{arXiv:2506.20390}; $(P_3(\mu), P_2(\mu))$ uses Seeger--Wright (2011; cf.\ \texttt{arXiv:2507.09962}) and real interpolation $(H^1, L^2)$ (Fefferman--Rivi\`ere--Sagher 1974), recovering Seeger--Wainger--Wright (1995). Theorem~1.5 uses Beltran--Roos--Seeger (2024, Theorem~5.5) only for interior $\Sp(r, s)$.
+\item \textbf{Remaining frontier:} Simultaneous strong-type $\M \in \Sp(L^{r_4}, L^{s_4})$ at $P_4$ and the dual lacunary endpoint $\Mlac \in \Sp_1(L^{p_d, 1}, L^{p_d})$ at $P_3(0)$ remain open.
+\end{itemize}
+
+\end{document}

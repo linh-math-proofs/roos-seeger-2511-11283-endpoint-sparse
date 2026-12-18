@@ -1,0 +1,43 @@
+cff-version: 1.2.0
+message: "If you use this work or its formalization, please cite it as below."
+title: "Endpoint Sparse Domination on Critical Boundary Edges for Spherical Maximal Operators"
+version: "1.0.0"
+type: software
+authors:
+  - given-names: "Linh V. H."
+    family-names: "Le"
+    orcid: "https://orcid.org/0009-0009-4743-5806"
+abstract: "We resolve affirmatively Problem 4.3(i) of Roos and Seeger (arXiv:2511.11283, Section 4) on endpoint sparse domination for the full Euclidean spherical maximal operator M in every dimension d ≥ 2: for all (1/r, 1/s) on either open critical boundary edge (P_1 P_4) or (P_4 P_3) of Lacey's quadrangle, M admits finite single-lattice (r, s)_m-sparse domination, proved directly from single-scale wave estimates without assuming Stein's or Bourgain's global L^p maximal theorems. The same two-stage stopping-time and off-diagonal local density engine yields symmetric log-free mixed Lorentz and sub-unit logarithmic Orlicz sparse bounds at the critical vertices P_4 and P_3, a sharp self-contained weighted theory for p ∈ (r, s') on A_p/r ∩ RH_(s'/p)' that eliminates (s' − p)^(-1) blow-up and pins down the exact reverse Hölder exponent 1/p, and a unified extension to all three open critical edges and corners of Roos and Seeger's fractal sparse quadrilaterals P_sp(μ, α). Finally, we construct a scale-invariant positive linear operator satisfying the closed local L^p → L^q quadrangle, global L^p bounds for all p > d/(d − 1), and interior sparse domination, yet failing sparse domination throughout (P_1 P_4) ∪ P_4 ∪ (P_4 P_3), proving that Fourier orthogonality is unavoidable at the critical boundary."
+license: "Apache-2.0"
+repository-code: "https://github.com/linh-math-proofs/roos-seeger-2511-11283-endpoint-sparse"
+date-released: "2026-12-18"
+doi: "10.5281/zenodo.25399541"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25399541"
+    description: "Zenodo Concept DOI (always resolves to the latest version)"
+keywords:
+  - "mathematics"
+  - "Lean 4"
+  - "Mathlib"
+  - "formal verification"
+  - "spherical maximal operator"
+  - "sparse domination"
+  - "endpoint estimates"
+  - "weighted norm inequalities"
+  - "Muckenhoupt weights"
+  - "fractal dilation sets"
+references:
+  - type: article
+    title: "Problems on spherical maximal functions"
+    authors:
+      - given-names: "Joris"
+        family-names: "Roos"
+      - given-names: "Andreas"
+        family-names: "Seeger"
+    year: 2025
+    identifiers:
+      - type: other
+        value: "arXiv:2511.11283"
+        description: "arXiv identifier of the source problem"
+    url: "https://arxiv.org/abs/2511.11283"
