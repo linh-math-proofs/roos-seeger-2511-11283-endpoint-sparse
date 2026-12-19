@@ -3,40 +3,35 @@
 - **Author:** Linh V. H. Le (`Unaffiliated, USA`, ORCID `0009-0009-4743-5806`)
 - **Repository:** <https://github.com/linh-math-proofs/roos-seeger-2511-11283-endpoint-sparse>
 - **Source problem:** arXiv:2511.11283
+- **Zenodo DOI:** <https://doi.org/10.5281/zenodo.25399541>
 - **Canonical files:** [`RESEARCH_NOTE.pdf`](RESEARCH_NOTE.pdf) · [`RESEARCH_NOTE.tex`](RESEARCH_NOTE.tex) · [`CITATION.cff`](CITATION.cff)
 
 ---
 ## Abstract
 
-We resolve affirmatively the open problem of Roos and Seeger on endpoint sparse domination for the full Euclidean spherical maximal operator $\mathcal{M}$ in every dimension $d \ge 2$: for all $(1/r, 1/s)$ on the two open critical boundary edges $(P_1 P_4)$ and $(P_4 P_3)$ of Lacey's quadrangle, $\mathcal{M}$ admits finite single-lattice $(r, s)_m$-sparse domination, proved directly from single-scale wave estimates without assuming Stein's or Bourgain's global $L^p$ maximal theorems. The same two-stage stopping-time and off-diagonal local density engine yields symmetric log-free mixed Lorentz and sub-unit logarithmic Orlicz sparse bounds at the critical vertices $P_4$ and $P_3$, a sharp self-contained weighted theory for $p \in (r, s')$ on $A_{p/r} \cap \mathrm{RH}_{(s'/p)'}$ that eliminates $(s'-p)^{-1}$ blow-up and pins down the exact reverse H\"older exponent $1/p$, and a unified extension to all three open critical edges and corners of Roos and Seeger's fractal sparse quadrilaterals $\mathcal{P}_{\mathrm{sp}}(\mu, \alpha)$. Finally, we construct a scale-invariant positive linear operator satisfying the closed local $L^p \to L^q$ quadrangle, global $L^p$ bounds for all $p > d/(d-1)$, and interior sparse domination, yet failing sparse domination on $(P_1 P_4) \cup \{P_4\} \cup (P_4 P_3)$, proving that Fourier orthogonality is unavoidable at the critical boundary.
+We resolve affirmatively Problem~4.3(i) of Roos and Seeger on endpoint sparse domination for the full Euclidean spherical maximal operator $\mathcal{M}$ in every dimension $d \ge 2$: for all $(1/r, 1/s)$ on either open critical boundary edge $(P_1 P_4)$ or $(P_4 P_3)$ of Lacey's quadrangle, $\mathcal{M}$ admits finite single-lattice $(r, s)_m$-sparse domination, proved directly from single-scale wave estimates without assuming Stein's or Bourgain's global $L^p$ maximal theorems. Our two-stage stopping-time recursion and off-diagonal local density engine also yield symmetric log-free mixed Lorentz and sub-unit logarithmic Orlicz bounds at $P_4$ and $P_3$, a sharp self-contained weighted theory on $A_{p/r} \cap \mathrm{RH}_{(s'/p)'}$ with exact reverse H\"older exponent $1/p$, and a unified extension to all critical edges and corners of Roos and Seeger's fractal sparse quadrilaterals $\mathcal{P}_{\mathrm{sp}}(\mu, \alpha)$. Finally, a scale-invariant positive linear counterexample shows that Fourier orthogonality is unavoidable at the critical boundary.
+
+\setcounter{tocdepth}{1}
 
 ## Introduction and Main Results
 
-Let $d \ge 2$, let $\sigma$ denote the completed normalized surface measure on the unit sphere $\mathbb{S}^{d-1} \subset \R^d$ with $\sigma(\mathbb{S}^{d-1}) = 1$, and for $t > 0$ define the spherical average $A_t f(x) := (f * \sigma_t)(x) = \int_{\mathbb{S}^{d-1}} f(x - t\omega)\,d\sigma(\omega)$. For a nonempty dilation set $\E \subseteq (0, \infty)$, set $\M_\E f(x) := \sup_{t \in \E} |A_t f(x)|$, and write $\M := \M_{(0, \infty)}$ for the full spherical maximal operator and $\Mlac := \M_{\{2^k : k \in \Z\}}$ for its lacunary counterpart.
+For $d \ge 2$, let $\sigma$ denote the completed normalized surface measure on the unit sphere $\mathbb{S}^{d-1} \subset \R^d$ with $\sigma(\mathbb{S}^{d-1}) = 1$, define the spherical averages $A_t f(x) := (f * \sigma_t)(x) = \int_{\mathbb{S}^{d-1}} f(x - t\omega)\,d\sigma(\omega)$ for $t > 0$, and let $\M f(x) := \sup_{t > 0} |A_t f(x)|$ be the full Euclidean spherical maximal operator (with lacunary counterpart $\Mlac f(x) := \sup_{k \in \Z} |A_{2^k} f(x)|$). Lacey \cite{Lacey2019} proved that $\M$ admits $(r, s)$-sparse domination throughout the open interior of the quadrangle $\cQ_{\mathrm{Lacey}} \subset [0, 1]^2$ with vertices
+\begin{equation}
+P_1 = (0, 1), \quad P_2 = \Bigl(\frac{d - 1}{d}, \frac{1}{d}\Bigr), \quad P_3 = \Bigl(\frac{d - 1}{d}, \frac{d - 1}{d}\Bigr), \quad P_4 = \Bigl(\frac{d^2 - d}{d^2 + 1}, \frac{d^2 - d + 2}{d^2 + 1}\Bigr),
+\end{equation}
+and Beltran, Roos, and Seeger \cite{BRS2024} established a general equivalence between the interior of the local $L^p \to L^q$ type set and the interior of the sparse exponent set. On the local side, sharp $L^p \to L^q$ estimates on the corresponding open critical boundary edges were settled by S.~Lee \cite{Lee2003} (and at the corresponding local corner $Q_4 = (\frac{d(d - 1)}{d^2 + 1}, \frac{d - 1}{d^2 + 1})$ by Lee and Zhao \cite{LeeZhao2026}), whereas sparse domination fails on the open vertical edge $(P_2 P_3)$ by Stein's example at $p = d/(d - 1)$. In their survey \cite[Section~4, Problem~4.3]{RoosSeeger2026}, Roos and Seeger asked whether sparse domination holds on the open critical boundary edges for the full spherical maximal operator $\M$ (Part~(i)) and for the lacunary operator $\Mlac$ (Part~(ii)).
 
-Fix a standard system of shifted dyadic lattices $\fQ = \bigcup_{\omega \in \{0, 1, 2\}^d} \D^{(\omega)}$ in $\R^d$ (Section~(sec:lattices)). A collection $\fS \subset \fQ$ is *sparse* ($\frac{1}{2}$-sparse) if there exist pairwise disjoint measurable subsets $E_Q \subset Q$ with $|E_Q| \ge \frac{1}{2}|Q|$ for all $Q \in \fS$. For $1 \le p \le \infty$, $\eta \ge 0$, and a cube $Q \subset \R^d$, write $\avg{|f|}{Q, p} := (|Q|^{-1}\int_Q |f|^p\,dx)^{1/p}$ (with $\avg{|f|}{Q, \infty} := \|f\|_{L^\infty(Q)}$), let $\Phi_{p, \eta}(t) := t^p(1 + \log^+ t)^\eta$ with $\log^+ t := \max(0, \ln t)$ and local Luxemburg average
-\[
-\avg{|h|}{Q, \Phi_{p, \eta}} := \inf\Bigl\{a > 0 : \frac{1}{|Q|}\int_Q \Phi_{p, \eta}\Bigl(\frac{|h|}{a}\Bigr)\,dx \le 1\Bigr\},
-\]
-and let $\avg{|h|}{Q, L^{p, 1}} := |Q|^{-1/p}\int_0^\infty |\{x \in Q : |h(x)| > t\}|^{1/p}\,dt$ denote the local Lorentz $(p, 1)$-average (note that $\avg{\one_G}{Q, L^{p, 1}} = \avg{\one_G}{Q, p}$). Define the maximal sparse form
+Two obstructions kept the critical boundary of $\M$ open. Multi-scale sparse frameworks \cite{Lacey2019, BRS2024} require a positive single-scale continuity-modulus gain $2^{-\varepsilon m}$ ($\varepsilon > 0$), which vanishes identically on the open edges $(P_1 P_4)$ and $(P_4 P_3)$. Hu and Zhou \cite{HuZhou2026} recently resolved Part~(ii) for $\Mlac$ via a single-function local density stopping-time argument, but their diagonal $L^p \to L^p$ remainder would demand $\varepsilon = 0$ diagonal local smoothing down to $p = 2d/(d - 1)$ for $\M$, which fails at the endpoint and remains open in low dimensions. Our first theorem settles Problem~4.3(i) of Roos and Seeger \cite{RoosSeeger2026} affirmatively in every dimension $d \ge 2$, directly in Lacey's stronger finite single-lattice $m$-sparse form and without invoking Stein's \cite{Stein1976} or Bourgain's \cite{Bourgain1986} global maximal theorems, which are recovered as unweighted corollaries.
+
+To state our results precisely, fix a standard system of $3^d$ shifted dyadic lattices $\fQ = \bigcup_{\omega \in \{0, 1, 2\}^d} \D^{(\omega)}$ in $\R^d$ (Section~(sec:lattices)). A collection $\fS \subset \fQ$ is *sparse* ($\frac{1}{2}$-sparse) if there exist pairwise disjoint measurable subsets $E_Q \subset Q$ with $|E_Q| \ge \frac{1}{2}|Q|$ for all $Q \in \fS$. For $1 \le p \le \infty$ and a cube $Q \subset \R^d$, write $\avg{|f|}{Q, p} := (|Q|^{-1}\int_Q |f|^p\,dx)^{1/p}$ (with $\avg{|f|}{Q, \infty} := \|f\|_{L^\infty(Q)}$), define the maximal sparse form
 \[
 \Lambda^*_{p_1, p_2}(f, g) := \sup_{\fS \subset \fQ\text{ sparse}} \sum_{Q \in \fS} |Q|\,\avg{|f|}{Q, p_1}\,\avg{|g|}{Q, p_2},
 \]
-and write $T \in \Sp(p_1, p_2)$ if $|\int_{\R^d} (Tf)(x)\,g(x)\,dx| \le C\,\Lambda^*_{p_1, p_2}(f, g)$ for all bounded compactly supported Lebesgue-measurable functions $f, g$ on $\R^d$. For local averages $(X, Y)$ (writing $r$ for $L^r$), we use two strictly stronger single-lattice finite shorthands: $T \in \Sp_1(X, Y)$ means that for all bounded compactly supported measurable $f, g$, there exist $\omega \in \{0, 1, 2\}^d$ and a finite $\frac{1}{2}$-sparse collection $\fS \subset \D^{(\omega)}$ satisfying $|\int_{\R^d} (Tf)\,g| \le C \sum_{Q \in \fS} |Q|\,\avg{|f|}{Q, X}\,\avg{|g|}{Q, Y}$; and $T \in \Sp_m(X, Y)$ (Lacey's $m$-sparse form \cite[eq.~(1.2)]{Lacey2019}, called $(r, s)_m$-sparse when $(X, Y) = (L^r, L^s)$) additionally supplies pairwise disjoint measurable subsets $\{F_Q\}_{Q \in \fS}$ with $F_Q \subseteq Q$ such that
+and write $T \in \Sp(p_1, p_2)$ if $|\int_{\R^d} (Tf)(x)\,g(x)\,dx| \le C\,\Lambda^*_{p_1, p_2}(f, g)$ for all bounded compactly supported Lebesgue-measurable functions $f, g$ on $\R^d$. For local averages $(X, Y)$ (writing $r$ for $L^r$), we use two strictly stronger finite single-lattice classes: $T \in \Sp_1(X, Y)$ means that for all bounded compactly supported measurable $f, g$, there exist $\omega \in \{0, 1, 2\}^d$ and a finite $\frac{1}{2}$-sparse collection $\fS \subset \D^{(\omega)}$ satisfying $|\int_{\R^d} (Tf)\,g| \le C \sum_{Q \in \fS} |Q|\,\avg{|f|}{Q, X}\,\avg{|g|}{Q, Y}$; and $T \in \Sp_m(X, Y)$ (Lacey's $m$-sparse form \cite[eq.~(1.2)]{Lacey2019}, called $(r, s)_m$-sparse when $(X, Y) = (L^r, L^s)$) additionally supplies pairwise disjoint measurable subsets $\{F_Q\}_{Q \in \fS}$ with $F_Q \subseteq Q$ such that
 \[
 \Bigl|\int_{\R^d} (Tf)(x)\,g(x)\,dx\Bigr| \le C \sum_{Q \in \fS} |Q|\,\avg{|f|}{Q, X}\,\avg{|g|\one_{F_Q}}{Q, Y}.
 \]
-We write $\Sp_m(\one_F, Y)$ when this bound is restricted uniformly to indicators $f = \one_F$ of bounded measurable sets $F \subset \R^d$, and $\Sp(X, \one_G)$ when the maximal sparse bound $|\int_{\R^d} (Tf)\,g| \le C\,\Lambda^*_{X, s}(f, g)$ (at the ambient exponent $s$) is restricted uniformly to indicators $g = \one_G$ of bounded measurable sets $G \subset \R^d$. Clearly $\Sp_m(r, s)$ implies $\Sp_1(r, s)$ and hence $\Sp(r, s)$, while $\Sp_m$ yields strictly sharper quantitative weighted estimates.
-
-Recall the four vertices of Lacey's sparse quadrangle $\cQ_{\mathrm{Lacey}} \subset [0, 1]^2$ for $\M$:
-\begin{equation}
-P_1 = (0, 1), \quad P_2 = \Bigl(\frac{d - 1}{d}, \frac{1}{d}\Bigr), \quad P_3 = \Bigl(\frac{d - 1}{d}, \frac{d - 1}{d}\Bigr), \quad P_4 = \Bigl(\frac{d^2 - d}{d^2 + 1}, \frac{d^2 - d + 2}{d^2 + 1}\Bigr).
-\end{equation}
-When $d = 2$, $P_2 = P_3 = (\frac{1}{2}, \frac{1}{2})$ and $P_4 = (\frac{2}{5}, \frac{4}{5})$, so both open segments $(P_1 P_4)$ and $(P_4 P_3)$ are non-degenerate. Writing $(r, s) := (p_1, p_2)$, $p_3 := \frac{d}{d - 1}$, $r_4 := \frac{d^2 + 1}{d(d - 1)}$, $s_4 := \frac{d^2 + 1}{d^2 - d + 2}$, and $q_4 := s_4' = \frac{d^2 + 1}{d - 1}$, the two open critical boundary edges are $(P_1 P_4)$, given by $\frac{1}{s} = 1 - \frac{1}{dr}$ for $\frac{1}{r} \in (0, \frac{d(d-1)}{d^2+1})$, and $(P_4 P_3)$, given by $\frac{1}{s} = 2 - \frac{d+1}{d-1}\frac{1}{r}$ for $\frac{1}{r} \in (\frac{d(d-1)}{d^2+1}, \frac{d-1}{d})$.
-
-Lacey \cite{Lacey2019} established $\M \in \Sp(r, s)$ on the open interior $\Int(\cQ_{\mathrm{Lacey}})$, and Beltran, Roos, and Seeger \cite{BRS2024} proved a general equivalence between the interior of the local $L^p \to L^q$ type set and the interior of the sparse exponent set. On the local side, sharp $L^p \to L^q$ estimates on the corresponding open boundary edges were settled by S.~Lee \cite{Lee2003} (and at the corner $Q_4$ recently by Lee and Zhao \cite{LeeZhao2026}), whereas sparse domination fails on the open vertical edge $(P_2 P_3)$ by Stein's example at $p = d/(d-1)$.
-
-In their survey \cite[Section~4, Problem~4.3]{RoosSeeger2026}, Roos and Seeger asked whether $\Sp(p_1, p_2)$ holds on the open critical boundary edges for the full spherical maximal operator (Part~(i)) and for the lacunary operator $\Mlac$ (Part~(ii)). Recently, Hu and Zhou \cite{HuZhou2026} resolved Part~(ii) via a single-function local density stopping-time argument, leaving Part~(i) open. Our first theorem settles Problem~4.3(i) of Roos and Seeger \cite{RoosSeeger2026} affirmatively in every dimension $d \ge 2$, directly in Lacey's stronger $m$-sparse form and without invoking Stein's \cite{Stein1976} or Bourgain's \cite{Bourgain1986} global maximal theorems, which are recovered as unweighted corollaries.
+Clearly $\Sp_m(r, s)$ implies $\Sp_1(r, s)$ and hence $\Sp(r, s)$, while $\Sp_m$ yields strictly sharper quantitative weighted estimates. When $d = 2$, $P_2 = P_3 = (\frac{1}{2}, \frac{1}{2})$ and $P_4 = (\frac{2}{5}, \frac{4}{5})$, so both open segments $(P_1 P_4)$ and $(P_4 P_3)$ of~(eq:lacey-vertices) are non-degenerate. Writing $(r, s) := (p_1, p_2)$, $p_3 := \frac{d}{d - 1}$, $r_4 := \frac{d^2 + 1}{d(d - 1)}$, $s_4 := \frac{d^2 + 1}{d^2 - d + 2}$, and $q_4 := s_4' = \frac{d^2 + 1}{d - 1}$, the two open critical boundary edges are $(P_1 P_4)$, given by $\frac{1}{s} = 1 - \frac{1}{dr}$ for $\frac{1}{r} \in (0, \frac{d(d-1)}{d^2+1})$, and $(P_4 P_3)$, given by $\frac{1}{s} = 2 - \frac{d+1}{d-1}\frac{1}{r}$ for $\frac{1}{r} \in (\frac{d(d-1)}{d^2+1}, \frac{d-1}{d})$.
 
 **Theorem (Resolution of Roos--Seeger Problem~4.3(i)).** 
 Let $d \ge 2$, and let $(\frac{1}{r}, \frac{1}{s})$ belong to either open boundary edge $(P_1 P_4)$ or $(P_4 P_3)$ of Lacey's quadrangle~(eq:lacey-vertices). There exists a constant $C = C(d, r, s) < \infty$ such that for all bounded compactly supported Lebesgue-measurable functions $f, g$ on $\R^d$, there exist a shifted lattice $\D^{(\omega)} \subset \fQ$, a finite $\frac{1}{2}$-sparse collection $\fS \subset \D^{(\omega)}$, and pairwise disjoint measurable subsets $\{F_Q\}_{Q \in \fS}$ with $F_Q \subseteq Q$ satisfying
@@ -44,7 +39,12 @@ Let $d \ge 2$, and let $(\frac{1}{r}, \frac{1}{s})$ belong to either open bounda
 \Bigl|\int_{\R^d} (\M f)(x)\,g(x)\,dx\Bigr| \le C \sum_{Q \in \fS} |Q|\,\avg{|f|}{Q, r}\,\avg{|g|\one_{F_Q}}{Q, s} \le C\,\Lambda^*_{r, s}(f, g).
 \]
 
-Pushing the same framework to the critical vertices $P_4$ and $P_3$ yields symmetric log-free mixed Lorentz sparse bounds, sub-unit logarithmic Orlicz bounds, and a sharp self-contained weighted theory.
+Pushing the same framework to the critical vertices $P_4$ and $P_3$ yields symmetric log-free mixed Lorentz sparse bounds, sub-unit logarithmic Orlicz bounds, and a sharp self-contained weighted theory. For $1 \le p < \infty$, $\eta \ge 0$, and a cube $Q \subset \R^d$, let $\Phi_{p, \eta}(t) := t^p(1 + \log^+ t)^\eta$ with $\log^+ t := \max(0, \ln t)$ and define the local Luxemburg and Lorentz $(p, 1)$ averages
+\begin{align*}
+\avg{|h|}{Q, \Phi_{p, \eta}} &:= \inf\Bigl\{a > 0 : \frac{1}{|Q|}\int_Q \Phi_{p, \eta}\Bigl(\frac{|h|}{a}\Bigr)\,dx \le 1\Bigr\}, \\
+\avg{|h|}{Q, L^{p, 1}} &:= |Q|^{-\frac{1}{p}}\int_0^\infty \bigl|\{x \in Q : |h(x)| > t\}\bigr|^{\frac{1}{p}}\,dt
+\end{align*}
+(noting that $\avg{\one_G}{Q, L^{p, 1}} = \avg{\one_G}{Q, p}$). We write $\Sp_m(\one_F, Y)$ when the $\Sp_m$ bound is restricted uniformly to indicators $f = \one_F$ of bounded measurable sets $F \subset \R^d$, and $\Sp(X, \one_G)$ when the maximal sparse bound $|\int_{\R^d} (Tf)\,g| \le C\,\Lambda^*_{X, s}(f, g)$ (at the ambient exponent $s$) is restricted uniformly to indicators $g = \one_G$ of bounded measurable sets $G \subset \R^d$.
 
 **Theorem (Critical vertices $P_4$ and $P_3$).** 
 Let $d \ge 2$, let $(1/r_4, 1/s_4) = P_4$, and define
@@ -56,18 +56,18 @@ Let $d \ge 2$, let $(1/r_4, 1/s_4) = P_4$, and define
 \]
 so $\kappa_*(d) \in (0, \frac{1}{3}]$ (for instance, $\kappa_*(2) = \frac{1}{3}$, $\kappa_*(3) = \frac{3}{10}$, $\kappa_*(4) = \frac{37}{153}$, and $\kappa_*(5) = \frac{1}{5}$).
 
-- [(a)] For every $\kappa > \kappa_*(d)$ (and at $\kappa = 1 - \frac{1}{r_4} = \frac{d + 1}{d^2 + 1}$ when $d \ge 3$), $\M \in \Sp_m(\Phi_{r_4, \theta \kappa r_4}, \Phi_{s_4, (1 - \theta)\kappa s_4})$ uniformly across $\theta \in [0, 1]$ with constant $C(d, \kappa) < \infty$.
+- For every $\kappa > \kappa_*(d)$ (and at $\kappa = 1 - \frac{1}{r_4} = \frac{d + 1}{d^2 + 1}$ when $d \ge 3$), we have $\M \in \Sp_m(\Phi_{r_4, \theta \kappa r_4},\allowbreak \Phi_{s_4, (1 - \theta)\kappa s_4})$ uniformly across $\theta \in [0, 1]$ with constant $C(d, \kappa) < \infty$.
 
-- [(b)] Both one-sided log-free mixed Lorentz sparse bounds hold at $P_4$ with dimensional constants $C_d < \infty$: namely, $\M \in \Sp_m(L^{r_4}, L^{s_4, 1})$ (using \cite{LeeZhao2026}), and $\M \in \Sp_m(\one_F, L^{s_4})$ and hence $\M \in \Sp_1(L^{r_4, 1}, L^{s_4})$ (proved directly from Strichartz and S.~Lee \cite{Lee2003} without \cite{LeeZhao2026}).
+- Both one-sided log-free mixed Lorentz sparse bounds hold at $P_4$ with dimensional constants $C_d < \infty$: namely, $\M \in \Sp_m(L^{r_4}, L^{s_4, 1})$ (using Lee and Zhao \cite{LeeZhao2026}), and $\M \in \Sp_m(\one_F, L^{s_4})$ and hence $\M \in \Sp_1(L^{r_4, 1}, L^{s_4})$ (proved directly from Strichartz and S.~Lee \cite{Lee2003} without Lee and Zhao \cite{LeeZhao2026}).
 
-- [(c)] For $d \ge 3$ and $p_3 = \frac{d}{d - 1}$, $\M \in \Sp_m(\one_F, L^{p_3, 1})$ and $\M \in \Sp_1(L^{p_3, 1}, L^{p_3, 1})$, strictly strengthening Kesler, Lacey, and Mena \cite{KLM2020} (cf.\ \cite[Remark~4.5]{RoosSeeger2026}). Consequently, $\M \in \Sp_1(\Phi_{p_3, \eta_1}, \Phi_{p_3, \eta_2})$ holds for all $\eta_1, \eta_2 > \frac{1}{d - 1}$, whereas even semi-restricted $\Sp(\Phi_{p_3, \eta_1}, \one_G)$ (at ambient exponent $p_3$) fails for every $0 \le \eta_1 \le \frac{1}{d - 1}$.
+- For $d \ge 3$ and $p_3 = \frac{d}{d - 1}$, $\M \in \Sp_m(\one_F, L^{p_3, 1})$ and $\M \in \Sp_1(L^{p_3, 1}, L^{p_3, 1})$, strictly strengthening Kesler, Lacey, and Mena \cite{KLM2020} (cf.\ Roos and Seeger \cite[Remark~4.5]{RoosSeeger2026}). Consequently, $\M \in \Sp_1(\Phi_{p_3, \eta_1}, \Phi_{p_3, \eta_2})$ holds for all $\eta_1, \eta_2 > \frac{1}{d - 1}$, whereas even semi-restricted $\Sp(\Phi_{p_3, \eta_1}, \one_G)$ (at ambient exponent $p_3$) fails for every $0 \le \eta_1 \le \frac{1}{d - 1}$.
 
-For a weight $w$, write $[w]_{A_\rho}$, $[w]_{A_1}$, and $[w]_{\RH_\sigma}$ for the standard Muckenhoupt and reverse H\"older characteristics over cubes, set $[v]_{A_\infty} := \sup_Q v(Q)^{-1}\int_Q \MHL(v\one_Q)\,dx$, and define $\|h\|_{L^{q, \infty}(w)} := \sup_{\lambda > 0} \lambda\,w(\{|h| > \lambda\})^{1/q}$ and $\|f\|_{L^{q, 1}(w)} := \int_0^\infty w(\{|f| > t\})^{1/q}\,dt$. Exploiting disjointness of $\{F_Q\}$ directly in Theorem~(thm:weighted-msparse) avoids Bernicot, Frey, and Petermichl \cite{BFP2016} and resolves Lacey's questions on weighted $m$-sparse bounds and sharpness \cite[\S\S 7.2--7.3]{Lacey2019}.
+For a weight $w$, write $[w]_{A_\rho}$, $[w]_{A_1}$, and $[w]_{\RH_\sigma}$ for the standard Muckenhoupt and reverse H\"older characteristics over cubes, let $\MHL$ denote the uncentered Hardy--Littlewood maximal operator over cubes, set $[v]_{A_\infty} := \sup_Q v(Q)^{-1}\int_Q \MHL(v\one_Q)\,dx$, and define $\|h\|_{L^{q, \infty}(w)} := \sup_{\lambda > 0} \lambda\,w(\{|h| > \lambda\})^{1/q}$ and $\|f\|_{L^{q, 1}(w)} := \int_0^\infty w(\{|f| > t\})^{1/q}\,dt$. Exploiting disjointness of $\{F_Q\}$ directly in Theorem~(thm:weighted-msparse) avoids Bernicot, Frey, and Petermichl \cite{BFP2016} and resolves Lacey's questions on weighted $m$-sparse bounds and sharpness \cite[\S\S 7.2--7.3]{Lacey2019}.
 
 **Corollary (Sharp weighted theory and optimality).** 
 Let $d \ge 2$.
 
-- [(a)] For every $(\frac{1}{r}, \frac{1}{s}) \in (P_1 P_4) \cup (P_4 P_3)$, $p \in (r, s')$, $w \in A_{p/r} \cap \RH_{(s'/p)'}$ with $u := w^{-1/(p/r - 1)}$, and $f \in L^p(w)$,
+- For every $(\frac{1}{r}, \frac{1}{s}) \in (P_1 P_4) \cup (P_4 P_3)$, $p \in (r, s')$, $w \in A_{p/r} \cap \RH_{(s'/p)'}$ with $u := w^{-1/(p/r - 1)}$, and $f \in L^p(w)$,
 \begin{align*}
 \|\M f\|_{L^p(w)}
 &\le C(d, r, s)\Bigl(\frac{p}{p - r}\Bigr)^{\frac{1}{r}}\Bigl([w]_{A_{p/r}}\,[w]_{\RH_{(s'/p)'}}\,[u]_{A_\infty}\Bigr)^{\frac{1}{p}}\|f\|_{L^p(w)} \\
@@ -75,12 +75,12 @@ Let $d \ge 2$.
 \end{align*}
 Setting $w \equiv 1$ recovers Stein \cite{Stein1976} and Bourgain \cite{Bourgain1986}: $\|\M f\|_{L^p(\R^d)} \le C(d, p)\|f\|_{L^p(\R^d)}$ for all $p > \frac{d}{d - 1}$.
 
-- [(b)] At $P_4$, for every $p \in (r_4, q_4)$, $w \in A_{p/r_4} \cap \RH_\sigma$ with $\sigma := (q_4/p)'$ and $u := w^{-1/(p/r_4 - 1)}$, and $f \in L^p(w)$,
+- At $P_4$, for every $p \in (r_4, q_4)$, $w \in A_{p/r_4} \cap \RH_\sigma$ with $\sigma := (q_4/p)'$ and $u := w^{-1/(p/r_4 - 1)}$, and $f \in L^p(w)$,
 \[
 \|\M f\|_{L^p(w)} \le C(d, p)\Bigl([w]_{A_{p/r_4}}\,[w]_{\RH_\sigma}\,[u]_{A_\infty}\Bigr)^{\frac{1}{p}}[w^\sigma]_{A_\infty}^{\frac{d - 1}{d^2 + 1}}\|f\|_{L^p(w)}.
 \]
 
-- [(c)] Let $(\frac{1}{r}, \frac{1}{s}) \in (P_1 P_4) \cup (P_4 P_3)$ and $p \in (r, s')$. Define $\tilde{s}'_{\max}(p) := (\frac{d+1}{d-1}\frac{1}{p} - 1)^{-1}$ if $p \le r_4$ and $\tilde{s}'_{\max}(p) := d p$ if $p > r_4$, and set $\upsilon_{\RH}^*(r, s, p) := \frac{s'}{p\,\tilde{s}'_{\max}(p)} \in (0, \frac{1}{p})$. For all $w \in A_1 \cap \RH_{(s'/p)'}$,
+- Let $(\frac{1}{r}, \frac{1}{s}) \in (P_1 P_4) \cup (P_4 P_3)$ and $p \in (r, s')$. Define $\tilde{s}'_{\max}(p) := (\frac{d+1}{d-1}\frac{1}{p} - 1)^{-1}$ if $p \le r_4$ and $\tilde{s}'_{\max}(p) := d p$ if $p > r_4$, and set $\upsilon_{\RH}^*(r, s, p) := \frac{s'}{p\,\tilde{s}'_{\max}(p)} \in (0, \frac{1}{p})$. For all $w \in A_1 \cap \RH_{(s'/p)'}$,
 \[
 \|\M f\|_{L^p(w)} \le C(d, r, s)\Bigl(\frac{p}{p - r}\Bigr)^{\frac{1}{r}}\Bigl([w]_{A_1}\,[w]_{\RH_{(s'/p)'}}\Bigr)^{\frac{1}{p}}\|f\|_{L^p(w)},
 \]
@@ -98,11 +98,11 @@ At $P_4$ on $w \in A_1 \cap \RH_{\frac{d}{d-1}}$, both the strong-domain and low
 \|\M f\|_{L^{r_4, \infty}(w)} &\le C_d\bigl([w^{\frac{d}{d-1}}]_{A_\infty}[w]_{A_1}[w]_{\RH_{\frac{d}{d-1}}}\bigr)^{\frac{1}{r_4}}\|f\|_{L^{r_4, 1}(w)}.
 \end{align*}
 
-- [(d)] For $d \ge 3$, $p_3 = \frac{d}{d - 1}$, and $\sigma_3 := \frac{d - 1}{d - 2}$, every $w \in A_1 \cap \RH_{\sigma_3}$ and $f \in L^{p_3, 1}(w)$ satisfy $\|\M f\|_{L^{p_3, \infty}(w)} \le C_d [w^{\sigma_3}]_{A_\infty}([w]_{A_1}[w]_{\RH_{\sigma_3}})^{(d-1)/d}\|f\|_{L^{p_3, 1}(w)}$ (recovering Bourgain \cite{Bourgain1985} at $w \equiv 1$), and $A_1 \cap \RH_{\sigma_3}$ is sharp.
+- For $d \ge 3$, $p_3 = \frac{d}{d - 1}$, and $\sigma_3 := \frac{d - 1}{d - 2}$, every $w \in A_1 \cap \RH_{\sigma_3}$ and $f \in L^{p_3, 1}(w)$ satisfy $\|\M f\|_{L^{p_3, \infty}(w)} \le C_d [w^{\sigma_3}]_{A_\infty}([w]_{A_1}[w]_{\RH_{\sigma_3}})^{(d-1)/d}\|f\|_{L^{p_3, 1}(w)}$ (recovering Bourgain \cite{Bourgain1985} at $w \equiv 1$), and $A_1 \cap \RH_{\sigma_3}$ is sharp.
 
-- [(e)] For every $p \in (r, s')$, the weight class $A_{p/r} \cap \RH_{(s'/p)'}$ is sharp on $(P_1 P_4) \cup \{P_4\} \cup (P_4 P_3)$ for $\M$, and on $(P_1, P_3(0)) \cup \{P_3(0)\} \cup (P_3(0), P_2(0))$ for $\Mlac$ (with $P_2(0), P_3(0)$ as in~(eq:fractal-vertices) below): whenever $(\alpha > 1/\sigma, \beta \ge \rho - 1)$ or $(\alpha \ge 1/\sigma, \beta > \rho - 1)$ (where $\rho := p/r$, $\sigma := (s'/p)'$), there exist $u_1, u_2 \in A_1$ for which the operator is unbounded on $L^p(u_1^\alpha u_2^{-\beta})$.
+- For every $p \in (r, s')$, the weight class $A_{p/r} \cap \RH_{(s'/p)'}$ is sharp on $(P_1 P_4) \cup \{P_4\} \cup (P_4 P_3)$ for $\M$, as well as on $(P_1, P_3(0)) \cup \{P_3(0)\} \cup (P_3(0), P_2(0))$ for $\Mlac$ (with $P_2(0), P_3(0)$ as in~(eq:fractal-vertices) below): whenever $(\alpha > 1/\sigma, \beta \ge \rho - 1)$ or $(\alpha \ge 1/\sigma, \beta > \rho - 1)$ (where $\rho := p/r$, $\sigma := (s'/p)'$), there exist $u_1, u_2 \in A_1$ for which the operator is unbounded on $L^p(u_1^\alpha u_2^{-\beta})$.
 
-Any quantitative bound $\|T\|_{L^p(w)} \le C[w]_{A_{p/r}}^{\upsilon_A}[w]_{\RH_{(s'/p)'}}^{\upsilon_{\RH}}$ for $T \in \{\M, \Mlac\}$ on its corresponding boundary requires $\upsilon_A \ge \frac{1}{p}$ and $\upsilon_{\RH} \ge \frac{1}{p}$, so $\upsilon_{\RH} = \frac{1}{p}$ in~(a) is exact. On $A_1 \cap \RH_{(s'/p)'}$, any bound for $\Mlac$ requires $\upsilon_{\RH} \ge \frac{s'}{p\,\tilde{s}'_{\max,\mathrm{lac}}(p)}$, where
+Any quantitative bound $\|T\|_{L^p(w)} \le C[w]_{A_{p/r}}^{\upsilon_A}[w]_{\RH_{(s'/p)'}}^{\upsilon_{\RH}}$ for $T \in \{\M, \Mlac\}$ on its corresponding boundary requires $\upsilon_A \ge \frac{1}{p}$ and $\upsilon_{\RH} \ge \frac{1}{p}$, so $\upsilon_{\RH} = \frac{1}{p}$ in~\textup{(a)} is exact. On $A_1 \cap \RH_{(s'/p)'}$, any bound for $\Mlac$ requires $\upsilon_{\RH} \ge \frac{s'}{p\,\tilde{s}'_{\max,\mathrm{lac}}(p)}$, where
 \[
 \tilde{s}'_{\max,\mathrm{lac}}(p) := \begin{cases}
 \bigl(1 - d + \frac{d}{p}\bigr)^{-1}, & p \le \frac{d + 1}{d}, \\
@@ -111,7 +111,7 @@ d p, & p > \frac{d + 1}{d}.
 \]
 Moreover, for $\Mlac$ on $(P_3(0), P_2(0))$ any $A_{p/r} \cap \RH_{(s'/p)'}$ bound requires $(\frac{p}{r} - 1)\upsilon_A + (1 - \frac{p}{s'})\upsilon_{\RH} \ge \frac{1}{p}$, and for $\M$ on power weights $|x|^a$, $\|\M\|_{L^p(|x|^a)} \ge \frac{c_d\,p}{(d - 1)p - d - a}$ whenever $p > \frac{d}{d - 1}$ and $a \in (1 - d, (d - 1)p - d)$.
 
-Our framework extends uniformly to general fractal dilation sets $\E \subseteq (0, \infty)$. For $R > 0$, write $\E_R := R^{-1}(\E \cap (R/2, R]) \subset (\frac{1}{2}, 1]$, let $\mathcal{N}(E, \delta)$ be the minimal number of open intervals of length $\delta$ covering $E$, and for $0 \le \mu \le \alpha \le 1$ set
+Our framework extends uniformly to general fractal dilation sets $\E \subseteq (0, \infty)$ with associated maximal operator $\M_\E f(x) := \sup_{t \in \E} |A_t f(x)|$. For $R > 0$, write $\E_R := R^{-1}(\E \cap (R/2, R]) \subset (\frac{1}{2}, 1]$, let $\mathcal{N}(E, \delta)$ be the minimal number of open intervals of length $\delta$ covering $E$, and for $0 \le \mu \le \alpha \le 1$ set
 \begin{align*}
 \M^\mu_{\mathrm{unif}}(\E) &:= \sup_{R > 0} \sup_{0 < \delta \le 1} \delta^\mu\,\mathcal{N}(\E_R, \delta), \\
 \mathcal{A}^\alpha_{\mathrm{unif}}(\E) &:= \sup_{R > 0} \sup_{0 < \delta \le \frac{1}{2}} \sup_{\substack{I \subset (1/2, 1]\\ \delta \le |I| \le \frac{1}{2}}} \Bigl(\frac{\delta}{|I|}\Bigr)^\alpha \mathcal{N}(\E_R \cap I, \delta).
@@ -128,18 +128,18 @@ Write $p_d := \frac{d + 1}{d}$, $r_3(\mu) := \frac{d - \mu + 1}{d - \mu}$, and $
 **Theorem (Fractal sparse quadrilaterals $\cP_{\mathrm{sp}}(\mu, \alpha)$).** 
 Let $d \ge 2$, $0 \le \mu \le \alpha \le 1$, and let $\E \subseteq (0, \infty)$ be nonempty.
 
-- [(i)] If $\mathcal{A}^\alpha_{\mathrm{unif}}(\E) < \infty$, then $\M_\E \in \Sp_m(r, s)$ for every $(\frac{1}{r}, \frac{1}{s}) \in (P_1, P_4(\alpha))$ (and also at $P_4(\alpha)$ when $\mu = 0 < \alpha \le 1$ and $\M^0_{\mathrm{unif}}(\E) < \infty$).
+- If $\mathcal{A}^\alpha_{\mathrm{unif}}(\E) < \infty$, then $\M_\E \in \Sp_m(r, s)$ for every $(\frac{1}{r}, \frac{1}{s}) \in (P_1, P_4(\alpha))$ (and also at $P_4(\alpha)$ when $\mu = 0 < \alpha \le 1$ and $\M^0_{\mathrm{unif}}(\E) < \infty$).
 
-- [(ii)] If $\alpha > 0$, $\mathcal{A}^\alpha_{\mathrm{unif}}(\E) < \infty$, and $\M^\mu_{\mathrm{unif}}(\E) < \infty$, then $\M_\E \in \Sp_m(r, s)$ for every $(\frac{1}{r}, \frac{1}{s}) \in (P_4(\alpha), P_3(\mu))$.
+- If $\alpha > 0$, $\mathcal{A}^\alpha_{\mathrm{unif}}(\E) < \infty$, and $\M^\mu_{\mathrm{unif}}(\E) < \infty$, then $\M_\E \in \Sp_m(r, s)$ for every $(\frac{1}{r}, \frac{1}{s}) \in (P_4(\alpha), P_3(\mu))$.
 
-- [(iii)] If $0 \le \mu < 1$ and $\M^\mu_{\mathrm{unif}}(\E) < \infty$, then $\M_\E \in \Sp_m(r, s)$ for every $(\frac{1}{r}, \frac{1}{s}) \in (P_3(\mu), P_2(\mu))$, recovering Seeger, Wainger, and Wright \cite{SWW1995}: $\|\M_\E f\|_{L^p} \lesssim \|f\|_{L^p}$ for all $p > 1 + \frac{\mu}{d - 1}$.
+- If $0 \le \mu < 1$ and $\M^\mu_{\mathrm{unif}}(\E) < \infty$, then $\M_\E \in \Sp_m(r, s)$ for every $(\frac{1}{r}, \frac{1}{s}) \in (P_3(\mu), P_2(\mu))$, recovering Seeger, Wainger, and Wright \cite{SWW1995}: $\|\M_\E f\|_{L^p} \lesssim \|f\|_{L^p}$ for all $p > 1 + \frac{\mu}{d - 1}$.
 
-- [(iv)] At $P_3(0) = (\frac{1}{p_d}, \frac{1}{p_d})$ with $M_0 := \M^0_{\mathrm{unif}}(\E) < \infty$, we have $\M_\E \in \Sp_m(L^{p_d}, L^{p_d, 1})$ and $\M_\E \in \Sp_m(\Phi_{p_d, \theta/d}, \Phi_{p_d, (1-\theta)/d})$ uniformly in $\theta \in [0, 1]$, together with the weighted bound on $A_1 \cap \RH_{\frac{d}{d-1}}$:
+- At $P_3(0) = (\frac{1}{p_d}, \frac{1}{p_d})$ with $M_0 := \M^0_{\mathrm{unif}}(\E) < \infty$, we have $\M_\E \in \Sp_m(L^{p_d}, L^{p_d, 1})$ and $\M_\E \in \Sp_m(\Phi_{p_d, \theta/d}, \Phi_{p_d, (1-\theta)/d})$ uniformly in $\theta \in [0, 1]$, together with the weighted bound on $A_1 \cap \RH_{\frac{d}{d-1}}$:
 \[
 \|\M_\E f\|_{L^{p_d, \infty}(w)} \lesssim_{d, M_0} [w^{\frac{d}{d-1}}]_{A_\infty}\bigl([w]_{A_1}[w]_{\RH_{\frac{d}{d-1}}}\bigr)^{\frac{d}{d + 1}}\|f\|_{L^{p_d}(w)}.
 \]
 
-- [(v)] For $0 < \mu < 1$ with $M_\mu := \M^\mu_{\mathrm{unif}}(\E) < \infty$, at $P_3(\mu)$ we have $\M_\E \in \Sp_m(\one_F, L^{r_3(\mu), 1})$, $\M_\E \in \Sp_1(L^{r_3(\mu), 1}, L^{r_3(\mu), 1})$, $\M_\E \in \Sp_m(\Phi_{r_3(\mu), 2\theta/(d-\mu)}, \Phi_{r_3(\mu), 2(1-\theta)/(d-\mu)})$ uniformly in $\theta \in [0, 1]$, and on $A_1 \cap \RH_{\sigma_3(\mu)}$ ($\sigma_3(\mu) := \frac{d - \mu}{d - \mu - 1}$),
+- For $0 < \mu < 1$ with $M_\mu := \M^\mu_{\mathrm{unif}}(\E) < \infty$, at $P_3(\mu)$ we have $\M_\E \in \Sp_m(\one_F, L^{r_3(\mu), 1})$, $\M_\E \in \Sp_1(L^{r_3(\mu), 1}, L^{r_3(\mu), 1})$, and $\M_\E \in \Sp_m(\Phi_{r_3(\mu), 2\theta/(d-\mu)},\allowbreak \Phi_{r_3(\mu), 2(1-\theta)/(d-\mu)})$ uniformly in $\theta \in [0, 1]$, and on $A_1 \cap \RH_{\sigma_3(\mu)}$ ($\sigma_3(\mu) := \frac{d - \mu}{d - \mu - 1}$),
 \[
 \|\M_\E f\|_{L^{r_3(\mu), \infty}(w)} \lesssim_{d, \mu, M_\mu} [w^{\sigma_3(\mu)}]_{A_\infty}\bigl([w]_{A_1}[w]_{\RH_{\sigma_3(\mu)}}\bigr)^{\frac{1}{r_3(\mu)}}\|f\|_{L^{r_3(\mu), 1}(w)}.
 \]
@@ -161,19 +161,19 @@ Finally, we settle Remark~(iii) after Theorem~1.3 of Beltran, Roos, and Seeger \
 **Theorem (Obstruction to Fourier-free endpoint sparse domination).** 
 For every $d \ge 2$, there exists a $\Z^d$-equivariant nonnegative measurable kernel $K_0 : \R^d \times \R^d \to [0, \infty)$ supported in $\{1 \le |x - y| \le \sqrt{d + 8}\}$ such that the scale-invariant positive linear operators $\widetilde{M}_k f(x) := \int_{\R^d} 2^{kd} K_0(2^k x, 2^k y) f(y)\,dy$ ($k \in \Z$) and $\widetilde{M} f := \sup_{k \in \Z} |\widetilde{M}_k f|$ satisfy:
 
-- [(1)] $\|\widetilde{M}_0\|_{L^p(\R^d) \to L^q(\R^d)} \le 1$ for every $(\frac{1}{p}, \frac{1}{q}) \in \overline{Q_1 Q_2 Q_3 Q_4}$ (including all four vertices);
+- $\|\widetilde{M}_0\|_{L^p(\R^d) \to L^q(\R^d)} \le 1$ for every $(\frac{1}{p}, \frac{1}{q}) \in \overline{Q_1 Q_2 Q_3 Q_4}$ (including all four vertices);
 
-- [(2)] $\|\widetilde{M}\|_{L^p(\R^d) \to L^p(\R^d)} < \infty$ for every $p \in (\frac{d}{d - 1}, \infty]$, and $\widetilde{M} \in \Sp(r, s)$ for every $(\frac{1}{r}, \frac{1}{s}) \in \Int(\cQ_{\mathrm{Lacey}})$;
+- $\|\widetilde{M}\|_{L^p(\R^d) \to L^p(\R^d)} < \infty$ for every $p \in (\frac{d}{d - 1}, \infty]$, and $\widetilde{M} \in \Sp(r, s)$ for every $(\frac{1}{r}, \frac{1}{s}) \in \Int(\cQ_{\mathrm{Lacey}})$;
 
-- [(3)] $\widetilde{M} \notin \Sp(r, s)$ for every $(\frac{1}{r}, \frac{1}{s}) \in (P_1 P_4) \cup \{P_4\} \cup (P_4 P_3)$.
+- $\widetilde{M} \notin \Sp(r, s)$ for every $(\frac{1}{r}, \frac{1}{s}) \in (P_1 P_4) \cup \{P_4\} \cup (P_4 P_3)$.
 
 ### Proof architecture
 
-Existing multi-scale sparse schemes \cite{Lacey2019, BRS2024} require a positive single-scale continuity-modulus gain $2^{-\varepsilon m}$ ($\varepsilon > 0$), which vanishes identically on $(P_1 P_4) \cup (P_4 P_3)$. Likewise, Hu and Zhou's single-function stopping-time method \cite{HuZhou2026} for $\Mlac$ relies on a global diagonal $L^p \to L^p$ remainder that, for the full operator $\M$, would demand $\varepsilon = 0$ diagonal local smoothing down to $p = \frac{2d}{d - 1}$, which is false at the endpoint and open in low dimensions.
+We bypass both the vanishing continuity-modulus barrier and the diagonal local-smoothing obstruction with a two-stage outer-$f$ and inner-$g\one_{F_Q}$ stopping recursion (Proposition~(prop:recursion)) whose disjoint winning sets $\{F_Q\}$ simultaneously supply Lacey's $m$-sparse structure and feed a two-sided off-diagonal local density estimate (Proposition~(prop:density)). On each good cube $R$ of scale $2^{-k}$, the local $g$-density bound $|G^{(k)} \cap R| \le \delta_G 2^{-kd}$ cancels the rescaling factor $2^{\pm kd(1/p - 1/q)}$ identically, while splitting the high-pass input *inside* the frequency annulus $\cP_{k + m'}$ localizes cube-level $L^q(R)$ norms without losing Fourier orthogonality.
 
-We bypass both obstructions with a two-stage outer-$f$ and inner-$g\one_{F_Q}$ stopping recursion (Proposition~(prop:recursion)) whose disjoint winning sets $\{F_Q\}$ simultaneously supply Lacey's $m$-sparse structure and feed a two-sided off-diagonal local density estimate (Proposition~(prop:density)). On each good cube $R$ of scale $2^{-k}$, the local $g$-density bound $|G^{(k)} \cap R| \le \delta_G 2^{-kd}$ cancels the rescaling factor $2^{\pm kd(1/p - 1/q)}$ identically, while splitting the high-pass input *inside* the frequency annulus $\cP_{k + m'}$ localizes cube-level $L^q(R)$ norms without losing Fourier orthogonality.
+Any $\varepsilon = 0$ single-scale wave generator $(p, q, \beta_*)$ then maps to a critical vertex $W(p, q, \beta_*)$ (Section~(sec:generators)), and straddling collinear generators sum the level-set plane $(i, j) \in \Z_{\ge 0}^2$ geometrically across both open edges (Section~(sec:main-proof)), where $c_1 = c_2 = m$ collapses the cone to a single straddled ray. At the critical vertices (Sections~(sec:corners)--(sec:fractal)), level-set separation stalls inside the open critical cone $c_1 j \le i \le c_2 j$ (Figure~(fig:overview), right panel) at log exponent $1$: bilinear high-low cone grouping (Lemma~(lem:bilinear), using Lee and Zhao \cite{LeeZhao2026}) closes Slot~2 at $P_4$ ($\alpha = 1$), while global frequency regrouping with a composed-kernel shell-cube Schur test (Proposition~(prop:schur), independent of Lee and Zhao \cite{LeeZhao2026}) closes Slot~1 at $P_4(\alpha)$ for all $0 < \alpha \le 1$.
 
-Any $\varepsilon = 0$ single-scale wave generator $(p, q, \beta_*)$ then maps to a critical vertex $W(p, q, \beta_*)$ (Section~(sec:generators)), and straddling collinear generators sum the level-set plane $(i, j) \in \Z_{\ge 0}^2$ geometrically across both open edges (Section~(sec:main-proof)), where $c_1 = c_2 = m$ collapses the cone to a single straddled ray. At the critical vertices (Sections~(sec:corners)--(sec:fractal)), level-set separation stalls inside the open critical cone $c_1 j \le i \le c_2 j$ (Figure~(fig:overview), right panel) at log exponent $1$: bilinear high-low cone grouping (Lemma~(lem:bilinear), using \cite{LeeZhao2026}) closes Slot~2 at $P_4$ ($\alpha = 1$), while global frequency regrouping with a composed-kernel shell-cube Schur test (Proposition~(prop:schur), free of \cite{LeeZhao2026}) closes Slot~1 at $P_4(\alpha)$ for all $0 < \alpha \le 1$. Meanwhile, $P_3$ and $P_3(\mu)$ ($0 < \mu < 1$) use single-generator indicator-to-Lorentz domination (Lemma~(lem:slot1-lorentz), plus linear frequency grouping Lemma~(lem:linear-cone) for Orlicz bounds at $P_3(\mu)$ and $P_4(\alpha)$), $P_3(0)$ uses Plancherel $m$-orthogonality (Lemma~(lem:planch-orth)), and $(P_3(\mu), P_2(\mu))$ uses moment-matched smooth radial kernels with a Seeger--Wright stopping time. Theorem~(thm:obstruction) (Section~(sec:obstruction)) finally shows via binary-run martingale cascades that the Fourier input in Proposition~(prop:density) cannot be replaced by single-scale $L^p \to L^q$ hypotheses alone.
+Meanwhile, $P_3$ and $P_3(\mu)$ ($0 < \mu < 1$) use single-generator indicator-to-Lorentz domination (Lemma~(lem:slot1-lorentz), plus linear frequency grouping Lemma~(lem:linear-cone) for Orlicz bounds at $P_3(\mu)$ and $P_4(\alpha)$), $P_3(0)$ uses Plancherel $m$-orthogonality (Lemma~(lem:planch-orth)), and $(P_3(\mu), P_2(\mu))$ uses moment-matched smooth radial kernels with a Seeger--Wright stopping time. Theorem~(thm:obstruction) (Section~(sec:obstruction)) finally shows via binary-run martingale cascades that the Fourier input in Proposition~(prop:density) cannot be replaced by single-scale $L^p \to L^q$ hypotheses alone.
 
 \begin{figure}[tbp]
 \centering
@@ -245,7 +245,7 @@ Any $\varepsilon = 0$ single-scale wave generator $(p, q, \beta_*)$ then maps to
   \draw[thick, black!80] (O) -- (R1) node[right, font=\scriptsize] {$i = c_1 j$};
   \draw[thick, black!80] (O) -- (R2) node[above, font=\scriptsize] {$i = c_2 j$};
 
-  \node[font=\scriptsize, align=center, black!80] at (3.08, 0.40) {Low-$f$ trivial\\($T \le 1$)};
+  \node[font=\scriptsize, align=center, black!80] at (3.32, 0.26) {Low-$f$ trivial\\($T \le 1$)};
   \node[font=\scriptsize, align=center, orange!65!black] at (2.98, 2.28) {Critical cone\\$c_1 j \le i \le c_2 j$\\(bilinear / Schur)};
   \node[font=\scriptsize, align=center, green!45!black] at (0.92, 3.25) {Exterior\\($W_+$ decay)};
 \end{scope}
@@ -257,7 +257,7 @@ Any $\varepsilon = 0$ single-scale wave generator $(p, q, \beta_*)$ then maps to
 ## Preliminaries and Unified Two-Stage \texorpdfstring{$m$
 {m}-Sparse Recursion}
 
-To keep Sections~(sec:prelim)--(sec:main-proof) completely independent of Stein's and Bourgain's global maximal theorems, set $(p_0, q_0) := (2, \frac{2(d+1)}{d-1})$ for $d \ge 3$ and $(p_0, q_0) := (\frac{8}{3}, \frac{24}{5})$ for $d = 2$ ($2 \le p_0 < q_0 < \infty$), and define the dyadic local maximal function $M_k h(x) := \sup_{2^{-k-1} < t \le 2^{-k}} |(h * \sigma_t)(x)|$. For $\psi_0 \in \mathcal{S}(\R^d)$, expanding $\psi_0 = S_1\psi_0 + \sum_{m=1}^\infty \cP_m\psi_0$ and combining the low-pass kernel bound of Section~(sec:density) with the $\mathcal{S}(\R^d)$ estimates of Lemma~(lem:generators)(ii) ($d \ge 3$) and Lemma~(lem:generators)(iii) at $\theta = 1$ ($d = 2$)---all proved independently of Section~(sec:prelim)---yields $\|\sup_{t \in (2^{-k-1}, 2^{-k}] \cap \Q} |\phi * \sigma_t|\|_{L^{q_0}(\R^d)} \lesssim_d 2^{kd(1/p_0 - 1/q_0)}\|\phi\|_{L^{p_0}(\R^d)}$ for all $\phi \in C_c(\R^d)$ and $k \in \Z$ by mollification and dilation.
+To keep Sections~(sec:prelim)--(sec:main-proof) completely independent of Stein's and Bourgain's global maximal theorems, set $(p_0, q_0) := (2, \frac{2(d+1)}{d-1})$ for $d \ge 3$ and $(p_0, q_0) := (\frac{8}{3}, \frac{24}{5})$ for $d = 2$ ($2 \le p_0 < q_0 < \infty$), and define the dyadic local maximal function $M_k h(x) := \sup_{2^{-k-1} < t \le 2^{-k}} |(h * \sigma_t)(x)|$. For $\psi_0 \in \mathcal{S}(\R^d)$, expanding $\psi_0 = S_1\psi_0 + \sum_{m=1}^\infty \cP_m\psi_0$ (with the Littlewood--Paley operators $S_L, \cP_m$ defined in Section~(sec:density)) and combining the low-pass kernel bound of Section~(sec:density) with the $\mathcal{S}(\R^d)$ estimates of Lemma~(lem:generators)(ii) ($d \ge 3$) and Lemma~(lem:generators)(iii) at $\theta = 1$ ($d = 2$)---all proved independently of Section~(sec:prelim)---yields $\|\sup_{t \in (2^{-k-1}, 2^{-k}] \cap \Q} |\phi * \sigma_t|\|_{L^{q_0}(\R^d)} \lesssim_d 2^{kd(1/p_0 - 1/q_0)}\|\phi\|_{L^{p_0}(\R^d)}$ for all $\phi \in C_c(\R^d)$ and $k \in \Z$ by mollification and dilation.
 
 Standard outer regularity and $C_c(\R^d)$-approximation then show that every Lebesgue null set $N \subset \R^d$ obeys $(\one_N * \sigma_t)(x) = 0$ simultaneously for all $t > 0$ at a.e.\ $x \in \R^d$, and that every measurable $f \in L^{p_0}(\R^d) \cap L^\infty(\R^d)$ admits a null set $Z_f \subset \R^d$ off which $t \mapsto (f * \sigma_t)(x)$ is well-defined and continuous on $(0, \infty)$ (yielding measurability of $\sup_{t \in E} |f * \sigma_t|$ via any countable dense $D \subseteq E$) together with
 \begin{equation}
@@ -292,9 +292,9 @@ for all $R \in \cG_S$. Define the dyadic level sets $F_i := \{x \in 3S : 2^i < f
 \]
 and for every $R \in \cG_S$:
 
-- [(1)] for every $x \in R$ and every radius $u \ge \ell(R)$, $\sum_{i=0}^\infty 2^{ri}(1 + i)^{\eta_1}|F_i \cap B(x, u)| \le (\ln 2)^{-\eta_1} C_1 u^d$, where $C_1 := 6^d C_0$;
+- for every $x \in R$ and every radius $u \ge \ell(R)$, $\sum_{i=0}^\infty 2^{ri}(1 + i)^{\eta_1}|F_i \cap B(x, u)| \le (\ln 2)^{-\eta_1} C_1 u^d$, where $C_1 := 6^d C_0$;
 
-- [(2)] for every $j \ge 0$, $|G_j \cap R| \le (\ln 2)^{-\eta_2} 3^d C_0\,2^{-sj}(1 + j)^{-\eta_2}|R|$.
+- for every $j \ge 0$, $|G_j \cap R| \le (\ln 2)^{-\eta_2} 3^d C_0\,2^{-sj}(1 + j)^{-\eta_2}|R|$.
 
 **Proof.** 
 Since $1 + n\ln 2 \ge (\ln 2)(1 + n)$ for $n \ge 0$, we have $\Phi_1(f\one_{3S}/\alpha_0) \ge (\ln 2)^{\eta_1} 2^{ri}(1 + i)^{\eta_1}$ on $F_i$ ($i \ge 0$) and $\Phi_2(h/\beta_0) \ge (\ln 2)^{\eta_2} 2^{sj}(1 + j)^{\eta_2}$ on $G_j$ ($j \ge 1$). Integrating over $3S$ (as $S \in \cG_S$) and adding $|G_0| \le |S|$ yields the $\widetilde{X}_i$ and $\widetilde{Y}_j$ bounds. For $R \in \cG_S$, $|G_0 \cap R| \le |R| \le (\ln 2)^{-\eta_2} 3^d C_0 |R|$, and for $j \ge 1$ Chebyshev's inequality on $3R$ gives~(2). Finally, for $x \in R \in \cG_S$ and $\ell(R) \le u \le \ell(S)$, the unique dyadic ancestor $R' \in \D$ with $R \subseteq R' \subseteq S$ and $u \le \ell(R') < 2u$ lies in $\cG_S$ and obeys $B(x, u) \subseteq 3R'$, yielding~(1) via $|3R'| < 6^d u^d$; when $u > \ell(S)$, the global bound $3^d C_0 \ell(S)^d \le C_1 u^d$ closes~(1).
@@ -302,13 +302,13 @@ Since $1 + n\ln 2 \ge (\ln 2)(1 + n)$ for $n \ge 0$, we have $\Phi_1(f\one_{3S}/
 **Proposition (Two-stage single-lattice finite $(\Phi_1, \Phi_2)_m$-sparse recursion).** 
 Fix nonempty $\E \subseteq (0, \infty)$, $1 < r, s < \infty$ with $\frac{1}{r} + \frac{1}{s} > 1$, $\eta_1, \eta_2 \ge 0$, and $(\Phi_1, \Phi_2) := (\Phi_{r, \eta_1}, \Phi_{s, \eta_2})$. Set $C := 8 C_{\mathrm{loc}}(1 + \frac{s}{s - 1} 5^{d/s}) 3^{d(1 - 1/r)} 8^{d(1/r + 1/s)}(2 \cdot 8^d - 1)$.
 
-- [(a)] Suppose there exists $C_{\mathrm{loc}} < \infty$ such that under the hypotheses of Lemma~(lem:goodcube),
+- Suppose there exists $C_{\mathrm{loc}} < \infty$ such that under the hypotheses of Lemma~(lem:goodcube),
 \begin{equation}
 \int_S T_{S, \E}^{\cG_S}(f\one_{3S})(x)\,h(x)\,dx \le C_{\mathrm{loc}}\,|S|\,\alpha_0\,\beta_0.
 \end{equation}
 Then $\M_\E \in \Sp_m(\Phi_1, \Phi_2)$ with constant $C$. If~(eq:local-goal) holds for a fixed bounded indicator $f = \one_F$ and all $h$, then $\M_\E \in \Sp_m(\one_F, \Phi_2)$ with constant $C$.
 
-- [(b)] Set $\eta_2 = 0$ (so $\Phi_2(t) = t^s$). If~(eq:local-goal) holds whenever $h = \one_G$ is the indicator of a measurable subset $G \subseteq S$ (for all $f$, or for a fixed bounded indicator $f = \one_F$), then $\M_\E \in \Sp_m(\Phi_1, L^{s, 1})$ (respectively $\Sp_m(\one_F, L^{s, 1})$) with constant $C$.
+- Set $\eta_2 = 0$ (so $\Phi_2(t) = t^s$). If~(eq:local-goal) holds whenever $h = \one_G$ is the indicator of a measurable subset $G \subseteq S$ (for all $f$, or for a fixed bounded indicator $f = \one_F$), then $\M_\E \in \Sp_m(\Phi_1, L^{s, 1})$ (respectively $\Sp_m(\one_F, L^{s, 1})$) with constant $C$.
 
 **Proof.** 
 Set $I := \int_{\R^d} (\M_\E f)(x)\,g(x)\,dx$; if $I = 0$ take $\fS = \emptyset$, so assume $I > 0$. By Section~(sec:lattices), pick $Q_0 \in \D$ with $K \subset Q_0$ and $\ell(Q_0) > \diam(K)$. Off $Z_f$ (Section~(sec:prelim)), every $x \in K \setminus Z_f$ and $t > \ell(Q_0)$ satisfy $|x - y| \le \diam(K) < t$ on $K$, so $A_t f(x) = 0$. Hence $\E_0 := \E \cap (0, \ell(Q_0)]$ is nonempty and $\alpha_{Q_0} := \avg{f}{3Q_0, \Phi_1} > 0$. Fix a countable dense subset $D = \{t_1, t_2, \dots\} \subseteq \E_0$; on $E_+ := \{x \in K \setminus Z_f : \M_\E f(x) > 0\}$, a.e.\ continuity in $t$ gives $\M_\E f(x) = \sup_{n \ge 1} A_{t_n} f(x) > 0$, so $n(x) := \min\{n \ge 1 : A_{t_n} f(x) \ge \frac{1}{2}\M_\E f(x)\}$ and $t(x) := t_{n(x)} \in (0, \ell(Q_0)]$ are measurable.
@@ -328,7 +328,11 @@ Any $R \in \cG_Q^{(f)}(S)$ containing $x \in S$ either lies in $\cG_S$ (where $t
 \]
 Each active term ($S \in \cG_Q^{(f)}$ and $\int_S h > 0$) has $S \in \cG_S$, $\cG_S$ ancestor-closed inside $S$, and satisfies~(eq:good-bounds) for $(f\one_{3S}, h_S)$ with $\alpha_0 = \alpha_Q$ and $\beta_0 = \beta_S$ (and under~(b) with $h = \one_G$, $h_S = \one_{G \cap S}$ remains an indicator supported in $S$).
 
-Applying~(eq:local-goal) to each active $S$, put $H := \Phi_2(h/\tilde{\beta}_Q)$ ($\supp H \subseteq Q$, $\int_Q H \le |Q|$), $E'_S := S \setminus \bigcup_{P \in \cP_h(S)} P \subseteq Q$ ($|E'_S| \ge \frac{3}{4}|S|$, pairwise disjoint), and $\lambda_S := \max(1, |3S|^{-1}\int_{3S} H)^{1/s} \ge 1$. Then $|3S|^{-1}\int_{3S}\Phi_2(h/(\tilde{\beta}_Q\lambda_S)) \le \lambda_S^{-s}|3S|^{-1}\int_{3S} H \le 1$, so $\beta_S \le \tilde{\beta}_Q \lambda_S \le \tilde{\beta}_Q(1 + (\MHL H(x))^{1/s})$ on $E'_S$. Layer-cake integration of $|\{x \in Q : \MHL H(x) > t^s\}| \le \min(|Q|, 5^d|Q|/t^s)$ split at $t = 5^{d/s}$ collapses the inner tree:
+Applying~(eq:local-goal) to each active $S$, put $H := \Phi_2(h/\tilde{\beta}_Q)$ ($\supp H \subseteq Q$, $\int_Q H \le |Q|$), $E'_S := S \setminus \bigcup_{P \in \cP_h(S)} P \subseteq Q$ ($|E'_S| \ge \frac{3}{4}|S|$, pairwise disjoint), and $\lambda_S := \max(1, |3S|^{-1}\int_{3S} H)^{1/s} \ge 1$. Since
+\[
+\frac{1}{|3S|}\int_{3S}\Phi_2\Bigl(\frac{h}{\tilde{\beta}_Q\lambda_S}\Bigr)\,dx \le \lambda_S^{-s}\frac{1}{|3S|}\int_{3S} H\,dx \le 1,
+\]
+we have $\beta_S \le \tilde{\beta}_Q \lambda_S \le \tilde{\beta}_Q(1 + (\MHL H(x))^{1/s})$ on $E'_S$. Layer-cake integration of $|\{x \in Q : \MHL H(x) > t^s\}| \le \min(|Q|, 5^d|Q|/t^s)$ split at $t = 5^{d/s}$ collapses the inner tree:
 \begin{equation}
 \int_Q U_Q(x)\,h(x)\,dx \le 2 C_{\mathrm{loc}}\,\alpha_Q\,\tilde{\beta}_Q\int_Q\bigl(1 + (\MHL H)^{\frac{1}{s}}\bigr)\,dx \le 2\Bigl(1 + \frac{s}{s - 1}5^{\frac{d}{s}}\Bigr)C_{\mathrm{loc}}\,|Q|\,\alpha_Q\,\avg{h}{Q, \Phi_2}.
 \end{equation}
@@ -342,7 +346,11 @@ Picking one representative $Q_*(S) \in \mathcal{C}(\omega, S)$ per $S \in \cF^{(
 
 ## The Two-Sided Off-Diagonal Local Density Estimate
 
-Use the Fourier convention $\widehat{h}(\xi) := \int_{\R^d} h(x)e^{-ix\cdot\xi}\,dx$ and $\mathcal{F}^{-1}[m](x) := (2\pi)^{-d}\int_{\R^d} m(\xi)e^{ix\cdot\xi}\,d\xi$. Fix a radial function $\Phi_0 \in C_c^\infty(\R^d)$ with $0 \le \Phi_0 \le 1$, $\Phi_0(\xi) = 1$ for $|\xi| \le \frac{5}{4}$, and $\supp\Phi_0 \subseteq \{|\xi| \le \frac{7}{4}\}$. Set $\psi(\xi) := \Phi_0(\xi/2) - \Phi_0(\xi)$, supported in $\{\frac{5}{4} \le |\xi| \le \frac{7}{2}\}$, and $\widetilde{\psi}(\xi) := \psi(2\xi) + \psi(\xi) + \psi(\xi/2)$, which equals $1$ on $\supp\psi$. Define $S_L h := \mathcal{F}^{-1}[\Phi_0(2^{-L}\cdot)\widehat{h}]$, $\cP_\ell h := \mathcal{F}^{-1}[\psi(2^{-\ell}\cdot)\widehat{h}]$, and $\widetilde{\cP}_\ell := \cP_{\ell-1} + \cP_\ell + \cP_{\ell+1}$, so $\cP_\ell = \cP_\ell\widetilde{\cP}_\ell$. By the Mikhlin--H\"ormander Littlewood--Paley theorem, for every $1 < p < \infty$,
+We adopt the Fourier conventions $\widehat{h}(\xi) := \int_{\R^d} h(x)e^{-ix\cdot\xi}\,dx$ and
+\[
+\mathcal{F}^{-1}[m](x) := (2\pi)^{-d}\int_{\R^d} m(\xi)e^{ix\cdot\xi}\,d\xi.
+\]
+Fix a radial function $\Phi_0 \in C_c^\infty(\R^d)$ with $0 \le \Phi_0 \le 1$, $\Phi_0(\xi) = 1$ for $|\xi| \le \frac{5}{4}$, and $\supp\Phi_0 \subseteq \{|\xi| \le \frac{7}{4}\}$. Set $\psi(\xi) := \Phi_0(\xi/2) - \Phi_0(\xi)$, supported in $\{\frac{5}{4} \le |\xi| \le \frac{7}{2}\}$, and $\widetilde{\psi}(\xi) := \psi(2\xi) + \psi(\xi) + \psi(\xi/2)$, which equals $1$ on $\supp\psi$. Define $S_L h := \mathcal{F}^{-1}[\Phi_0(2^{-L}\cdot)\widehat{h}]$, $\cP_\ell h := \mathcal{F}^{-1}[\psi(2^{-\ell}\cdot)\widehat{h}]$, and $\widetilde{\cP}_\ell := \cP_{\ell-1} + \cP_\ell + \cP_{\ell+1}$, so $\cP_\ell = \cP_\ell\widetilde{\cP}_\ell$. By the Mikhlin--H\"ormander Littlewood--Paley theorem, for every $1 < p < \infty$,
 \begin{equation}
 \Bigl\|\Bigl(\sum_{\ell \in \Z} |\cP_\ell h|^2\Bigr)^{1/2}\Bigr\|_{L^p(\R^d)} \lesssim_{d, p} \|h\|_{L^p(\R^d)}.
 \end{equation}
@@ -350,7 +358,7 @@ Use the Fourier convention $\widehat{h}(\xi) := \int_{\R^d} h(x)e^{-ix\cdot\xi}\
 The heart of our method is lifting an off-diagonal single-scale $L^p \to L^q$ wave estimate ($2 \le p \le q < \infty$) across all good scales without losing $\varepsilon$. Because $\ell^p \subsetneq \ell^q$ when $p < q$, one cannot bound the $\ell^p$ sum of cube-level $L^q(R)$ norms directly by a global $L^q(\R^d)$ norm; instead, we localize $v_{k, m'} := \widetilde{\cP}_{k+m'}\one_F$ spatially to shifted cubes $R + 2^{-k}n$ *inside* the frequency projection $\cP_{k+m'}$, preserving annulus support while gaining rapid Schwartz decay for $|n|_\infty \ge 3$, and then let the good-cube $G$-density $|G^{(k)} \cap R| \le \delta_G 2^{-kd}$ cancel the rescaling factor $2^{\pm kd(1/p - 1/q)}$ identically.
 
 **Proposition (Two-sided off-diagonal local density estimate).** 
-Let $\E \subseteq (0, \infty)$ be nonempty, $2 \le p \le q < \infty$, and $\beta > 0$. Suppose there exists $A_{p, q, \beta} < \infty$ such that for every integer $m \ge 1$ and every $h \in L^p(\R^d)$,
+For nonempty $\E \subseteq (0, \infty)$, let $2 \le p \le q < \infty$ and $\beta > 0$. Suppose there exists $A_{p, q, \beta} < \infty$ such that for every integer $m \ge 1$ and every $h \in L^p(\R^d)$,
 \begin{equation}
 \sup_{R > 0} \Bigl\|\sup_{t \in \E_R} |A_t \cP_m h|\Bigr\|_{L^q(\R^d)} \le A_{p, q, \beta}\,2^{-m\beta}\,\|h\|_{L^p(\R^d)}.
 \end{equation}
@@ -410,7 +418,7 @@ For each $k \ge 0$ and $R \in \mathcal{D}_k(Q_0)$ with $|G^{(k)} \cap R| > 0$ (h
 \[
 \int_{G^{(k)} \cap R} M_{k, \E}(\cP_{k+m'}\one_F)(x)\,dx \le \delta_G^{\frac{1}{p} - \frac{1}{q}}\Bigl[2^{-kd(\frac{1}{p} - \frac{1}{q})}\|M_{k, \E}(\cP_{k+m'}\one_F)\|_{L^q(R)}\Bigr]|G^{(k)} \cap R|^{1 - \frac{1}{p}}.
 \]
-Summing over $(k, R)$ via H\"older $(p, p')$, inserting~(eq:cube-lp-lq), and applying $\ell^2 \hookrightarrow \ell^p$ ($p \ge 2$) together with~(eq:LP) yields $\sum_{k=0}^\infty \int_{G^{(k)}} M_{k, \E}(\cP_{k+m'}\one_F) \lesssim_{d, p, \beta, A} 2^{-m'\beta}\delta_G^{1/p - 1/q}|F|^{1/p}|G|^{1 - 1/p}$. Summing geometrically over $m' \ge m_0$ ($2^{m_0} > N$) and combining with~(eq:win-scale)--(eq:low-pass) proves~(eq:density-est).
+Summing over $(k, R)$ via H\"older $(p, p')$, inserting~(eq:cube-lp-lq), and applying $\ell^2 \hookrightarrow \ell^p$ ($p \ge 2$) together with~(eq:LP) yields $\sum_{k=0}^\infty \int_{G^{(k)}} M_{k, \E}(\cP_{k+m'}\one_F) \lesssim_{d, p, \beta, A} 2^{-m'\beta}\delta_G^{1/p - 1/q}|F|^{1/p}|G|^{1 - 1/p}$. Summing geometrically over $m' \ge m_0$ ($2^{m_0} > N$) and combining with~(eq:win-scale), (eq:lp-split), and~(eq:low-pass) proves~(eq:density-est).
 
 ## Single-Scale \texorpdfstring{$\varepsilon = 0$
 {eps=0} Frequency-Localized Generators}
@@ -420,11 +428,11 @@ We next supply the $\varepsilon = 0$ single-scale wave estimates required by Pro
 **Lemma (Single-scale $\varepsilon = 0$ decay generators).** 
 For all integers $m \ge 1$ and all $h \in L^p(\R^d)$:
 
-- [(i)] (Plancherel, $d \ge 2$) At $p = q = 2$, $\|M_0 \cP_m h\|_{L^2(\R^d)} \lesssim_d 2^{-m\frac{d - 2}{2}}\|h\|_{L^2(\R^d)}$.
+- (Plancherel, $d \ge 2$) At $p = q = 2$, $\|M_0 \cP_m h\|_{L^2(\R^d)} \lesssim_d 2^{-m\frac{d - 2}{2}}\|h\|_{L^2(\R^d)}$.
 
-- [(ii)] (Wave Strichartz, $d \ge 3$) For $p = 2$, $q_c := \frac{2(d + 1)}{d - 1} > 2$, and $\beta_c := \frac{d}{q_c} - \frac{1}{2} = \frac{d^2 - 2d - 1}{2(d + 1)} > 0$, $\|M_0 \cP_m h\|_{L^{q_c}(\R^d)} \lesssim_d 2^{-m\beta_c}\|h\|_{L^2(\R^d)}$.
+- (Wave Strichartz, $d \ge 3$) For $p = 2$, $q_c := \frac{2(d + 1)}{d - 1} > 2$, and $\beta_c := \frac{d}{q_c} - \frac{1}{2} = \frac{d^2 - 2d - 1}{2(d + 1)} > 0$, $\|M_0 \cP_m h\|_{L^{q_c}(\R^d)} \lesssim_d 2^{-m\beta_c}\|h\|_{L^2(\R^d)}$.
 
-- [(iii)] (Planar bilinear-cone family, $d = 2$) For $\theta \in (0, 1]$, set $\frac{1}{p_\theta} := \frac{4 - \theta}{8}$, $\frac{1}{q_\theta} := \frac{12 - 7\theta}{24}$, and $\beta_\theta := \frac{\theta}{24} > 0$, so $2 < p_\theta < q_\theta \le \frac{24}{5}$ and $p_\theta \le \frac{8}{3}$. Then $\|M_0 \cP_m h\|_{L^{q_\theta}(\R^2)} \lesssim_\theta 2^{-m\beta_\theta}\|h\|_{L^{p_\theta}(\R^2)}$.
+- (Planar bilinear-cone family, $d = 2$) For $\theta \in (0, 1]$, set $\frac{1}{p_\theta} := \frac{4 - \theta}{8}$, $\frac{1}{q_\theta} := \frac{12 - 7\theta}{24}$, and $\beta_\theta := \frac{\theta}{24} > 0$, so $2 < p_\theta < q_\theta \le \frac{24}{5}$ and $p_\theta \le \frac{8}{3}$. Then $\|M_0 \cP_m h\|_{L^{q_\theta}(\R^2)} \lesssim_\theta 2^{-m\beta_\theta}\|h\|_{L^{p_\theta}(\R^2)}$.
 
 **Proof.** 
 First take $h \in \mathcal{S}(\R^d)$, independently of Section~(sec:prelim). By stationary phase on $\mathbb{S}^{d-1}$ \cite[Ch.~VIII, \S 1.2.1 and \S 3.1]{Stein1993}, for all $|\zeta| \ge \frac{1}{2}$,
@@ -480,16 +488,20 @@ where $\kappa_i(W) := 1 - r w_1$ and $\kappa_j(W) := 1 - s w_2$ depend on $(p, q
 \begin{equation}
 W = (w_1, w_2) = W(p, q, \beta_*) := \Bigl(\frac{\beta_* + \frac{1}{p}}{1 + \beta_*},\, \frac{q(1 + \beta_*) - 1}{q(1 + \beta_*)}\Bigr).
 \end{equation}
-Notice that $W = P_1 = (0, 1)$ satisfies~(eq:master-level) trivially with constant $1$, since $T_{S, \E}^{\cG_S}\one_{F_i} \le 1$ implies $2^{i+j}\int_{G_j} T_{S, \E}^{\cG_S}\one_{F_i} \le 2^{i + (1-s)j} Y_j$. Moreover, for $\E = (0, \infty)$, $W = P_4$ satisfies~(eq:master-level) in every dimension $d \ge 2$ via Lemma~(lem:generators)(ii) ($d \ge 3$) and Lemma~(lem:generators)(iii) at $\theta = 1$ ($d = 2$).
+Notice that $W = P_1 = (0, 1)$ satisfies~(eq:master-level) trivially with constant $1$, since $T_{S, \E}^{\cG_S}\one_{F_i} \le 1$ implies $2^{i+j}\int_{G_j} T_{S, \E}^{\cG_S}\one_{F_i} \le 2^{i + (1-s)j} Y_j$. Moreover, for $\E = (0, \infty)$, the vertex mapping~(eq:vertex-map) shows that $W = P_4$ satisfies~(eq:master-level) in every dimension $d \ge 2$ via Lemma~(lem:generators)(ii) ($d \ge 3$) and Lemma~(lem:generators)(iii) at $\theta = 1$ ($d = 2$).
 
-The geometric reason open boundary edges sum without logarithmic loss—whereas vertices diverge—is affine collinearity of the exponent linear form $\kappa_i(W)i + \kappa_j(W)j$.
+The geometric reason open boundary edges sum without logarithmic loss---whereas vertices diverge---is affine collinearity of the exponent linear form $\kappa_i(W)i + \kappa_j(W)j$.
 
 **Lemma (Affine collinearity and cone summation).** 
 Let $a, b \in \R$ with $b > 0$, set $P(u) := (u, a - bu)$, let $(\frac{1}{r}, \frac{1}{s}) = P(u)$ with $r, s > 0$, and put $m := bs/r > 0$.
 
-- [(1)] For every point $W = P(w)$ on the line, $\kappa_i(P(w))\,i + \kappa_j(P(w))\,j = -r(w - u)(i - mj)$ for all $i, j \in \R$.
+- For every point $W = P(w)$ on the line, $\kappa_i(P(w))\,i + \kappa_j(P(w))\,j = -r(w - u)(i - mj)$ for all $i, j \in \R$.
 
-- [(2)] If two vertices $W_- = P(w_-)$ and $W_+ = P(w_+)$ with $w_- < u < w_+$ satisfy~(eq:master-level) with constants $C_-, C_+$, then setting $\gamma_* := r\min(u - w_-,\, w_+ - u) > 0$ yields $2^{i+j}\int_{G_j} T_{S, \E}^{\cG_S}\one_{F_i} \le \max(C_-, C_+) 2^{-\gamma_*|i - mj|}(X_i + Y_j)$ for all $(i, j) \in \Z_{\ge 0}^2$, and summing over $(i, j) \in \Z_{\ge 0}^2$ establishes~(eq:level-sum).
+- If two vertices $W_- = P(w_-)$ and $W_+ = P(w_+)$ with $w_- < u < w_+$ satisfy~(eq:master-level) with constants $C_-, C_+$, then setting $\gamma_* := r\min(u - w_-,\, w_+ - u) > 0$ yields
+\[
+2^{i+j}\int_{G_j} T_{S, \E}^{\cG_S}\one_{F_i}(x)\,dx \le \max(C_-, C_+)\,2^{-\gamma_*|i - mj|}\bigl(X_i + Y_j\bigr) \qquad ((i, j) \in \Z_{\ge 0}^2),
+\]
+and summing over $(i, j) \in \Z_{\ge 0}^2$ establishes~(eq:level-sum).
 
 **Proof.** 
 Since $ru = 1$ and $s(a - bu) = 1$, we have $\kappa_i(P(w)) = 1 - rw = -r(w - u)$ and $\kappa_j(P(w)) = 1 - s(a - bw) = bs(w - u) = r(w - u)m$, proving~(1). For~(2), apply $W_-$ when $i \le mj$ and $W_+$ when $i \ge mj$, and sum using $\sup_{x_0 \in \R}\sum_{n \in \Z} 2^{-\delta|n - x_0|} \le \frac{2}{1 - 2^{-\delta}}$ for $\delta \in \{\gamma_* m, \gamma_*\}$.
@@ -504,7 +516,7 @@ On $(P_4 P_3)$ for $d = 2$, the edge lies on $P(u) = (u, 2 - 3u)$ with $u = \fra
 ## Critical Vertices \texorpdfstring{$P_4$
 {P4} and \texorpdfstring{$P_3$}{P3} and Sharp Weighted Theory}
 
-At a critical vertex such as $P_4$, straddling fails inside the critical cone $c_1 j \le i \le c_2 j$, and summing the level-set-separated estimate of Proposition~(prop:density) individually over $(i, j)$ hits an exact barrier $\frac{\eta_1}{r_4} + \frac{\eta_2}{s_4} = 1$ (Proposition~(prop:sharpness)(i)). To break this barrier below $1$ and achieve log-free mixed Lorentz bounds on both sides of $P_4$, we deploy two complementary cone-grouping engines: bilinear high-low frequency orthogonality in Slot~2 (Lemma~(lem:bilinear), yielding $\Sp_m(L^{r_4}, L^{s_4, 1})$ and $\kappa_*(d) \le \frac{1}{3}$), and global frequency regrouping paired with a composed-kernel shell-cube Schur test in Slot~1 (Proposition~(prop:schur), yielding $\Sp_m(\one_F, L^{s_4(\alpha)})$ and $\Sp_1(L^{r_4(\alpha), 1}, L^{s_4(\alpha)})$ at every fractal corner $P_4(\alpha)$ without invoking \cite{LeeZhao2026}).
+At a critical vertex such as $P_4$, straddling fails inside the critical cone $c_1 j \le i \le c_2 j$, and summing the level-set-separated estimate of Proposition~(prop:density) individually over $(i, j)$ hits an exact barrier $\frac{\eta_1}{r_4} + \frac{\eta_2}{s_4} = 1$ (Proposition~(prop:sharpness)(i)). To break this barrier below $1$ and achieve log-free mixed Lorentz bounds on both sides of $P_4$, we deploy two complementary cone-grouping engines: bilinear high-low frequency orthogonality in Slot~2 (Lemma~(lem:bilinear), yielding $\Sp_m(L^{r_4}, L^{s_4, 1})$ and $\kappa_*(d) \le \frac{1}{3}$), and global frequency regrouping paired with a composed-kernel shell-cube Schur test in Slot~1 (Proposition~(prop:schur), yielding $\Sp_m(\one_F, L^{s_4(\alpha)})$ and $\Sp_1(L^{r_4(\alpha), 1}, L^{s_4(\alpha)})$ at every fractal corner $P_4(\alpha)$ without invoking Lee and Zhao \cite{LeeZhao2026}).
 
 ### Endpoint Lorentz, dual semi-restricted, and sub-unit log Orlicz bounds
 
@@ -513,9 +525,9 @@ We begin with elementary local Orlicz and Lorentz comparison inequalities.
 **Lemma (Orlicz and local Lorentz embeddings).** 
 Let $1 < p < \infty$, let $Q \subset \R^d$ be a cube, and let $h$ be bounded measurable on $Q$.
 
-- [(i)] For every $\kappa \in (0, 1]$ and $\varepsilon \in (0, 1]$, $\avg{|h|}{Q, \Phi_{p, \kappa p}} \le 2^{1/p} e\,\varepsilon^{-\kappa}\,\avg{|h|}{Q, p(1 + \varepsilon)}$.
+- For every $\kappa \in (0, 1]$ and $\varepsilon \in (0, 1]$, $\avg{|h|}{Q, \Phi_{p, \kappa p}} \le 2^{1/p} e\,\varepsilon^{-\kappa}\,\avg{|h|}{Q, p(1 + \varepsilon)}$.
 
-- [(ii)] We have $\avg{|h|}{Q, p} \le \avg{|h|}{Q, L^{p, 1}} \le \|h\|_{L^\infty(Q)}$. Moreover, for every $\varepsilon \in (0, 1]$ and every $\eta > p - 1$,
+- We have $\avg{|h|}{Q, p} \le \avg{|h|}{Q, L^{p, 1}} \le \|h\|_{L^\infty(Q)}$. Moreover, for every $\varepsilon \in (0, 1]$ and every $\eta > p - 1$,
 \[
 \avg{|h|}{Q, L^{p, 1}} \le 2\,\varepsilon^{-(1 - \frac{1}{p})}\,\avg{|h|}{Q, p(1 + \varepsilon)}, \qquad \avg{|h|}{Q, L^{p, 1}} \le \Bigl(1 + \Bigl(\frac{p - 1}{\eta - (p - 1)}\Bigr)^{1 - \frac{1}{p}}\Bigr)\avg{|h|}{Q, \Phi_{p, \eta}}.
 \]
@@ -532,14 +544,14 @@ For $\eta > p - 1$ and $a := \avg{|h|}{Q, \Phi_{p, \eta}} > 0$, rescaling $h \ma
 To beat the level-set-separated barrier of Proposition~(prop:sharpness)(i), we regroup all cone levels $i \in I_j$ inside each frequency annulus $\cP_{k+m}$ at the balance cutoff $m(i, j)$ that equates low-pass $f$-density with high-pass $X_i$-energy. Paired with bilinear off-diagonal $m$-decay (part~(b) below), this replaces an $\ell^1$ sum over the $O(j)$ active levels by an $\ell^p$ sum, dropping the total logarithmic exponent from $1$ to $\frac{1}{p(1 + \beta_*)} = \frac{1 - 1/r_4}{p - 1}$. Pushing $p$ upward along the $W(p, q, \beta_*) = P_4$ curve toward the Lee--Roncal--Zhang--Zhao endpoint $q_{\mathrm{lo}}(d)$ then minimizes $\frac{1}{p(1 + \beta_*)}$ down to $\kappa_*(d)$.
 
 **Lemma (Bilinear high-low generators, subadditive summation, and cone telescoping).** 
-\leavevmode
+The following three estimates hold.
 
-- [(a)] Let $d \ge 2$, and set $q_{\mathrm{lo}}(d) := \frac{2(d^2 + 2d - 1)}{d^2 - 1}$ for $d \in \{2, 3\}$ and $q_{\mathrm{lo}}(d) := \frac{2(d^2 + 6d + 1)}{(d - 1)(d + 5)}$ for $d \ge 4$. For every $\kappa \in (\kappa_*(d), 1]$ (and at $\kappa = \frac{d + 1}{d^2 + 1}$ for $d \ge 3$), there exist $2 \le p < q < \infty$, $\beta_* > 0$, and $\gamma_* > 0$ such that $W(p, q, \beta_*) = P_4$, $\frac{1}{p(1 + \beta_*)} \le \kappa$, and for all $m_1, m_2 \ge 1$ and $u_1, u_2 \in L^p(\R^d)$,
+- Let $d \ge 2$, and set $q_{\mathrm{lo}}(d) := \frac{2(d^2 + 2d - 1)}{d^2 - 1}$ for $d \in \{2, 3\}$ and $q_{\mathrm{lo}}(d) := \frac{2(d^2 + 6d + 1)}{(d - 1)(d + 5)}$ for $d \ge 4$. For every $\kappa \in (\kappa_*(d), 1]$ (and at $\kappa = \frac{d + 1}{d^2 + 1}$ for $d \ge 3$), there exist $2 \le p < q < \infty$, $\beta_* > 0$, and $\gamma_* > 0$ such that $W(p, q, \beta_*) = P_4$, $\frac{1}{p(1 + \beta_*)} \le \kappa$, and for all $m_1, m_2 \ge 1$ and $u_1, u_2 \in L^p(\R^d)$,
 \begin{equation}
 \Bigl\|\sup_{1/2 < t \le 1} \bigl|(A_t \cP_{m_1} u_1)(A_t \cP_{m_2} u_2)\bigr|\Bigr\|_{L^{q/2}(\R^d)} \lesssim_{d, p, q, \gamma_*} 2^{-(m_1 + m_2)\beta_*}\,2^{-\gamma_*|m_1 - m_2|}\,\|u_1\|_{L^p}\,\|u_2\|_{L^p}.
 \end{equation}
 
-- [(b)] Let $(R, dx)$ be a measure space, $2 \le p \le q < \infty$ with $q > 2$, and $\delta > 0$. Let $\{T_m(t)\}_{m=1}^N$ be measurable on $R \times I$ ($t \mapsto T_m(t)(x)$ continuous on $I$, or $I$ countable) obeying
+- Let $(R, dx)$ be a measure space, $2 \le p \le q < \infty$ with $q > 2$, and $\delta > 0$. Let $\{T_m(t)\}_{m=1}^N$ be measurable on $R \times I$ ($t \mapsto T_m(t)(x)$ continuous on $I$, or $I$ countable) obeying
 \[
 \Bigl\|\sup_{t \in I}\bigl|T_{m_1}(t)T_{m_2}(t)\bigr|\Bigr\|_{L^{q/2}(R)} \le 2^{-\delta|m_1 - m_2|} a_{m_1} a_{m_2} \qquad (a_m \ge 0).
 \]
@@ -548,7 +560,7 @@ Then
 \Bigl\|\sup_{t \in I}\Bigl|\sum_{m=1}^N T_m(t)\Bigr|\Bigr\|_{L^q(R)}^p \lesssim_{q, \delta} \Bigl(\sum_{m=1}^N a_m^q\Bigr)^{\frac{p}{q}} \le \sum_{m=1}^N a_m^p.
 \end{equation}
 
-- [(c)] Let $\E \subseteq (0, \infty)$ be nonempty, $2 \le p \le q < \infty$, $\beta_* > 0$, $(1/r_*, 1/s_*) := W(p, q, \beta_*)$, $0 < c_1 < c_2 < \infty$, $0 \le \eta_1 \le r_*$, $0 \le \eta_2 \le s_*$, and $a := \eta_1 + \eta_2$. On $Q_0 = [0, 1)^d$ under Lemma~(lem:goodcube) for $(\Phi_{r_*, \eta_1}, \Phi_{s_*, \eta_2})$ (with $\alpha_0 = \beta_0 = 1$ by homogeneity), fix $j \ge 0$ with $I_j := [c_1 j, c_2 j] \cap \Z_{\ge 0} \neq \emptyset$ and define
+- Let $\E \subseteq (0, \infty)$ be nonempty, $2 \le p \le q < \infty$, $\beta_* > 0$, $(1/r_*, 1/s_*) := W(p, q, \beta_*)$, $0 < c_1 < c_2 < \infty$, $0 \le \eta_1 \le r_*$, $0 \le \eta_2 \le s_*$, and $a := \eta_1 + \eta_2$. On $Q_0 = [0, 1)^d$ under Lemma~(lem:goodcube) for $(\Phi_{r_*, \eta_1}, \Phi_{s_*, \eta_2})$ (with $\alpha_0 = \beta_0 = 1$ by homogeneity), fix $j \ge 0$ with $I_j := [c_1 j, c_2 j] \cap \Z_{\ge 0} \neq \emptyset$ and define
 \begin{align*}
 f^{(j)} &:= \sum_{i \in I_j} 2^i\one_{F_i}, &
 m(i, j) &:= \bigl\lfloor (r_* - 1)i + (s_* - 1)j + a\log_2(1 + j) \bigr\rfloor + 1 \ge 1, \\
@@ -566,7 +578,7 @@ together with $\mathcal{I}^{(1, M)}_{k, j} := \sup_{t \in \E \cap (2^{-k-1}, 2^{
 **Proof.** 
 For~(a), by Lee and Zhao \cite[\S 7.2]{LeeZhao2026} (rescaling $(x, t) \mapsto (2x, 2t)$ places $\supp\widehat{\cP_m u}$ inside $(2^{m-1}, 2^{m+1})$ at $\ell = 2^m \ge 2$),~(eq:bilinear-gen) holds at $(p_a, q_a, \beta_a, \gamma_a) = (2, q_c, \beta_c, \gamma_d)$ with $\gamma_d \in (0, \frac{1}{d+1})$ and $\frac{1}{p_a(1 + \beta_a)} = \frac{d + 1}{d^2 + 1}$ for $d \ge 3$, and at $(\frac{5}{2}, 5, 0, \delta_2)$ with $\delta_2 > 0$ for $d = 2$.
 
-Put $q_{\mathrm{hi}} := 5$ ($d = 2$) and $q_{\mathrm{hi}} := q_c$ ($d \ge 3$). For $q_b \in (q_{\mathrm{lo}}(d), q_{\mathrm{hi}})$, setting $\frac{1}{p_b} := 1 - \frac{d + 1}{(d - 1)q_b}$ and $\beta_b := \frac{d}{q_b} - \frac{1}{p_b} > 0$ gives $2 < p_b < q_b < q_4$ and $W(p_b, q_b, \beta_b) = P_4$. Combining Lee, Roncal, Zhang, and Zhao \cite[Proposition~2.1 for $d \in \{2, 3\}$; \S 3.3 and Remark~3.8 for $d \ge 4$]{LRZZ2025} (via \cite{HNS2011, HeoYang2011}) with~(eq:halfwave)--(eq:sobolev-t) and Cauchy--Schwarz in $L^{q_b}$ gives~(eq:bilinear-gen) at $(p_b, q_b, \beta_b, 0)$.
+Put $q_{\mathrm{hi}} := 5$ ($d = 2$) and $q_{\mathrm{hi}} := q_c$ ($d \ge 3$). For $q_b \in (q_{\mathrm{lo}}(d), q_{\mathrm{hi}})$, setting $\frac{1}{p_b} := 1 - \frac{d + 1}{(d - 1)q_b}$ and $\beta_b := \frac{d}{q_b} - \frac{1}{p_b} > 0$ gives $2 < p_b < q_b < q_4$ and $W(p_b, q_b, \beta_b) = P_4$. Combining Lee, Roncal, Zhang, and Zhao \cite[Proposition~2.1 for $d \in \{2, 3\}$; \S 3.3 and Remark~3.8 for $d \ge 4$]{LRZZ2025} (via Heo, Nazarov, and Seeger \cite{HNS2011} and Heo and Yang \cite{HeoYang2011}) with~(eq:halfwave)--(eq:sobolev-t) and Cauchy--Schwarz in $L^{q_b}$ gives~(eq:bilinear-gen) at $(p_b, q_b, \beta_b, 0)$.
 
 Bilinear Riesz--Thorin interpolation \cite[Theorem~4.4.1]{BerghLofstrom1976} over finite $E' \subset (\frac{1}{2}, 1]$ with weight $1 - \tau$ on $(p_a, q_a)$ and $\tau \in (0, 1)$ on $(p_b, q_b)$ preserves $W(p_\tau, q_\tau, \beta_\tau) = P_4$ (since the relation is affine in $(\frac{1}{p}, \frac{1}{q}, \beta)$) with $\gamma_\tau = (1 - \tau)\gamma_a > 0$. As $q_b \downarrow q_{\mathrm{lo}}(d)$ and $\tau \uparrow 1$, $\frac{1}{p_\tau(1 + \beta_\tau)} = \frac{1 - 1/r_4}{p_\tau - 1} \downarrow \kappa_*(d)$.
 
@@ -576,7 +588,11 @@ For~(b), put $k := \lceil q \rceil \ge 3$, $P_{m_1, m_2}(x) := \sup_{t \in I}|T_
 \]
 raising to $\frac{p}{q} \in (0, 1]$ yields~(eq:subadd-sum).
 
-For~(c), for $M > \max_{i \in I_j} m(i, j)$, telescoping $S_{k+M} f^{(j)} = \sum_{i \in I_j} 2^i S_{k + m(i, j)}\one_{F_i} + \sum_{m=1}^{M-1} \cP_{k+m} h_{j, m}$ and applying~(eq:single-scale-lp0) along $M_\nu \to \infty$ gives the pointwise bound. For $\mathcal{I}^{(2)}_{k, j}$, the low-pass kernel estimate of Section~(sec:density), the inequality $2^i 2^{m(i, j)} \le 2 \cdot 2^{r_* i} 2^{(s_* - 1)j}(1 + j)^a$, $1 + i \ge \min(1, c_1)(1 + j)$, and Lemma~(lem:goodcube)(1) yield $\mathcal{I}^{(2)}_{k, j}(x) \lesssim_{d, r_*, c_1} 2^{(s_* - 1)j}(1 + j)^{\eta_2}$ on $G_j^{(k)}$, proving the first bound of~(eq:cone-energy).
+For~(c), when $M > \max_{i \in I_j} m(i, j)$ we telescope
+\[
+S_{k+M} f^{(j)} = \sum_{i \in I_j} 2^i S_{k + m(i, j)}\one_{F_i} + \sum_{m=1}^{M-1} \cP_{k+m} h_{j, m},
+\]
+and apply~(eq:single-scale-lp0) along $M_\nu \to \infty$ to obtain the pointwise bound. For $\mathcal{I}^{(2)}_{k, j}$, the low-pass kernel estimate of Section~(sec:density), the inequality $2^i 2^{m(i, j)} \le 2 \cdot 2^{r_* i} 2^{(s_* - 1)j}(1 + j)^a$, $1 + i \ge \min(1, c_1)(1 + j)$, and Lemma~(lem:goodcube)(1) yield $\mathcal{I}^{(2)}_{k, j}(x) \lesssim_{d, r_*, c_1} 2^{(s_* - 1)j}(1 + j)^{\eta_2}$ on $G_j^{(k)}$, proving the first bound of~(eq:cone-energy).
 
 For the second bound of~(eq:cone-energy), disjointness of $\{F_i\}$, swapping sums, $m(i, j) > (r_* - 1)i + (s_* - 1)j + a\log_2(1 + j)$, the identity $(p - r_*) - p(r_* - 1)\beta_* = 0$ (from $W_1(p, q, \beta_*) = 1/r_*$), and $1 + i \ge \min(1, c_1)(1 + j)$ give the claimed estimate.
 
@@ -585,9 +601,9 @@ Direct outer stopping on local $L^{r_*, 1}$ averages via a weighted $L^1$ surrog
 **Lemma (Slot-1 indicator-to-Lorentz upgrade and generator-to-corner domination).** 
 Let $\E \subseteq (0, \infty)$ be nonempty, and let $1 < r_*, s_* < \infty$ satisfy $\delta := \frac{1}{r_*} + \frac{1}{s_*} - 1 > 0$.
 
-- [(a)] Let $Y \in \{L^{s_*}, L^{s_*, 1}\}$. Suppose there exists $C_2 < \infty$ such that for every bounded measurable $F \subset \R^d$ and every nonnegative bounded compactly supported measurable $g$, there exists a $\frac{1}{2}$-sparse $\cS \subset \fQ$ with $\int_{\R^d} (\M_\E \one_F)\,g \le C_2\sum_{Q \in \cS} |Q|\,\avg{\one_F}{Q, r_*}\,\avg{g}{Q, Y}$. Then $\M_\E \in \Sp_1(L^{r_*, 1}, Y)$ with constant $C(d, r_*, s_*)\,C_2$.
+- Let $Y \in \{L^{s_*}, L^{s_*, 1}\}$. Suppose there exists $C_2 < \infty$ such that for every bounded measurable $F \subset \R^d$ and every nonnegative bounded compactly supported measurable $g$, there exists a $\frac{1}{2}$-sparse $\cS \subset \fQ$ with $\int_{\R^d} (\M_\E \one_F)\,g \le C_2\sum_{Q \in \cS} |Q|\,\avg{\one_F}{Q, r_*}\,\avg{g}{Q, Y}$. Then $\M_\E \in \Sp_1(L^{r_*, 1}, Y)$ with constant $C(d, r_*, s_*)\,C_2$.
 
-- [(b)] If~(eq:single-scale-gen) holds for $(p, q, \beta_*)$ ($2 \le p \le q < \infty$, $\beta_* > 0$) with $(1/r_*, 1/s_*) := W(p, q, \beta_*)$ obeying $\frac{1}{r_*} + \frac{1}{s_*} > 1$, then $\M_\E \in \Sp_m(\one_F, L^{s_*, 1})$ and hence $\M_\E \in \Sp_1(L^{r_*, 1}, L^{s_*, 1})$.
+- If~(eq:single-scale-gen) holds for $(p, q, \beta_*)$ ($2 \le p \le q < \infty$, $\beta_* > 0$) with $(1/r_*, 1/s_*) := W(p, q, \beta_*)$ obeying $\frac{1}{r_*} + \frac{1}{s_*} > 1$, then $\M_\E \in \Sp_m(\one_F, L^{s_*, 1})$ and hence $\M_\E \in \Sp_1(L^{r_*, 1}, L^{s_*, 1})$.
 
 **Proof.** 
 For~(a), given a nested dyadic lattice $\D' = \D^{(\omega)}$, define its dyadic Hardy--Littlewood maximal operator $M^{\D'} u(x) := \sup_{Q \in \D',\, x \in Q} |Q|^{-1}\int_Q |u|\,dy$. We first record dyadic Kolmogorov $L^{1/r_*}$ packing: for any $P \in \D'$, measurable $F$ with $\gamma := |F \cap P|/|P| > 0$, and $\frac{1}{2}$-sparse $\cS' \subset \{Q \in \D' : Q \subseteq P\}$, splitting the layer-cake integral of $(M^{\D'}(\one_{F \cap P}))^{1/r_*}$ on $P$ at $\lambda = \gamma$ gives
@@ -600,7 +616,7 @@ When $Y = L^{s_*, 1}$, set $\widetilde{E}_\ell := \{x \in P : 2^\ell\beta_P < g(
 
 Setting $\sigma_\ell := 2^\ell|\widetilde{E}_\ell|^{1/s_*}/S_P$ and $H_P := \sum_{\ell \in I_+} 2^{s_*\ell}\sigma_\ell^{-(s_*-1)}\one_{\widetilde{E}_\ell}$ (so $\int_P H_P = S_P^{s_*} \le 2^{s_*}|P|$), H\"older $(s_*', s_*)$ gives $\avg{g}{P', L^{s_*, 1}} \le \beta_P + 2\beta_P(|P'|^{-1}\int_{P'} H_P)^{1/s_*}$, so $\int_{P'} H_P > 2 \cdot 2^{s_*}|P'|$ on $\mathrm{ch}(P)$ and again $\sum_{P' \in \mathrm{ch}(P)} |P'| < \frac{1}{2}|P|$.
 
-To assemble globally, assume $I := \int_{\R^d}(\M_\E f)g > 0$ with $\supp f, \supp g \subseteq K$ and $\diam(K) > 0$. Pick $L_0 = 2^{k_0} \in (\diam(K), 2\diam(K)]$, cover $K$ by a side-$L_0$ cube $B_K$, and choose $Q_* \in \D^{(\omega_0)}$ with $3B_K \subseteq Q_*$ and $\ell(Q_*) = 8L_0$ (Section~(sec:lattices)). Putting $F_i := \{x \in K : 2^i < f(x) \le 2^{i+1}\}$ ($i \in \Z$) gives $I \le \sum_{i \in \Z} 2^{i+1}\int(\M_\E\one_{F_i})g$. By hypothesis, select $\frac{1}{2}$-sparse $\cS_i \subset \fQ$ and split $\cS_i^{(\omega)} := \cS_i \cap \D^{(\omega)}$.
+To assemble globally, assume $I := \int_{\R^d}(\M_\E f)g > 0$, where $\supp f$ and $\supp g$ lie in $K$ with $\diam(K) > 0$. Pick $L_0 = 2^{k_0} \in (\diam(K), 2\diam(K)]$, cover $K$ by a side-$L_0$ cube $B_K$, and choose $Q_* \in \D^{(\omega_0)}$ with $3B_K \subseteq Q_*$ and $\ell(Q_*) = 8L_0$ (Section~(sec:lattices)). Putting $F_i := \{x \in K : 2^i < f(x) \le 2^{i+1}\}$ ($i \in \Z$) gives $I \le \sum_{i \in \Z} 2^{i+1}\int(\M_\E\one_{F_i})g$. By hypothesis, select $\frac{1}{2}$-sparse $\cS_i \subset \fQ$ and split $\cS_i^{(\omega)} := \cS_i \cap \D^{(\omega)}$.
 
 For each $\omega \in \{0, 1, 2\}^d$, at most $2^d$ large cubes $Q \in \D^{(\omega)}$ of side length $2^m L_0$ ($m \ge 1$) meet $K$, each obeying $|Q|\avg{\one_{F_i}}{Q, r_*}\avg{g}{Q, Y} \le 2^{-md\delta} 8^{d\delta}|Q_*|\avg{\one_{F_i}}{Q_*, r_*}\avg{g}{Q_*, Y}$; summing $m \ge 1$ and $\sum_{i \in \Z} 2^{i+1}\avg{\one_{F_i}}{Q_*, r_*} \le 4\avg{f}{Q_*, L^{r_*, 1}}$ yields $\lesssim_{d, r_*, s_*} |Q_*|\avg{f}{Q_*, L^{r_*, 1}}\avg{g}{Q_*, Y}$.
 
@@ -610,16 +626,16 @@ For~(b), apply Lemma~(lem:goodcube) ($\eta_1 = \eta_2 = 0$) to $f = \one_F$ and 
 
 Applying Proposition~(prop:density) at $N := (\tilde{\alpha}^{-r_*(1-1/p)}\tilde{\beta}^{-s_*/q})^{1/(1+\beta_*)} \ge 1$ balances both terms of~(eq:density-est) to $\lesssim |S|\tilde{\alpha}\tilde{\beta} \le |S|\alpha_0\beta_0$. Proposition~(prop:recursion)(b) gives $\Sp_m(\one_F, L^{s_*, 1})$, and part~(a) yields $\Sp_1(L^{r_*, 1}, L^{s_*, 1})$.
 
-We now establish the dual semi-restricted bound $\Sp_m(\one_F, L^{s_4(\alpha)})$ uniformly across all $0 < \alpha \le 1$ without invoking \cite{LeeZhao2026}. After regrouping by global frequency $\ell = k + m_j$, the dual linear functionals $w_{j, \ell}$ have widely separated radii $\tilde{t}_{j, \ell} \sim 2^{m_j}$; a Schur test on the composed spherical kernel $K_{t_1, t_2} = \sigma_{t_1} * \sigma_{t_2} * \Phi$, coupled with the good-cube $g$-density constraint at scales $2^{m_1}$ and $2^{m_2}$, forces exponential off-diagonal decay across the entire critical cone.
+We now establish the dual semi-restricted bound $\Sp_m(\one_F, L^{s_4(\alpha)})$ uniformly across all $0 < \alpha \le 1$ without invoking Lee and Zhao \cite{LeeZhao2026}. After regrouping by global frequency $\ell = k + m_j$, the dual linear functionals $w_{j, \ell}$ have widely separated radii $\tilde{t}_{j, \ell} \sim 2^{m_j}$; a Schur test on the composed spherical kernel $K_{t_1, t_2} = \sigma_{t_1} * \sigma_{t_2} * \Phi$, coupled with the good-cube $g$-density constraint at scales $2^{m_1}$ and $2^{m_2}$, forces exponential off-diagonal decay across the entire critical cone.
 
 In $d = 2$, the $L^2$ Schur $r$-exponent $-\frac{d - 3}{2} = +\frac{1}{2}$ grows across all $0 < \alpha \le 1$ (and for $\alpha \ge \frac{1}{2}$, in particular at $P_4$ where $r_4 = \frac{5}{2} > 2$, every $P_4(\alpha)$-generator satisfies $p > r_4(\alpha) \ge 2$, precluding $p = 2$). Using two generators $2 < p < p_{\mathrm{hi}}$ and H\"older interpolation between $L^{p_{\mathrm{hi}}'}$ and the unsigned $L^2$ Schur bound at weight $1 - \theta$ therefore restores net exponential decay in $r$ uniformly across all $0 < \alpha \le 1$ whenever $(1 - \theta)(-p_{\mathrm{hi}}'\beta_{\mathrm{hi}}) + \frac{1}{2}\theta < 0$.
 
 **Proposition (Composed-kernel Schur test and unified dual closure at $P_4(\alpha)$).** 
 Let $d \ge 2$, $0 < \alpha \le 1$, and let $\E \subseteq (0, \infty)$ be nonempty. Write $(1/r_4(\alpha), 1/s_4(\alpha)) := P_4(\alpha)$, $c_1(\alpha) := s_4(\alpha) - 1 = \frac{d - 1}{d^2 - d + 2\alpha}$, and $c_2(\alpha) := \frac{d(d - 1)(d + 1)}{(d + 1 - 2\alpha)(d^2 - d + 2\alpha)} > c_1(\alpha)$. Suppose:
 
-- [(1)] there exists a generator obeying~(eq:single-scale-gen) whose critical vertex $W_+ = (w_+, w_2)$ lies on the line through $P_4(\alpha)$ and $P_3(\alpha)$ with $w_+ > 1/r_4(\alpha)$;
+- there exists a generator obeying~(eq:single-scale-gen) whose critical vertex $W_+ = (w_+, w_2)$ lies on the line through $P_4(\alpha)$ and $P_3(\alpha)$ with $w_+ > 1/r_4(\alpha)$;
 
-- [(2)] either $d \ge 3$ and~(eq:single-scale-gen) holds at $p = 2$ with $q = q_{p=2}(\alpha) := \frac{2(d - 1 + 2\alpha)}{d - 1}$ and $\beta = \beta_{p=2}(\alpha) := \frac{(d - 1)^2 - 2\alpha}{2(d - 1 + 2\alpha)} > 0$ (where $W(2, q, \beta) = P_4(\alpha)$), or $d = 2$ and~(eq:single-scale-gen) holds at two generators $(p, q, \beta)$ and $(p_{\mathrm{hi}}, q_{\mathrm{hi}}, \beta_{\mathrm{hi}})$ with $2 < p < p_{\mathrm{hi}} < \infty$, $W(p, q, \beta) = W(p_{\mathrm{hi}}, q_{\mathrm{hi}}, \beta_{\mathrm{hi}}) = P_4(\alpha)$, and $\theta := \frac{p' - p_{\mathrm{hi}}'}{2 - p_{\mathrm{hi}}'} \in (0, 1)$ obeying $(1 - \theta)(-p_{\mathrm{hi}}'\beta_{\mathrm{hi}}) + \frac{1}{2}\theta < 0$.
+- either $d \ge 3$ and~(eq:single-scale-gen) holds at $p = 2$ with $q = q_{p=2}(\alpha) := \frac{2(d - 1 + 2\alpha)}{d - 1}$ and $\beta = \beta_{p=2}(\alpha) := \frac{(d - 1)^2 - 2\alpha}{2(d - 1 + 2\alpha)} > 0$ (where $W(2, q, \beta) = P_4(\alpha)$), or $d = 2$ and~(eq:single-scale-gen) holds at two generators $(p, q, \beta)$ and $(p_{\mathrm{hi}}, q_{\mathrm{hi}}, \beta_{\mathrm{hi}})$ with $2 < p < p_{\mathrm{hi}} < \infty$, $W(p, q, \beta) = W(p_{\mathrm{hi}}, q_{\mathrm{hi}}, \beta_{\mathrm{hi}}) = P_4(\alpha)$, and $\theta := \frac{p' - p_{\mathrm{hi}}'}{2 - p_{\mathrm{hi}}'} \in (0, 1)$ obeying $(1 - \theta)(-p_{\mathrm{hi}}'\beta_{\mathrm{hi}}) + \frac{1}{2}\theta < 0$.
 
 Then $\M_\E \in \Sp_m(\one_F, L^{s_4(\alpha)})$ and hence $\M_\E \in \Sp_1(L^{r_4(\alpha), 1}, L^{s_4(\alpha)})$.
 
@@ -643,7 +659,10 @@ Fixing $x_2 \in \widetilde{G}_2$, the ball $B(x_2, 4 \cdot 2^{m_1})$ ($O_d(1)$ c
 
 We next reduce to the critical cone and regroup by global frequency. Apply Proposition~(prop:recursion)(a) ($\eta_1 = \eta_2 = 0$) at $(r_4(\alpha), s_4(\alpha))$ to $f = \one_F$ and arbitrary $h$, rescale $S \to Q_0 = [0, 1)^d$ with $\beta_0 = 1$, rescaled indicator $\one_{F'}$ ($F' \subseteq 3Q_0$), and $h' \ge 0$, and abbreviate $T_{Q_0, \E} := T_{Q_0, \E}^{\cG_{Q_0}}$. If $\alpha_0 > \frac{1}{2}$, $T_{Q_0, \E}\one_{F'} \le 1$ immediately closes~(eq:local-goal), so assume $\alpha_0 \le \frac{1}{2}$ and set $i_0 := \lfloor \log_2(1/\alpha_0) \rfloor \ge 1$.
 
-Directly from~(eq:good-bounds), $X_{i_0} := 2^{r_4(\alpha) i_0}|F'| \le 3^d C_0$ and $|F' \cap B(x, u)| \le C_1 2^{-r_4(\alpha) i_0} u^d$ ($R \in \cG_{Q_0}, x \in R, u \ge \ell(R)$), while Lemma~(lem:goodcube) decomposes $h' \le 2\sum_{j \ge 0} 2^j\one_{G_j}$ with $\sum_j Y_j \le 1 + 3^d C_0$ ($Y_j := 2^{s_4(\alpha) j}|G_j|$) and $|G_j \cap R| \le 3^d C_0 2^{-s_4(\alpha) j}|R|$. We must show $2^{i_0}\sum_{j \ge 0} 2^j\int_{G_j} T_{Q_0, \E}\one_{F'} \lesssim 1$.
+Directly from~(eq:good-bounds), $X_{i_0} := 2^{r_4(\alpha) i_0}|F'| \le 3^d C_0$ and $|F' \cap B(x, u)| \le C_1 2^{-r_4(\alpha) i_0} u^d$ for all $R \in \cG_{Q_0}$, $x \in R$, and $u \ge \ell(R)$. Meanwhile, Lemma~(lem:goodcube) decomposes $h' \le 2\sum_{j \ge 0} 2^j\one_{G_j}$ with $Y_j := 2^{s_4(\alpha) j}|G_j|$, $\sum_j Y_j \le 1 + 3^d C_0$, and $|G_j \cap R| \le 3^d C_0 2^{-s_4(\alpha) j}|R|$. It remains to prove
+\[
+2^{i_0}\sum_{j \ge 0} 2^j\int_{G_j} T_{Q_0, \E}\one_{F'}(x)\,dx \lesssim 1.
+\]
 
 The regions $j > i_0/c_1(\alpha)$ ($T_{Q_0, \E}\one_{F'} \le 1$) and $0 \le j < i_0/c_2(\alpha)$ (Hypothesis~(1) and Lemma~(lem:collinear)(1)) close geometrically. On the cone $J_{\mathrm{cone}} := [i_0/c_2(\alpha), i_0/c_1(\alpha)] \cap \Z_{\ge 0}$, partition $G_j$ into winning-scale sets $\{G_j^{(k)}\}_{k \ge 0}$ (Section~(sec:density)) and select measurable $t(x) \in \E \cap (2^{-k-1}, 2^{-k}]$ via countable dense subsets (Section~(sec:prelim)) obeying $T_{Q_0, \E}\one_{F'}(x) \le 4 A_{t(x)}\one_{F'}(x)$ on $G_j^{(k)}$. Put $m(i_0, j) := \lfloor (r_4(\alpha) - 1)i_0 + (s_4(\alpha) - 1)j \rfloor + 1 \ge 1$, noting the $\alpha$-independent cone ratio
 \[
@@ -709,49 +728,54 @@ Applying H\"older $(q, q')$ on $G_j^{(k)} \cap R$, H\"older $(p, p')$ over $(k, 
 \end{equation}
 For~(a), taking $\eta_1 = \theta\kappa r_4$ and $\eta_2 = (1 - \theta)\kappa s_4$ ($\kappa \in (\kappa_*(d), 1]$, or $\kappa = \frac{d + 1}{d^2 + 1}$ for $d \ge 3$) gives $(1 + \beta_*)\kappa \ge \frac{1}{p}$, so H\"older $(p', p)$ and $\sup_{i \ge 0}\sum_{c_1 j \le i \le c_2 j}(1 + j)^{-1} \le 1 + \ln(c_2/c_1)$ sum~(eq:p4-cone) and close Proposition~(prop:recursion)(a). For $\M \in \Sp_m(L^{r_4}, L^{s_4, 1})$ in~(b), take $\eta_1 = \eta_2 = 0$ and $h = \one_G$ ($G \subseteq S$): at most one $G_{j_0}$ is nonempty, so~(eq:p4-cone) at $j = j_0$ gives $O_d(1)$ with zero logarithm, and Proposition~(prop:recursion)(b) finishes the bound.
 
-For the second bound of~(b) (independent of \cite{LeeZhao2026}), apply Proposition~(prop:schur) at $\alpha = 1$: Hypothesis~(1) holds via $W_+ = P_3$ ($d \ge 3$) or Lemma~(lem:generators)(iii) at $\theta = \frac{1}{2}$ ($d = 2$); Hypothesis~(2) holds via Lemma~(lem:generators)(ii) ($p = 2, q_c, \beta_c$) for $d \ge 3$, and for $d = 2$ via S.~Lee's planar generators (proof of Lemma~(lem:generators)(iii)) $(p, q, \beta) = (\frac{13}{5}, \frac{39}{8}, \frac{1}{39})$ ($p' = \frac{13}{8}$) and $(p_{\mathrm{hi}}, q_{\mathrm{hi}}, \beta_{\mathrm{hi}}) = (\frac{8}{3}, \frac{24}{5}, \frac{1}{24})$ ($p_{\mathrm{hi}}' = \frac{8}{5}$, $\theta = \frac{1}{16}$, $(1 - \theta)(-p_{\mathrm{hi}}'\beta_{\mathrm{hi}}) + \frac{1}{2}\theta = -\frac{1}{32} < 0$).
+For the second bound of~(b) (independent of Lee and Zhao \cite{LeeZhao2026}), apply Proposition~(prop:schur) at $\alpha = 1$: Hypothesis~(1) holds via $W_+ = P_3$ ($d \ge 3$) or Lemma~(lem:generators)(iii) at $\theta = \frac{1}{2}$ ($d = 2$); Hypothesis~(2) holds via Lemma~(lem:generators)(ii) ($p = 2, q_c, \beta_c$) for $d \ge 3$, and for $d = 2$ via S.~Lee's planar generators (proof of Lemma~(lem:generators)(iii)) $(p, q, \beta) = (\frac{13}{5}, \frac{39}{8}, \frac{1}{39})$ ($p' = \frac{13}{8}$) and $(p_{\mathrm{hi}}, q_{\mathrm{hi}}, \beta_{\mathrm{hi}}) = (\frac{8}{3}, \frac{24}{5}, \frac{1}{24})$ ($p_{\mathrm{hi}}' = \frac{8}{5}$, $\theta = \frac{1}{16}$, $(1 - \theta)(-p_{\mathrm{hi}}'\beta_{\mathrm{hi}}) + \frac{1}{2}\theta = -\frac{1}{32} < 0$).
 
-For~(c) ($d \ge 3$), Lemma~(lem:slot1-lorentz)(b) applied to Lemma~(lem:generators)(i) ($W(2, 2, \frac{d-2}{2}) = P_3$, $\frac{2}{p_3} - 1 = \frac{d-2}{d} > 0$) yields $\Sp_m(\one_F, L^{p_3, 1})$ and $\Sp_1(L^{p_3, 1}, L^{p_3, 1})$, and Lemma~(lem:orlicz-lorentz)(ii) gives $\Sp_1(\Phi_{p_3, \eta_1}, \Phi_{p_3, \eta_2})$ for all $\eta_1, \eta_2 > \frac{1}{d - 1}$. Conversely, for $0 \le \eta_1 \le \frac{1}{d - 1}$, set $\beta := \frac{2d - 1}{2d} \in (\frac{d - 1}{d}, 1)$ (so $\beta p_3 > 1$), $G := \{1 \le |x| \le 2\}$, and
+For~(c) ($d \ge 3$), applying Lemma~(lem:slot1-lorentz)(b) to Lemma~(lem:generators)(i) (where $W(2, 2, \frac{d-2}{2}) = P_3$ and $\frac{2}{p_3} - 1 = \frac{d-2}{d} > 0$) gives $\Sp_m(\one_F, L^{p_3, 1})$ and $\Sp_1(L^{p_3, 1}, L^{p_3, 1})$, and Lemma~(lem:orlicz-lorentz)(ii) yields $\Sp_1(\Phi_{p_3, \eta_1}, \Phi_{p_3, \eta_2})$ for all $\eta_1, \eta_2 > \frac{1}{d - 1}$. Conversely, for $0 \le \eta_1 \le \frac{1}{d - 1}$, set $\beta := \frac{2d - 1}{2d} \in (\frac{d - 1}{d}, 1)$ (so $\beta p_3 > 1$), $G := \{1 \le |x| \le 2\}$, and
 \[
 f_\varepsilon(y) := |y|^{-(d - 1)}|\log|y||^{-1}(\log|\log|y||)^{-\beta}\one_{\{\varepsilon \le |y| \le e^{-2}\}} \qquad (0 < \varepsilon < e^{-3}).
 \]
-Substituting $u = \log|\log|y||$ gives $I_0 := \sup_{0 < \varepsilon < e^{-3}} \int_{\R^d} \Phi_{p_3, 1/(d-1)}(f_\varepsilon) < \infty$, while $(\M f_\varepsilon)(x) \ge (f_\varepsilon * \sigma_{|x|})(x) \gtrsim_d (\log|\log\varepsilon|)^{1 - \beta} \to \infty$ on $G$. Set $C_d := \max(1, I_0^{1/p_3})$, and consider any $\frac{1}{2}$-sparse $\fS \subset \fQ$.
+Substituting $u = \log|\log|y||$ shows that $I_0 := \sup_{0 < \varepsilon < e^{-3}} \int_{\R^d} \Phi_{p_3, 1/(d-1)}(f_\varepsilon) < \infty$, while on $G$ we have $(\M f_\varepsilon)(x) \ge (f_\varepsilon * \sigma_{|x|})(x) \gtrsim_d (\log|\log\varepsilon|)^{1 - \beta} \to \infty$. Set $C_d := \max(1, I_0^{1/p_3})$, and consider any $\frac{1}{2}$-sparse $\fS \subset \fQ$.
 
-Cubes meeting $B(0, 1)$ with $\ell(Q) = 2^m > 1$ (at most $6^d$ per $m \ge 1$) obey $\avg{f_\varepsilon}{Q, \Phi_{p_3, \eta_1}} \le a_Q := C_d|Q|^{-1/p_3}(1 + \ln|Q|)^{\eta_1/p_3}$: if $a_Q \ge 1$, $|Q|^{-1}\int_Q \Phi_{p_3, \eta_1}(f_\varepsilon/a_Q) \le I_0/(|Q|a_Q^{p_3}) \le 1$; if $a_Q < 1$, the submultiplicativity $\Phi_{p_3, \eta_1}(ts) \le \Phi_{p_3, \eta_1}(t)\Phi_{p_3, \eta_1}(s)$ ($t \ge 1$) at $t = a_Q^{-1} \in (1, |Q|^{1/p_3}]$ gives $\Phi_{p_3, \eta_1}(a_Q^{-1}) \le |Q|/C_d^{p_3}$ and again $|Q|^{-1}\int_Q \Phi_{p_3, \eta_1}(f_\varepsilon/a_Q) \le 1$. Since $\avg{\one_G}{Q, p_3} \lesssim_d |Q|^{-1/p_3}$, these cubes sum via $2^{-m(d-2)}(1 + md)^{\eta_1/p_3}$.
+Cubes meeting $B(0, 1)$ with $\ell(Q) = 2^m > 1$ (at most $6^d$ per $m \ge 1$) obey
+\[
+\avg{f_\varepsilon}{Q, \Phi_{p_3, \eta_1}} \le a_Q := C_d|Q|^{-\frac{1}{p_3}}(1 + \ln|Q|)^{\frac{\eta_1}{p_3}}.
+\]
+Indeed, if $a_Q \ge 1$, then $|Q|^{-1}\int_Q \Phi_{p_3, \eta_1}(f_\varepsilon/a_Q) \le I_0/(|Q|a_Q^{p_3}) \le 1$; if $a_Q < 1$, the submultiplicativity $\Phi_{p_3, \eta_1}(ts) \le \Phi_{p_3, \eta_1}(t)\Phi_{p_3, \eta_1}(s)$ ($t \ge 1$) at $t = a_Q^{-1} \in (1, |Q|^{1/p_3}]$ gives $\Phi_{p_3, \eta_1}(a_Q^{-1}) \le |Q|/C_d^{p_3}$, and again $|Q|^{-1}\int_Q \Phi_{p_3, \eta_1}(f_\varepsilon/a_Q) \le 1$. Since $\avg{\one_G}{Q, p_3} \lesssim_d |Q|^{-1/p_3}$, these cubes sum via $2^{-m(d-2)}(1 + md)^{\eta_1/p_3}$.
 
-Cubes meeting $B(0, 1)$ with $\ell(Q) \le 1$ lie in $B_* := B(0, 1 + \sqrt{d})$. Set $\lambda_Q := (|Q|^{-1}\int_Q \Phi_{p_3, \eta_1}(f_\varepsilon))^{1/p_3}$. Every cube with $\lambda_Q \ge 1$ obeys
+Cubes meeting $B(0, 1)$ with $\ell(Q) \le 1$ lie in $B_* := B(0, 1 + \sqrt{d})$. Putting $\lambda_Q := (|Q|^{-1}\int_Q \Phi_{p_3, \eta_1}(f_\varepsilon)\,dx)^{1/p_3}$, every cube with $\lambda_Q \ge 1$ obeys
 \[
 \avg{f_\varepsilon}{Q, \Phi_{p_3, \eta_1}} \le \bigl(\MHL(\Phi_{p_3, \eta_1}(f_\varepsilon))\bigr)^{\frac{1}{p_3}} \qquad \text{on } E_Q,
 \]
 which sums to $\lesssim_d 1$ by Kolmogorov's inequality, while cubes with $\lambda_Q < 1$ have average at most $1$ and sum to at most $2|B_*|$. Thus $\Lambda^*_{\Phi_{p_3, \eta_1}, L^{p_3}}(f_\varepsilon, \one_G) \lesssim_d 1$ while $\int_G \M f_\varepsilon \to \infty$.
 
 **Proposition (Level-set cone sharpness and asymmetric boundary approach at $P_4$).** 
-\leavevmode
+At the critical vertex $P_4 = (1/r_4, 1/s_4)$, the following hold.
 
-- [(i)] In the level-set-separated bound of Proposition~(prop:density) at $P_4$, write $A_{i, j} := 2^{i+j}\delta_{F_i}|G_j|$ and $B_{i, j} := 2^{i+j}\delta_{G_j}^{1/p - 1/q}|F_i|^{1/p}|G_j|^{1 - 1/p}$. Then
+- In the level-set-separated bound of Proposition~(prop:density) at $P_4$, write $A_{i, j} := 2^{i+j}\delta_{F_i}|G_j|$ and $B_{i, j} := 2^{i+j}\delta_{G_j}^{1/p - 1/q}|F_i|^{1/p}|G_j|^{1 - 1/p}$. Then
 \[
 \inf_{N > 0}\bigl(N A_{i, j} + N^{-\beta_*} B_{i, j}\bigr) \simeq_d (1 + i)^{-\frac{\eta_1}{r_4}}(1 + j)^{-\frac{\eta_2}{s_4}}\,\widetilde{X}_i^{\frac{1}{p(1 + \beta_*)}}\,\widetilde{Y}_j^{1 - \frac{1}{p(1 + \beta_*)}}.
 \]
 Testing on $\widetilde{Y}_j = (M + 1)^{-1}\one_{M \le j \le 2M}$ and $\widetilde{X}_i \simeq_d M^{-1}\one_{c_1 M \le i \le 2 c_2 M}$ yields cone sum $\gtrsim_d M^{1 - \eta_1/r_4 - \eta_2/s_4} \to \infty$ whenever $\frac{\eta_1}{r_4} + \frac{\eta_2}{s_4} < 1$.
 
-- [(ii)] Combining Theorem~(thm:corners)(b) with Lemma~(lem:orlicz-lorentz)(ii) gives, for all $\varepsilon \in (0, 1]$,
-\[
-\|\M\|_{\Sp_m(r_4, s_4(1+\varepsilon))} \le 2 C_d\,\varepsilon^{-\frac{d - 1}{d^2 + 1}} \qquad \text{and (without \cite{LeeZhao2026})} \qquad \|\M\|_{\Sp_1(r_4(1+\varepsilon), s_4)} \le 2 C_d\,\varepsilon^{-\frac{d + 1}{d^2 + 1}},
-\]
-where $\frac{d - 1}{d^2 + 1} < \kappa_*(d)$ for all $d \ge 2$. Theorem~(thm:corners)(a) ($\theta = 1$) and Lemma~(lem:orlicz-lorentz)(i) further sharpen Slot~1 to $\|\M\|_{\Sp_m(r_4(1+\varepsilon), s_4)} \lesssim_{d, \kappa} \varepsilon^{-\kappa}$ for every $\kappa > \kappa_*(d)$.
+- Combining Theorem~(thm:corners)\textup{(b)} with Lemma~(lem:orlicz-lorentz)\textup{(ii)} gives, for all $\varepsilon \in (0, 1]$,
+\begin{align*}
+\|\M\|_{\Sp_m(r_4, s_4(1+\varepsilon))} &\le 2 C_d\,\varepsilon^{-\frac{d - 1}{d^2 + 1}}, \\
+\|\M\|_{\Sp_1(r_4(1+\varepsilon), s_4)} &\le 2 C_d\,\varepsilon^{-\frac{d + 1}{d^2 + 1}} \qquad \text{(without Lee--Zhao \cite{LeeZhao2026})},
+\end{align*}
+where $\frac{d - 1}{d^2 + 1} < \kappa_*(d)$ for all $d \ge 2$. Theorem~(thm:corners)\textup{(a)} ($\theta = 1$) and Lemma~(lem:orlicz-lorentz)\textup{(i)} further sharpen Slot~1 to $\|\M\|_{\Sp_m(r_4(1+\varepsilon), s_4)} \lesssim_{d, \kappa} \varepsilon^{-\kappa}$ for every $\kappa > \kappa_*(d)$.
 
 ### Weighted \texorpdfstring{$(r, s)_m$
 {(r,s)m}-sparse theory and quantitative optimality}
 
 **Remark.** 
-Write $\Sp[\M] := \{(\frac{1}{r}, \frac{1}{s}) \in [0, 1]^2 : \M \in \Sp(r, s)\}$ and $\Delta_+ := \{(\frac{1}{r}, \frac{1}{s}) \in [0, 1]^2 : \frac{1}{r} + \frac{1}{s} > 1\}$. Inside $\Delta_+$, combining Theorem~(thm:main) with \cite{Lacey2019} and the known single-scale local $L^p \to L^q$ necessity \cite[Lemma~2.4]{BRS2024} (which excludes $(P_2, P_3] \cup (\Delta_+ \setminus \cQ_{\mathrm{Lacey}})$) settles $\Sp[\M] \cap \Delta_+$ completely except for simultaneous strong $L^{r_4} \times L^{s_4}$ at $P_4$, where both one-sided mixed Lorentz bounds hold by Theorem~(thm:corners)(b).
+Write $\Sp[\M] := \{(\frac{1}{r}, \frac{1}{s}) \in [0, 1]^2 : \M \in \Sp(r, s)\}$ and $\Delta_+ := \{(\frac{1}{r}, \frac{1}{s}) \in [0, 1]^2 : \frac{1}{r} + \frac{1}{s} > 1\}$. Inside $\Delta_+$, combining Theorem~(thm:main) with Lacey's interior theorem \cite{Lacey2019} and the single-scale local $L^p \to L^q$ necessity of Beltran, Roos, and Seeger \cite[Lemma~2.4]{BRS2024} (which excludes $(P_2, P_3] \cup (\Delta_+ \setminus \cQ_{\mathrm{Lacey}})$) settles $\Sp[\M] \cap \Delta_+$ completely except for simultaneous strong $L^{r_4} \times L^{s_4}$ at $P_4$, where both one-sided mixed Lorentz bounds hold by Theorem~(thm:corners)(b).
 
-Whereas sum-sparse bounds in \cite{BFP2016} incur a weight-characteristic exponent $(s' - 1)/(s' - p)$ blowing up as $(s' - p)^{-1}$ when $p \to s'$ (with maximal-operator constant scaling as $(s' - p)^{-1/s}$), pairwise disjointness of $\{F_Q\}$ in an $m$-sparse form packs the second slot directly by H\"older's inequality with exact reverse H\"older exponent $\frac{1}{p}$ and zero blow-up as $p \to s'$.
+Whereas the sum-sparse bounds of Bernicot, Frey, and Petermichl \cite{BFP2016} incur a weight-characteristic exponent $(s' - 1)/(s' - p)$ blowing up as $(s' - p)^{-1}$ when $p \to s'$ (with maximal-operator constant scaling as $(s' - p)^{-1/s}$), pairwise disjointness of $\{F_Q\}$ in an $m$-sparse form packs the second slot directly by H\"older's inequality with exact reverse H\"older exponent $\frac{1}{p}$ and zero blow-up as $p \to s'$.
 
 **Theorem (Sharp strong and weak-type weighted bounds for $(r, s)_m$-sparse forms).** 
 Let $1 \le r < s' < \infty$ with $s > 1$.
 
-- [(1)] Fix $p \in (r, s')$, $\rho := \frac{p}{r} > 1$, $\sigma := (s'/p)' = \frac{s'}{s' - p} > 1$, and $u := w^{-1/(\rho - 1)}$. For any $\frac{1}{2}$-sparse $\fS \subset \D'$ in a single nested dyadic lattice $\D'$ and pairwise disjoint $F_Q \subseteq Q$, set $\Lambda_{\fS, r, s, m}(f, \tilde{g}) := \sum_{Q \in \fS}|Q|\avg{|f|}{Q, r}\avg{|\tilde{g}|\one_{F_Q}}{Q, s}$. Then for all $w \in A_{p/r} \cap \RH_{(s'/p)'}$, $f \in L^p(w)$, and $g \in L^{p'}(w)$,
+- Fix $p \in (r, s')$, $\rho := \frac{p}{r} > 1$, $\sigma := (s'/p)' = \frac{s'}{s' - p} > 1$, and $u := w^{-1/(\rho - 1)}$. For any $\frac{1}{2}$-sparse $\fS \subset \D'$ in a single nested dyadic lattice $\D'$ and pairwise disjoint $F_Q \subseteq Q$, set $\Lambda_{\fS, r, s, m}(f, \tilde{g}) := \sum_{Q \in \fS}|Q|\avg{|f|}{Q, r}\avg{|\tilde{g}|\one_{F_Q}}{Q, s}$. Then for all $w \in A_{p/r} \cap \RH_{(s'/p)'}$, $f \in L^p(w)$, and $g \in L^{p'}(w)$,
 \begin{equation}
 \begin{aligned}
 \Lambda_{\fS, r, s, m}(f, gw)
@@ -759,9 +783,12 @@ Let $1 \le r < s' < \infty$ with $s > 1$.
 &\le 2^{\frac{1}{p - r}}\Bigl(\frac{p}{p - r}\Bigr)^{\frac{1}{r}}[w]_{A_{p/r}}^{\frac{1}{p - r}}\,[w]_{\RH_\sigma}^{\frac{1}{p}}\|f\|_{L^p(w)}\|g\|_{L^{p'}(w)}.
 \end{aligned}
 \end{equation}
-If $w \in A_1 \cap \RH_\sigma$, then $\Lambda_{\fS, r, s, m}(f, gw) \le 2^{1/p}(\frac{p}{p - r})^{1/r}([w]_{A_1}[w]_{\RH_\sigma})^{1/p}\|f\|_{L^p(w)}\|g\|_{L^{p'}(w)}$.
+If $w \in A_1 \cap \RH_\sigma$, then
+\[
+\Lambda_{\fS, r, s, m}(f, gw) \le 2^{\frac{1}{p}}\Bigl(\frac{p}{p - r}\Bigr)^{\frac{1}{r}}\Bigl([w]_{A_1}\,[w]_{\RH_\sigma}\Bigr)^{\frac{1}{p}}\|f\|_{L^p(w)}\|g\|_{L^{p'}(w)}.
+\]
 
-- [(2)] Assume $1 < r < s' < \infty$, set $\sigma_r := (s'/r)' = \frac{s'}{s' - r} > 1$, let $\theta_* \ge 0$ and $C_T < \infty$, and fix bounded compactly supported measurable $f$ and measurable $Tf \ge 0$. Suppose either (i) $\theta_* = 0$ and for every nonnegative bounded compactly supported $\tilde{g}$ there exist $\omega_* \in \{0, 1, 2\}^d$, a $\frac{1}{2}$-sparse $\fS \subset \D^{(\omega_*)}$, and disjoint $F_Q \subseteq Q$ with $\int (Tf)\tilde{g} \le C_T\,\Lambda_{\fS, r, s, m}(f, \tilde{g})$, or (ii) $\theta_* > 0$ and for every $\varepsilon' \in (0, 1]$ and $\tilde{g}$ there exist $\omega_*$, $\fS \subset \D^{(\omega_*)}$, and disjoint $F_Q \subseteq Q$ with $\int (Tf)\tilde{g} \le C_T(\varepsilon')^{-\theta_*}\Lambda_{\fS, r, s(1 + \varepsilon'), m}(f, \tilde{g})$. Then for every $w \in A_1 \cap \RH_{\sigma_r}$,
+- Assume $1 < r < s' < \infty$, set $\sigma_r := (s'/r)' = \frac{s'}{s' - r} > 1$, let $\theta_* \ge 0$ and $C_T < \infty$, and fix bounded compactly supported measurable $f$ and measurable $Tf \ge 0$. Suppose either \textup{(i)} $\theta_* = 0$ and for every nonnegative bounded compactly supported $\tilde{g}$ there exist $\omega_* \in \{0, 1, 2\}^d$, a $\frac{1}{2}$-sparse $\fS \subset \D^{(\omega_*)}$, and disjoint $F_Q \subseteq Q$ with $\int (Tf)\tilde{g} \le C_T\,\Lambda_{\fS, r, s, m}(f, \tilde{g})$, or \textup{(ii)} $\theta_* > 0$ and for every $\varepsilon' \in (0, 1]$ and $\tilde{g}$ there exist $\omega_*$, $\fS \subset \D^{(\omega_*)}$, and disjoint $F_Q \subseteq Q$ with $\int (Tf)\tilde{g} \le C_T(\varepsilon')^{-\theta_*}\Lambda_{\fS, r, s(1 + \varepsilon'), m}(f, \tilde{g})$. Then for every $w \in A_1 \cap \RH_{\sigma_r}$,
 \begin{equation}
 \|Tf\|_{L^{r, \infty}(w)} \lesssim_{d, r, s, \theta_*} C_T\,[w^{\sigma_r}]_{A_\infty}^{\frac{1}{r} + \theta_*}\,\Bigl([w]_{A_1}\,[w]_{\RH_{\sigma_r}}\Bigr)^{\frac{1}{r}}\,\|f\|_{L^r(w)}.
 \end{equation}
@@ -776,13 +803,28 @@ For~(1), set $a := p'/s > 1$ (so $\frac{s}{p}a' = \sigma$ and $\frac{1}{sa'} = \
 &\le \Bigl(\sum_{Q \in \fS}|Q|\,\avg{|f|}{Q, r}^p\,\avg{w^\sigma}{Q}^{\frac{1}{\sigma}}\Bigr)^{\frac{1}{p}}\|g\|_{L^{p'}(w)}.
 \end{aligned}
 \end{equation}
-Write $\avg{|h|}{Q, u} := u(Q)^{-1}\int_Q |h|u\,dx$, $M_u^{\D'} h(x) := \sup_{Q \in \D',\, x \in Q} \avg{|h|}{Q, u}$, and $M_t^{\D'}\phi := (M^{\D'}(|\phi|^t))^{1/t}$ ($t \ge 1$). Let $\{E_Q\}_{Q \in \fS}$ be disjoint with $E_Q \subseteq Q$ and $|E_Q| \ge \frac{1}{2}|Q|$, and put $h := |f|^r u^{-1}$ ($\int h^\rho u = \|f\|_{L^p(w)}^p$). Then $|Q|\avg{|f|}{Q, r}^p\avg{w^\sigma}{Q}^{1/\sigma} \le [w]_{A_\rho}[w]_{\RH_\sigma}\avg{h}{Q, u}^\rho u(Q)$.
+Define for $t \ge 1$ the weighted dyadic averages and maximal operators
+\[
+\avg{|h|}{Q, u} := \frac{1}{u(Q)}\int_Q |h|u\,dx, \qquad
+M_u^{\D'} h(x) := \sup_{\substack{Q \in \D' \\ x \in Q}} \avg{|h|}{Q, u}, \qquad
+M_t^{\D'}\phi := \bigl(M^{\D'}(|\phi|^t)\bigr)^{\frac{1}{t}}.
+\]
+Let $\{E_Q\}_{Q \in \fS}$ be disjoint subsets with $E_Q \subseteq Q$ and $|E_Q| \ge \frac{1}{2}|Q|$, and put $h := |f|^r u^{-1}$ (so $\int h^\rho u = \|f\|_{L^p(w)}^p$). Then $|Q|\avg{|f|}{Q, r}^p\avg{w^\sigma}{Q}^{1/\sigma} \le [w]_{A_\rho}[w]_{\RH_\sigma}\avg{h}{Q, u}^\rho u(Q)$.
 
-By monotone convergence, assume $\fS$ is finite. For every $R \in \fS$, we have $\sum_{Q \in \fS,\, Q \subseteq R} u(Q) \le 2\int_R \MHL(u\one_R) \le 2[u]_{A_\infty} u(R)$. Applying this to the maximal cubes of $\{Q \in \fS : \avg{h}{Q, u} > \lambda\}$, integrating $\rho\lambda^{\rho-1}\,d\lambda$, and using $\|M_u^{\D'}\|_{L^\rho(u)} \le \rho' = \frac{p}{p - r}$ yields the first bound of~(eq:msparse-strong).
+By monotone convergence, assume $\fS$ is finite. For every $R \in \fS$,
+\[
+\sum_{Q \in \fS,\, Q \subseteq R} u(Q) \le 2\int_R \MHL(u\one_R)\,dx \le 2[u]_{A_\infty} u(R).
+\]
+Applying this bound to the maximal cubes of $\{Q \in \fS : \avg{h}{Q, u} > \lambda\}$, integrating $\rho\lambda^{\rho-1}\,d\lambda$, and using $\|M_u^{\D'}\|_{L^\rho(u)} \le \rho' = \frac{p}{p - r}$ yields the first bound of~(eq:msparse-strong).
 
 Using H\"older $(\rho', \rho)$ on $E_Q$ with $u^{(\rho-1)/\rho} w^{1/\rho} = 1$ gives $u(Q) \le 2^{\rho'}[w]_{A_\rho}^{1/(\rho-1)} u(E_Q)$, yielding the second bound of~(eq:msparse-strong). For $w \in A_1 \cap \RH_\sigma$, $\avg{w^\sigma}{Q}^{1/\sigma} \le [w]_{A_1}[w]_{\RH_\sigma}\operatorname{ess\,inf}_Q w$ bounds the summand by $2[w]_{A_1}[w]_{\RH_\sigma}\int_{E_Q}(M_r^{\D'}(|f|w^{1/p}))^p$, which sums via $\|M_r^{\D'}\|_{L^p(\R^d)} \le (\frac{p}{p - r})^{1/r}$.
 
-For~(2), assume $\|f\|_{L^r(w)} > 0$, fix $\lambda > 0$ and $N \ge 1$, and set $E := \{x \in B(0, N) : Tf(x) > \lambda\}$ with $w(E) > 0$. Put $\Lambda_0 := 2 \cdot 3^d[w]_{A_1} w(E)^{-1}\|f\|_{L^r(w)}^r$ and $\Omega_0 := \bigcup_{\omega \in \{0, 1, 2\}^d}\{M^{\D^{(\omega)}}(|f|^r) > \Lambda_0\}$; on maximal cubes $P \in \mathscr{P}^{(\omega)}$ of $\{M^{\D^{(\omega)}}(|f|^r) > \Lambda_0\}$, $w(P) \le [w]_{A_1}\Lambda_0^{-1}\int_P |f|^r w$, so $w(\Omega_0) \le \frac{1}{2}w(E)$ and $E' := E \setminus \Omega_0$ obeys $w(E') \ge \frac{1}{2}w(E)$.
+For~(2), assume $\|f\|_{L^r(w)} > 0$, fix $\lambda > 0$ and $N \ge 1$, and set $E := \{x \in B(0, N) : Tf(x) > \lambda\}$ with $w(E) > 0$. Define
+\[
+\Lambda_0 := 2 \cdot 3^d[w]_{A_1}\,w(E)^{-1}\|f\|_{L^r(w)}^r, \qquad
+\Omega_0 := \bigcup_{\omega \in \{0, 1, 2\}^d}\bigl\{M^{\D^{(\omega)}}(|f|^r) > \Lambda_0\bigr\}.
+\]
+On maximal cubes $P \in \mathscr{P}^{(\omega)}$ of $\{M^{\D^{(\omega)}}(|f|^r) > \Lambda_0\}$, we have $w(P) \le [w]_{A_1}\Lambda_0^{-1}\int_P |f|^r w$, so $w(\Omega_0) \le \frac{1}{2}w(E)$ and $E' := E \setminus \Omega_0$ obeys $w(E') \ge \frac{1}{2}w(E)$.
 
 Set $v := w^{\sigma_r} \in A_1$ and $\varepsilon_1 := (2^{d + 11}[v]_{A_\infty})^{-1} \le 2^{-13}$, so $[v]_{\RH_{1 + \varepsilon_1}} \le 2$ by Hyt\"onen and P\'erez \cite[Theorem~2.3(a)]{HytonenPerez2013}. Put $q_s := s'$ and $\sigma := \sigma_r(1 + \varepsilon_1)$, so $[w]_{\RH_\sigma} \le 2^{1/\sigma_r}[w]_{\RH_{\sigma_r}}$.
 
@@ -795,9 +837,17 @@ Putting $W := M_\sigma^{\D'}(w\one_{E'})$, Kolmogorov's $L^{1/\sigma}$ inequalit
 \int_{\R^d} g_*^\rho\,W\,dx \lesssim_d \bigl([w]_{A_1} w(E)^{-1}\|f\|_{L^r(w)}^r\bigr)^{\rho - 1}\,[w]_{\RH_{\sigma_r}}\,[w]_{A_1}\,\|f\|_{L^r(w)}^r.
 \]
 
-Inserting into the first inequality of~(eq:disjoint-pack) with $g = \one_{E' \cap \{w \le M\}}$, $\avg{(w\one_{E'})^\sigma}{Q}^{1/\sigma} \le \inf_{E_Q} W$, and $|Q| \le 2|E_Q|$ gives $\int (Tf)\tilde{g}_M \lesssim_{d, r, s, \theta_*} C_T\varepsilon_1^{-\theta_*}(\rho - 1)^{-1/p}([w]_{A_1}[w]_{\RH_{\sigma_r}})^{1/r} w(E)^{1 - 1/r}\|f\|_{L^r(w)}$ uniformly in $M$; letting $M \to \infty$ (where the left-hand side is at least $\frac{1}{2}\lambda w(E)$) and $N \to \infty$ proves~(eq:msparse-weak).
+Inserting into the first inequality of~(eq:disjoint-pack) with $g = \one_{E' \cap \{w \le M\}}$, $\avg{(w\one_{E'})^\sigma}{Q}^{1/\sigma} \le \inf_{E_Q} W$, and $|Q| \le 2|E_Q|$ gives
+\[
+\int_{\R^d} (Tf)\,\tilde{g}_M\,dx \lesssim_{d, r, s, \theta_*} C_T\,\varepsilon_1^{-\theta_*}(\rho - 1)^{-\frac{1}{p}}\bigl([w]_{A_1}[w]_{\RH_{\sigma_r}}\bigr)^{\frac{1}{r}}\,w(E)^{1 - \frac{1}{r}}\|f\|_{L^r(w)}
+\]
+uniformly in $M$. Letting $M \to \infty$ (where the left-hand side is at least $\frac{1}{2}\lambda w(E)$) and $N \to \infty$ proves~(eq:msparse-weak).
 
-For the restricted weak-type lift, layer-cake integration on $E_N := \{Tf > \lambda\} \cap B(0, N)$ ($w(E_N) < \infty$) gives $\int_{E_N} h\,dw \le \frac{r}{r - 1}\|h\|_{L^{r, \infty}(w)} w(E_N)^{1 - 1/r}$. Testing on nonnegative simple functions $f = \sum_k c_k\one_{E_k}$ ($c_k > 0$, nested $E_k$) gives $\lambda w(E_N) \le \frac{r}{r - 1} K(w) w(E_N)^{1 - 1/r}\|f\|_{L^{r, 1}(w)}$, and letting $N \to \infty$ yields $\|Tf\|_{L^{r, \infty}(w)} \le \frac{r}{r - 1} K(w)\|f\|_{L^{r, 1}(w)}$ on nonnegative simple functions.
+For the restricted weak-type lift, layer-cake integration on $E_N := \{Tf > \lambda\} \cap B(0, N)$ ($w(E_N) < \infty$) gives $\int_{E_N} h\,dw \le \frac{r}{r - 1}\|h\|_{L^{r, \infty}(w)} w(E_N)^{1 - 1/r}$. Testing on any nonnegative simple function $f = \sum_k c_k\one_{E_k}$ ($c_k > 0$, nested $E_k$) yields
+\[
+\lambda w(E_N) \le \frac{r}{r - 1}\,K(w)\,w(E_N)^{1 - \frac{1}{r}}\|f\|_{L^{r, 1}(w)},
+\]
+and letting $N \to \infty$ gives $\|Tf\|_{L^{r, \infty}(w)} \le \frac{r}{r - 1} K(w)\|f\|_{L^{r, 1}(w)}$ on nonnegative simple functions.
 
 For arbitrary bounded compactly supported $f$, taking simple $0 \le f_n := 2^{-n}\lfloor 2^n|f| \rfloor \uparrow |f|$ and applying Fatou's lemma to $\{Tf > \lambda\} \subseteq \bigcup_{m \ge 1}\bigcap_{n \ge m}\{Tf_n > \lambda - \varepsilon\}$ (up to a $w$-null set, as $w \in A_1 \subset L^1_{\mathrm{loc}}$) as $\varepsilon \downarrow 0$ completes the proof. (Notice that both $Tf \le T(|f|)$ and monotone lower semicontinuity are strictly necessary: $T_1 f := (-f)_+$ vanishes on indicators while failing on signed functions, and $T_2 f := 0$ on simple $f$ and $+\infty\cdot\one_{B(0, 1)}$ otherwise fails on non-simple bounded functions.)
 
@@ -871,26 +921,33 @@ Let $1 \le q < \infty$, $m \ge 1$, $E \subseteq [\frac{1}{2}, 1]$, and let $E(2^
 For each $t \in E$, pick $t_\nu \in E(2^{-m})$ with $|t - t_\nu| \le 2^{-m}$. Expanding $e^{\pm i 2^m(t - t_\nu)|\eta|}\widetilde{\psi}(\eta)$ in a $6\pi$-periodic Fourier series $\sum_{\mathbf{k} \in \Z^d} d_{\mathbf{k}}(t - t_\nu) e^{i\frac{1}{3}\mathbf{k}\cdot\eta}$ with $|d_{\mathbf{k}}| \lesssim_d (1 + |\mathbf{k}|)^{-2d}$, bounding $\max_{t_\nu}$ by the $\ell^q$ norm, and applying Minkowski's inequality in $L^q(\R^d)$ yields~(eq:loc-const).
 
 **Lemma (Scale-uniform fractal decay generators).** 
-\leavevmode
+Let $d \ge 2$ and let $\E \subseteq (0, \infty)$ be nonempty.
 
-- [(i)] Let $0 < \alpha \le 1$ and $A_\alpha := \mathcal{A}^\alpha_{\mathrm{unif}}(\E) < \infty$. Set $\frac{1}{p(q)} := 1 - \frac{d - 1 + 2\alpha}{(d - 1)q}$, $\beta(q) := \frac{d}{q} - \frac{1}{p(q)}$, $q_{p=2}(\alpha) := \frac{2(d - 1 + 2\alpha)}{d - 1}$, $q_{\max}(\alpha) := \frac{d^2 + 2\alpha - 1}{d - 1}$, and define
+- Let $0 < \alpha \le 1$ and $A_\alpha := \mathcal{A}^\alpha_{\mathrm{unif}}(\E) < \infty$. Set $\frac{1}{p(q)} := 1 - \frac{d - 1 + 2\alpha}{(d - 1)q}$, $\beta(q) := \frac{d}{q} - \frac{1}{p(q)}$, $q_{p=2}(\alpha) := \frac{2(d - 1 + 2\alpha)}{d - 1}$, $q_{\max}(\alpha) := \frac{d^2 + 2\alpha - 1}{d - 1}$, and define
 \[
 q_{\mathrm{lo}}(d, \alpha) := \begin{cases}
 \dfrac{2(d - 1 + 2\alpha)^2 - 4\alpha^2}{(d - 1)(d - 1 + 2\alpha)}, & d \in \{2, 3\}, \\[10pt]
 \dfrac{2\bigl((2 - \alpha)d^2 + (12\alpha - 2\alpha^2 - 4)d + (10\alpha^2 - 11\alpha + 2)\bigr)}{(d - 1)\bigl((2 - \alpha)d + 7\alpha - 2\bigr)}, & d \ge 4.
 \end{cases}
 \]
-Then $q_{\mathrm{lo}}(d, \alpha) < \min(q_{p=2}(\alpha), q_{\max}(\alpha))$. For every $q$ satisfying $q_{\mathrm{lo}}(d, \alpha) < q < q_{\max}(\alpha)$ and $q \le q_{p=2}(\alpha)$ (including $q = q_{p=2}(\alpha)$ whenever $d \ge 3$), we have $2 \le p(q) < q < \infty$, $\beta(q) > 0$, $W(p(q), q, \beta(q)) = P_4(\alpha)$, and for all $m \ge 1$,
+Then $q_{\mathrm{lo}}(d, \alpha) < \min(q_{p=2}(\alpha), q_{\max}(\alpha))$. For every $q$ satisfying $q_{\mathrm{lo}}(d, \alpha) < q < q_{\max}(\alpha)$ and $q \le q_{p=2}(\alpha)$ (including $q = q_{p=2}(\alpha)$ whenever $d \ge 3$), we have $2 \le p(q) < q < \infty$, $\beta(q) > 0$, $W(p(q), q, \beta(q)) = P_4(\alpha)$ by~(eq:vertex-map), and for all $m \ge 1$,
 \[
 \sup_{R > 0}\Bigl\|\sup_{t \in \E_R} |A_t\cP_m h|\Bigr\|_{L^q(\R^d)} \lesssim_{d, \alpha, q, A_\alpha} 2^{-m\beta(q)}\,\|h\|_{L^{p(q)}(\R^d)}.
 \]
 
-- [(ii)] Let $0 \le \mu \le 1$, $(d, \mu) \neq (2, 1)$, and $M_\mu := \M^\mu_{\mathrm{unif}}(\E) < \infty$. At $p = q = 2$ and $\beta_* := \frac{d - 1 - \mu}{2} > 0$, $\sup_{R > 0}\|\sup_{t \in \E_R}|A_t\cP_m h|\|_{L^2} \lesssim_d M_\mu^{1/2} 2^{-m\beta_*}\|h\|_{L^2}$ and $W(2, 2, \beta_*) = P_3(\mu)$.
+- Let $0 \le \mu \le 1$, $(d, \mu) \neq (2, 1)$, and $M_\mu := \M^\mu_{\mathrm{unif}}(\E) < \infty$. At $p = q = 2$ and $\beta_* := \frac{d - 1 - \mu}{2} > 0$, $\sup_{R > 0}\|\sup_{t \in \E_R}|A_t\cP_m h|\|_{L^2} \lesssim_d M_\mu^{1/2} 2^{-m\beta_*}\|h\|_{L^2}$ and $W(2, 2, \beta_*) = P_3(\mu)$.
 
 **Proof.** 
-For~(i), let $\tilde{q}_\ast(\alpha) := \frac{2(d - 1 + 2\alpha)^2 - 4\alpha^2}{(d - 1)(d - 1 + 2\alpha)}$. Direct algebra gives $q_{p=2}(\alpha) - \tilde{q}_\ast(\alpha) = \frac{4\alpha^2}{(d - 1)(d - 1 + 2\alpha)} > 0$, $q_{\max}(\alpha) - \tilde{q}_\ast(\alpha) = \frac{(d - 1)^2 + 2\alpha(d - 2)}{d - 1 + 2\alpha} > 0$, $q_{\max}(\alpha) - q_{p=2}(\alpha) = \frac{(d - 1)^2 - 2\alpha}{d - 1} > 0$ for $d \ge 3$, and $\tilde{q}_\ast(\alpha) - q_{\mathrm{lo}}(d, \alpha) = \frac{4\alpha^3(d - 3)}{(d - 1)(d - 1 + 2\alpha)((2 - \alpha)d + 7\alpha - 2)} > 0$ for $d \ge 4$, with $p(q), \beta(q)$ strictly decreasing in $q$ ($\beta(q_{\max}(\alpha)) = 0$, $p(q_{p=2}(\alpha)) = 2$).
+For~(i), let $\tilde{q}_\ast(\alpha) := \frac{2(d - 1 + 2\alpha)^2 - 4\alpha^2}{(d - 1)(d - 1 + 2\alpha)}$. Direct algebra gives
+\begin{align*}
+q_{p=2}(\alpha) - \tilde{q}_\ast(\alpha) &= \frac{4\alpha^2}{(d - 1)(d - 1 + 2\alpha)} > 0, \\
+q_{\max}(\alpha) - \tilde{q}_\ast(\alpha) &= \frac{(d - 1)^2 + 2\alpha(d - 2)}{d - 1 + 2\alpha} > 0, \\
+q_{\max}(\alpha) - q_{p=2}(\alpha) &= \frac{(d - 1)^2 - 2\alpha}{d - 1} > 0 \qquad (d \ge 3), \\
+\tilde{q}_\ast(\alpha) - q_{\mathrm{lo}}(d, \alpha) &= \frac{4\alpha^3(d - 3)}{(d - 1)(d - 1 + 2\alpha)\bigl((2 - \alpha)d + 7\alpha - 2\bigr)} > 0 \qquad (d \ge 4),
+\end{align*}
+with $p(q)$ and $\beta(q)$ strictly decreasing in $q$ ($\beta(q_{\max}(\alpha)) = 0$, $p(q_{p=2}(\alpha)) = 2$).
 
-For $E = \E_R \subset (\frac{1}{2}, 1]$, the rescaled set $\E' := 2 E(2^{-m}) \subset (1, 2]$ obeys $\tilde{\mathcal{A}}_\alpha(\E'; 2^{-m}) \le 2^\alpha A_\alpha$ uniformly in $R > 0$ and $m \ge 1$. Combining~(eq:halfwave), Lemma~(lem:loc-const), and Lee, Roncal, Zhang, and Zhao \cite[Theorem~1.4 and Proposition~3.1 for $q > \tilde{q}_\ast(\alpha)$; \S 3.3 and Remark~3.8 for $d \ge 4$]{LRZZ2025} (via \cite{HNS2011, HeoYang2011}) yields the scale-uniform decay $2^{-m\beta(q)}$, and $W(p(q), q, \beta(q)) = P_4(\alpha)$ identically.
+For $E = \E_R \subset (\frac{1}{2}, 1]$, the rescaled set $\E' := 2 E(2^{-m}) \subset (1, 2]$ obeys $\tilde{\mathcal{A}}_\alpha(\E'; 2^{-m}) \le 2^\alpha A_\alpha$ uniformly in $R > 0$ and $m \ge 1$. Combining~(eq:halfwave), Lemma~(lem:loc-const), and Lee, Roncal, Zhang, and Zhao \cite[Theorem~1.4 and Proposition~3.1 for $q > \tilde{q}_\ast(\alpha)$; \S 3.3 and Remark~3.8 for $d \ge 4$]{LRZZ2025} (via Heo, Nazarov, and Seeger \cite{HNS2011} and Heo and Yang \cite{HeoYang2011}) yields the scale-uniform decay $2^{-m\beta(q)}$, and $W(p(q), q, \beta(q)) = P_4(\alpha)$ identically.
 
 Part~(ii) combines~(eq:halfwave), Lemma~(lem:loc-const) at $q = 2$, Plancherel, and $\#\E_R(2^{-m}) \le M_\mu 2^{\mu m}$.
 
@@ -900,9 +957,9 @@ On $(P_1, P_4(\alpha))$ (along $P(u) = (u, 1 - \frac{1}{d}u)$), straddling by $W
 ### Open edge \texorpdfstring{$(P_3(\mu), P_2(\mu))$
 {(P3(mu),P2(mu))} for \texorpdfstring{$0 \le \mu < 1$}{0 <= mu < 1}}
 
-Along the edge $(P_3(\mu), P_2(\mu))$, we need $L^p$ decay for $1 + \frac{\mu}{d - 1} < p < 2$. Because weak-$(1, 1)$ bounds incur an extra $(1 + m')$ logarithmic factor at $\mu = 0$, we instead prove a log-free $H^1 \to L^{1, \infty}$ estimate for moment-matched smooth radial kernels $K_{2^{m'}}$ via Seeger and Wright's decomposition \cite{SeegerWright2011} (cf.\ \cite{CLLS2025}) and a unified shell-volume stopping time, then interpolate between $H^1$ and $L^2$.
+Along the edge $(P_3(\mu), P_2(\mu))$, we need $L^p$ decay for $1 + \frac{\mu}{d - 1} < p < 2$. Because weak-$(1, 1)$ bounds incur an extra $(1 + m')$ logarithmic factor at $\mu = 0$, we instead prove a log-free $H^1 \to L^{1, \infty}$ estimate for moment-matched smooth radial kernels $K_{2^{m'}}$ via Seeger and Wright's decomposition \cite{SeegerWright2011} (cf.\ Choudhary, Li, Liang, and Shen \cite{CLLS2025}) and a unified shell-volume stopping time, then interpolate between $H^1$ and $L^2$.
 
-Fix a nonnegative even $\phi_0 \in C_c^\infty((-1, 1))$ with $\int_\R \phi_0 = 1$, set $a_\ell := \frac{\ell}{4d}$ ($\ell = 1, \dots, d$) and $\rho_\ell(u) := a_\ell^{-1}\phi_0(u/a_\ell) \in C_c^\infty((-\frac{1}{4}, \frac{1}{4}))$; invertibility of the Vandermonde matrix $((a_\ell^2)^j)_{0 \le j < d,\, 1 \le \ell \le d}$ yields an even $\rho = \sum_{\ell=1}^d c_\ell \rho_\ell \in C_c^\infty((-\frac{1}{4}, \frac{1}{4}))$ with $\int_\R \rho = 1$ and $2d - 1$ vanishing moments ($\int_\R u^m\rho(u)\,du = 0$ for $1 \le m \le 2d - 1$). Because $2d - 1 \ge d - 1$, these vanishing moments guarantee $\int_{\R^d} K_N = 1$ (canceling the zeroth-order $\widehat{\sigma}(\zeta)$ term in $\widehat{D_{m'}}$) and make the low-frequency Taylor remainder $2^{-2dm'}|\zeta|^{2d - (d-1)/2}$ grow geometrically with $|\zeta| \le 2^{m'}$ up to $O(2^{-m'(d-1)/2})$ at $|\zeta| \simeq 2^{m'}$, matching the high-frequency decay in Lemma~(lem:diff-lp).
+Fix a nonnegative even $\phi_0 \in C_c^\infty((-1, 1))$ with $\int_\R \phi_0 = 1$, put $a_\ell := \frac{\ell}{4d}$ for $\ell = 1, \dots, d$, and set $\rho_\ell(u) := a_\ell^{-1}\phi_0(u/a_\ell) \in C_c^\infty((-\frac{1}{4}, \frac{1}{4}))$. Invertibility of the Vandermonde matrix $((a_\ell^2)^j)_{0 \le j < d,\, 1 \le \ell \le d}$ yields an even $\rho = \sum_{\ell=1}^d c_\ell \rho_\ell \in C_c^\infty((-\frac{1}{4}, \frac{1}{4}))$ with $\int_\R \rho = 1$ and $2d - 1$ vanishing moments ($\int_\R u^m\rho(u)\,du = 0$ for $1 \le m \le 2d - 1$). Because $2d - 1 \ge d - 1$, these vanishing moments guarantee $\int_{\R^d} K_N = 1$ (canceling the zeroth-order $\widehat{\sigma}(\zeta)$ term in $\widehat{D_{m'}}$) and make the low-frequency Taylor remainder $2^{-2dm'}|\zeta|^{2d - (d-1)/2}$ grow geometrically with $|\zeta| \le 2^{m'}$ up to $O(2^{-m'(d-1)/2})$ at $|\zeta| \simeq 2^{m'}$, matching the high-frequency decay in Lemma~(lem:diff-lp).
 
 For $N \ge 2$, define $K_N(x) := |\mathbb{S}^{d-1}|^{-1} N\rho(N(|x| - 1)) \in C_c^\infty(\R^d)$ (supported in $\{\frac{7}{8} \le |x| \le \frac{9}{8}\}$ with $\int_{\R^d} K_N = 1$) and its $L^1$-normalized dilate $K_{t, N}(x) := t^{-d} K_N(x/t)$, obeying $|K_{t, N}(x)| \lesssim_d N t^{-d}\one_{\{||x| - t| \le t/(4N)\}}$. For $m' \ge 1$, set $D_{m'} := K_{2^{m'+1}} - K_{2^{m'}}$, $D_{t, m'}(x) := t^{-d} D_{m'}(x/t)$, and
 \[
@@ -919,7 +976,7 @@ Write $\widetilde{\E}_k := \E \cap (2^{k-1}, 2^k]$ ($k \in \Z$). In polar coordi
 \end{equation}
 Splitting $K_{2^{m'}} = \varphi_0 + \nu_{m'}$ ($\varphi_0 \in \mathcal{S}$, $\widehat{\varphi_0}(0) = 1$) and applying one-dimensional Sobolev across at most $2^\mu M_\mu 2^{\mu\max(0, r)}$ intervals of length $2^{k - 1 - \max(0, r)}$ covering $\widetilde{\E}_k$ on each frequency shell $\cP_{r - k} h$ ($d - 1 - \mu > 0$) yields $\|\widetilde{M}_\E^{(m')} h\|_{L^2} \lesssim_{d, \mu} M_\mu^{1/2}\|h\|_{L^2}$ uniformly in $m' \ge 1$.
 
-Now let $f \in H^1(\R^d) \cap L^2(\R^d)$. By Seeger and Wright \cite{SeegerWright2011} (see \cite[Theorems~3.3--3.4]{CLLS2025}), there exist $\varphi \in C_c^\infty(B(0, 1))$ with vanishing moments up to order $2d$ (writing $\varphi_j(x) := 2^{-jd}\varphi(2^{-j}x)$, so $|\widehat{\varphi}(u)|^2 \lesssim_d \min(|u|^{d-1}, |u|^d)$ and $\sum_L |\widehat{\varphi}(2^L\xi)|^2 \lesssim_d 1$) and a decomposition $f = \sum_{\kappa \in \Z}\sum_{W \in \mathcal{W}_\kappa^+} b_W$ with $\supp b_W \subseteq 20W$ (side length $\ell(W) = 2^{s(W)}$), $b_W = \sum_{j \le s(W)} \varphi_j * \varphi_j * b_{W, j}$, and $\{b_{W, j}\}_{\kappa, W}$ pairwise disjointly supported in $W$ for each $j$.
+Now let $f \in H^1(\R^d) \cap L^2(\R^d)$. By Seeger and Wright \cite{SeegerWright2011} (see Choudhary, Li, Liang, and Shen \cite[Theorems~3.3--3.4]{CLLS2025}), there exist $\varphi \in C_c^\infty(B(0, 1))$ with vanishing moments up to order $2d$ (writing $\varphi_j(x) := 2^{-jd}\varphi(2^{-j}x)$, so $|\widehat{\varphi}(u)|^2 \lesssim_d \min(|u|^{d-1}, |u|^d)$ and $\sum_L |\widehat{\varphi}(2^L\xi)|^2 \lesssim_d 1$) and a decomposition $f = \sum_{\kappa \in \Z}\sum_{W \in \mathcal{W}_\kappa^+} b_W$ with $\supp b_W \subseteq 20W$ (side length $\ell(W) = 2^{s(W)}$), $b_W = \sum_{j \le s(W)} \varphi_j * \varphi_j * b_{W, j}$, and $\{b_{W, j}\}_{\kappa, W}$ pairwise disjointly supported in $W$ for each $j$.
 
 Moreover, $\gamma_{W, \kappa} := (\sum_{j \le s(W)} \|b_{W, j}\|_{L^2}^2)^{1/2} > 0$ obeys $\|b_W\|_{L^2} \lesssim_d \gamma_{W, \kappa}$, $\sum_{\kappa, W} \gamma_{W, \kappa}^2 \lesssim_d \|f\|_{L^2}^2$, and $\sum_{\kappa, W} |W|^{1/2}\gamma_{W, \kappa} \lesssim_d \|f\|_{H^1}$. Fix $\lambda > 0$ and define
 \[
@@ -947,19 +1004,19 @@ Lemma~(lem:h1-weak) gives $\|\Delta_\E^{(m')} f\|_{L^{1, \infty}} \lesssim_{d, \
 
 For $|\zeta| > 2^{m'}$, the same sum is $\lesssim_d 2^{2m'}|\zeta|^{-(d+3)/2}$: on the annulus $2^{m'} < |\zeta| < 2^{m'+1}$, $K_{2^{m'}}$ obeys~(eq:KN-decay) while $K_{2^{m'+1}}$ obeys the stationary-phase bound $(1 + |\zeta|)^{-(d-1)/2} \simeq_d 2^{2m'}|\zeta|^{-(d+3)/2}$ from the proof of Lemma~(lem:h1-weak), and for $|\zeta| \ge 2^{m'+1}$ the estimate~(eq:KN-decay) applies to both terms. One-dimensional Sobolev and Plancherel then yield $\|\Delta_\E^{(m')} f\|_{L^2} \lesssim_{d, \mu} M_\mu^{1/2} 2^{-m'(d-1-\mu)/2}\|f\|_{L^2}$.
 
-Splitting $\Delta_\E^{(m')}(f_0 + f_1) = \min(\Delta_\E^{(m')} f, \Delta_\E^{(m')} f_0) + (\Delta_\E^{(m')} f - \Delta_\E^{(m')} f_0)_+$ transfers Peetre's $K$-functional from $(H^1, L^2)$ to $(L^{1, \infty}, L^2)$, so real interpolation \cite{FRS1974} yields the decay $2^{-m'\beta(p, \mu)}$. Approximating bounded compactly supported $f$ by $\phi_n \in C_c^\infty$ in $L^p \cap L^{p_0}$ via~(eq:single-scale-lp0), telescoping $\mathcal{H}_{2^{m_0}, \E}\phi_n \le \sum_{m' \ge m_0}\Delta_\E^{(m')}\phi_n$, and applying Fatou's lemma finish the proof.
+Splitting $\Delta_\E^{(m')}(f_0 + f_1) = \min(\Delta_\E^{(m')} f, \Delta_\E^{(m')} f_0) + (\Delta_\E^{(m')} f - \Delta_\E^{(m')} f_0)_+$ transfers Peetre's $K$-functional from $(H^1, L^2)$ to $(L^{1, \infty}, L^2)$, so the real interpolation theorem of Fefferman, Rivi\`ere, and Sagher \cite{FRS1974} yields the decay $2^{-m'\beta(p, \mu)}$. Approximating bounded compactly supported $f$ by $\phi_n \in C_c^\infty$ in $L^p \cap L^{p_0}$ via~(eq:single-scale-lp0), telescoping $\mathcal{H}_{2^{m_0}, \E}\phi_n \le \sum_{m' \ge m_0}\Delta_\E^{(m')}\phi_n$, and applying Fatou's lemma finish the proof.
 
 **Proof (Proof of Theorem~(thm:fractal)(iii)).** 
 Set $p_{\mathrm{cr}}(\mu) := 1 + \frac{\mu}{d - 1}$. For $p \in (p_{\mathrm{cr}}(\mu), 2]$, $N \in [2^{m_0 - 1}, 2^{m_0})$, and $F \subseteq 3S$, $G \subseteq S$ obeying $|F \cap B(x, u)| \le \delta_F u^d$, the pointwise bound $|K_{t, 2^{m_0}} * \one_F| \lesssim_d N\delta_F$ and Lemma~(lem:diff-lp) yield $\int_G T_{S, \E}^{\cG_S}\one_F \lesssim N\delta_F|G| + N^{-\beta(p, \mu)}|F|^{1/p}|G|^{1 - 1/p}$. Thus
 \[
 W(p) := W\bigl(p, p, \beta(p, \mu)\bigr) = \Bigl(\frac{(d - 1)p - (d - 2 + \mu)}{dp - d - \mu + 1},\, \frac{dp - d - \mu}{dp - d - \mu + 1}\Bigr)
 \]
-satisfies~(eq:master-level) along the line $P(u) = (u, \frac{d - \mu}{1 - \mu} - \frac{d}{1 - \mu}u)$, which connects $P_3(\mu) = W(2)$ to $P_2(\mu) = \lim_{p \downarrow p_{\mathrm{cr}}(\mu)} W(p)$ with $W_1'(p) < 0$. Straddling any point $(\frac{1}{r}, \frac{1}{s})$ on $(P_3(\mu), P_2(\mu))$ by $W_- = W(2)$ and $W_+ = W(p_1)$ with $p_1$ near $p_{\mathrm{cr}}(\mu)$ closes~(eq:level-sum) via Lemma~(lem:collinear) and Proposition~(prop:recursion)(a). Applying Theorem~(thm:weighted-msparse)(1) at $w \equiv 1$ and interpolating with $L^\infty$ recovers $\|\M_\E f\|_{L^p} \lesssim \|f\|_{L^p}$ for all $p > p_{\mathrm{cr}}(\mu)$ \cite{SWW1995}.
+satisfies~(eq:master-level) along the line $P(u) = (u, \frac{d - \mu}{1 - \mu} - \frac{d}{1 - \mu}u)$, which connects $P_3(\mu) = W(2)$ to $P_2(\mu) = \lim_{p \downarrow p_{\mathrm{cr}}(\mu)} W(p)$ with $W_1'(p) < 0$. Straddling any point $(\frac{1}{r}, \frac{1}{s})$ on $(P_3(\mu), P_2(\mu))$ by $W_- = W(2)$ and $W_+ = W(p_1)$ with $p_1$ near $p_{\mathrm{cr}}(\mu)$ closes~(eq:level-sum) via Lemma~(lem:collinear) and Proposition~(prop:recursion)(a). Applying Theorem~(thm:weighted-msparse)(1) at $w \equiv 1$ and interpolating with $L^\infty$ recovers the $L^p$ bound $\|\M_\E f\|_{L^p} \lesssim \|f\|_{L^p}$ for all $p > p_{\mathrm{cr}}(\mu)$ of Seeger, Wainger, and Wright \cite{SWW1995}.
 
 ### Critical corners \texorpdfstring{$P_3(0)$
 {P3(0)}, \texorpdfstring{$P_3(\mu)$}{P3(mu)}, and \texorpdfstring{$P_4(\alpha)$}{P4(alpha)}}
 
-At the fractal corners $P_3(\mu)$ and $P_4(\alpha)$ ($\alpha < 1$), Lee--Zhao bilinear off-diagonal decay is unavailable; nevertheless, linear $m$-grouping with H\"older's inequality $(p, p')$ across the $O(j)$ active annuli (Lemma~(lem:linear-cone)) still lowers the total logarithmic exponent below $1$ to $\frac{1}{1 + \beta_*}$. At $P_3(0)$, bounded scale multiplicity $M_0 < \infty$ at $p = q = 2$ supplies direct Plancherel $m$-orthogonality (Lemma~(lem:planch-orth)) without invoking \cite{LeeZhao2026}.
+At the fractal corners $P_3(\mu)$ and $P_4(\alpha)$ ($\alpha < 1$), Lee--Zhao bilinear off-diagonal decay is unavailable; nevertheless, linear $m$-grouping with H\"older's inequality $(p, p')$ across the $O(j)$ active annuli (Lemma~(lem:linear-cone)) still lowers the total logarithmic exponent below $1$ to $\frac{1}{1 + \beta_*}$. At $P_3(0)$, bounded scale multiplicity $M_0 < \infty$ at $p = q = 2$ supplies direct Plancherel $m$-orthogonality (Lemma~(lem:planch-orth)) without invoking Lee and Zhao \cite{LeeZhao2026}.
 
 **Lemma (Linear frequency-grouping sub-unit log cone bound).** 
 Let $2 \le p \le q < \infty$, $\beta_* > 0$, $(1/r_*, 1/s_*) := W(p, q, \beta_*)$ obey~(eq:single-scale-gen), $0 < c_1 < c_2 < \infty$, and $\tilde{\kappa} := \frac{1}{1 + \beta_*} \in (0, 1)$. Under Lemma~(lem:goodcube) on $Q_0 = [0, 1)^d$ for $(\Phi_{r_*, \eta_1}, \Phi_{s_*, \eta_2})$ with $\eta_1 = \theta\tilde{\kappa} r_*$ and $\eta_2 = (1 - \theta)\tilde{\kappa} s_*$ ($\theta \in [0, 1]$),
@@ -1074,7 +1131,7 @@ The language models Gemini 4 Carbon and Gemini 4 Neon did the heavy lifting on b
 
 - **[BRS2024]** D.~Beltran, J.~Roos, and A.~Seeger,
 *Multi-scale sparse domination*,
-Mem. Amer. Math. Soc. **298** (2024), no.~1491, `arXiv:2009.00227`.
+Mem. Amer. Math. Soc. **298** (2024), no.~1491, [arXiv:2009.00227](https://arxiv.org/abs/2009.00227).
 
 - **[BerghLofstrom1976]** J.~Bergh and J.~L\"ofstr\"om,
 *Interpolation Spaces: An Introduction*,
@@ -1082,7 +1139,7 @@ Grundlehren Math. Wiss. **223**, Springer-Verlag, Berlin--New York, 1976.
 
 - **[BFP2016]** F.~Bernicot, D.~Frey, and S.~Petermichl,
 *Sharp weighted norm estimates beyond Calder\'on--Zygmund theory*,
-Anal. PDE **9** (2016), no.~5, 1079--1113, `arXiv:1510.00973`.
+Anal. PDE **9** (2016), no.~5, 1079--1113, [arXiv:1510.00973](https://arxiv.org/abs/1510.00973).
 
 - **[Bourgain1985]** J.~Bourgain,
 *Estimations de certaines fonctions maximales*,
@@ -1094,7 +1151,7 @@ J. Analyse Math. **47** (1986), 69--85.
 
 - **[CLLS2025]** S.~S.~Choudhary, J.~Li, C.-W.~Liang, and C.-Y.~Shen,
 *Lacunary $\delta$-discretised spherical maximal operators*,
-preprint (2025), `arXiv:2507.09962`.
+preprint (2025), [arXiv:2507.09962](https://arxiv.org/abs/2507.09962).
 
 - **[CoifmanRochberg1980]** R.~R.~Coifman and R.~Rochberg,
 *Another characterization of BMO*,
@@ -1106,7 +1163,7 @@ Trans. Amer. Math. Soc. **191** (1974), 75--81.
 
 - **[HNS2011]** Y.~Heo, F.~Nazarov, and A.~Seeger,
 *Radial Fourier multipliers in high dimensions*,
-Acta Math. **206** (2011), no.~1, 55--92, `arXiv:0902.0943`.
+Acta Math. **206** (2011), no.~1, 55--92, [arXiv:0902.0943](https://arxiv.org/abs/0902.0943).
 
 - **[HeoYang2011]** Y.~Heo and C.~W.~Yang,
 *Local smoothing estimates for some half-wave operators*,
@@ -1114,11 +1171,11 @@ J. Math. Anal. Appl. **381** (2011), no.~2, 573--581.
 
 - **[HuZhou2026]** B.~Hu and X.~Zhou,
 *Critical edges and endpoint sparse dominations for the lacunary spherical maximal operator*,
-preprint (2026), `arXiv:2611.25511`.
+preprint (2026), [arXiv:2611.25511](https://arxiv.org/abs/2611.25511).
 
 - **[HytonenPerez2013]** T.~Hyt\"onen and C.~P\'erez,
 *Sharp weighted bounds involving $A_\infty$*,
-Anal. PDE **6** (2013), no.~4, 777--818, `arXiv:1103.5562`.
+Anal. PDE **6** (2013), no.~4, 777--818, [arXiv:1103.5562](https://arxiv.org/abs/1103.5562).
 
 - **[KeelTao1998]** M.~Keel and T.~Tao,
 *Endpoint Strichartz estimates*,
@@ -1126,11 +1183,11 @@ Amer. J. Math. **120** (1998), no.~5, 955--980.
 
 - **[KLM2020]** R.~Kesler, M.~T.~Lacey, and D.~Mena,
 *Sparse bounds for the discrete spherical maximal functions*,
-Pure Appl. Anal. **2** (2020), no.~1, 75--92, `arXiv:1810.02240`.
+Pure Appl. Anal. **2** (2020), no.~1, 75--92, [arXiv:1810.02240](https://arxiv.org/abs/1810.02240).
 
 - **[Lacey2019]** M.~T.~Lacey,
 *Sparse bounds for spherical maximal functions*,
-J. Analyse Math. **139** (2019), no.~2, 613--635, `arXiv:1702.08594`.
+J. Analyse Math. **139** (2019), no.~2, 613--635, [arXiv:1702.08594](https://arxiv.org/abs/1702.08594).
 
 - **[Lee2003]** S.~Lee,
 *Endpoint estimates for the circular maximal function*,
@@ -1138,19 +1195,19 @@ Proc. Amer. Math. Soc. **131** (2003), no.~5, 1433--1442.
 
 - **[LRZZ2025]** S.~Lee, L.~Roncal, F.~Zhang, and S.~Zhao,
 *Endpoint estimates for the fractal circular maximal function and related local smoothing*,
-preprint (2025), `arXiv:2506.20390`.
+preprint (2025), [arXiv:2506.20390](https://arxiv.org/abs/2506.20390).
 
 - **[LeeZhao2026]** S.~Lee and S.~Zhao,
 *The strong type endpoint estimate for the local spherical maximal function*,
-preprint (2026), `arXiv:2610.27803`.
+preprint (2026), [arXiv:2610.27803](https://arxiv.org/abs/2610.27803).
 
 - **[LernerNazarov2019]** A.~K.~Lerner and F.~Nazarov,
 *Intuitive dyadic calculus: the basics*,
-Expo. Math. **37** (2019), no.~3, 225--265, `arXiv:1508.05639`.
+Expo. Math. **37** (2019), no.~3, 225--265, [arXiv:1508.05639](https://arxiv.org/abs/1508.05639).
 
 - **[RoosSeeger2026]** J.~Roos and A.~Seeger,
 *Problems on spherical maximal functions*,
-preprint (2026), `arXiv:2511.11283`.
+preprint (2026), [arXiv:2511.11283](https://arxiv.org/abs/2511.11283).
 
 - **[SWW1995]** A.~Seeger, S.~Wainger, and J.~Wright,
 *Pointwise convergence of spherical means*,
@@ -1158,7 +1215,7 @@ Math. Proc. Cambridge Philos. Soc. **118** (1995), no.~1, 115--124.
 
 - **[SeegerWright2011]** A.~Seeger and J.~Wright,
 *Problems on averages and lacunary maximal functions*,
-in *Marcinkiewicz Centenary Volume*, Banach Center Publ. **95**, Polish Acad. Sci. Inst. Math., Warsaw, 2011, pp.~235--250, `arXiv:1007.4731`.
+in *Marcinkiewicz Centenary Volume*, Banach Center Publ. **95**, Polish Acad. Sci. Inst. Math., Warsaw, 2011, pp.~235--250, [arXiv:1007.4731](https://arxiv.org/abs/1007.4731).
 
 - **[Stein1976]** E.~M.~Stein,
 *Maximal functions. I. Spherical means*,
