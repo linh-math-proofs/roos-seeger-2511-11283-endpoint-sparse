@@ -1,4 +1,4 @@
-# Endpoint Sparse Domination on Critical Boundary Edges for Spherical Maximal Operators
+# Endpoint Sparse Domination on Both Open Boundary Edges for the Spherical Maximal Operator
 
 **Author:** Linh V. H. Le (ORCID: [0009-0009-4743-5806](https://orcid.org/0009-0009-4743-5806))  
 **Zenodo Archive (Concept DOI):** [https://doi.org/10.5281/zenodo.25399541](https://doi.org/10.5281/zenodo.25399541)  
@@ -12,7 +12,7 @@
 
 **Download:** [Overview PDF](https://github.com/linh-math-proofs/roos-seeger-2511-11283-endpoint-sparse/raw/main/OVERVIEW.pdf) · [Research Note PDF](https://github.com/linh-math-proofs/roos-seeger-2511-11283-endpoint-sparse/raw/main/RESEARCH_NOTE.pdf) · [Preview PDFs on Zenodo](https://doi.org/10.5281/zenodo.25399541)
 
-We resolve affirmatively Problem 4.3(i) of Roos and Seeger on endpoint sparse domination for the full Euclidean spherical maximal operator M in every dimension d ≥ 2: for all (1/r, 1/s) on either open critical boundary edge (P_1 P_4) or (P_4 P_3) of Lacey's quadrangle, M admits finite single-lattice (r, s)_m-sparse domination, proved directly from single-scale wave estimates without assuming Stein's or Bourgain's global L^p maximal theorems. Our two-stage stopping-time recursion and off-diagonal local density engine also yield symmetric log-free mixed Lorentz and sub-unit logarithmic Orlicz bounds at P_4 and P_3, a sharp self-contained weighted theory on A_{p/r} ∩ RH_{(s'/p)'} with exact reverse Hölder exponent 1/p, and a unified extension to all critical edges and corners of Roos and Seeger's fractal sparse quadrilaterals P_sp(μ, α). Finally, a scale-invariant positive linear counterexample shows that Fourier orthogonality is unavoidable at the critical boundary.
+We resolve affirmatively Problem 4.3(i) of Roos and Seeger on endpoint sparse domination for the full Euclidean spherical maximal operator M in every dimension d ≥ 2: for all (1/r, 1/s) on either open critical boundary edge (P_1 P_4) or (P_4 P_3) of Lacey's quadrangle, M admits finite single-lattice (r, s)_m-sparse domination, proved directly from single-scale wave estimates without assuming global L^p spherical maximal theorems. The proof combines a two-stage outer-f and inner-g 1_{F_Q} stopping-time recursion with a two-sided off-diagonal local density estimate that cancels spatial rescaling against good-cube density, followed by affine collinear straddling of ε = 0 single-scale generators across both open edges.
 
 ## Repository layout
 
@@ -37,7 +37,7 @@ Citation metadata is also provided in [`CITATION.cff`](CITATION.cff):
 ```bibtex
 @misc{le_2026_roos_seeger_2511_11283_endpoint_sparse,
   author       = {Linh V. H. Le},
-  title        = {Endpoint Sparse Domination on Critical Boundary Edges for Spherical Maximal Operators},
+  title        = {Endpoint Sparse Domination on Both Open Boundary Edges for the Spherical Maximal Operator},
   year         = {2026},
   doi          = {10.5281/zenodo.25399541},
   url          = {https://doi.org/10.5281/zenodo.25399541}
