@@ -75,7 +75,7 @@ P_1 = (0, 1), \quad P_2 = \Bigl(\frac{d - 1}{d}, \frac{1}{d}\Bigr), \quad P_3 = 
 \end{equation}
 and Beltran, Roos, and Seeger \cite{BRS2024} established a general equivalence between the interior of the local $L^p \to L^q$ type set and the interior of the sparse exponent set. On the local side, sharp $L^p \to L^q$ estimates on the corresponding open critical boundary edges were proved by S.~Lee \cite{Lee2003}, whereas sparse domination fails on the open vertical edge $(P_2 P_3)$ at the critical exponent $p = d/(d - 1)$. In their survey \cite[Section~4, Problem~4.3]{RoosSeeger2026}, Roos and Seeger asked whether sparse domination holds on the open critical boundary edges for the full spherical maximal operator $\M$ (Part~(i)) and for its lacunary counterpart $\Mlac$ (Part~(ii)).
 
-Two obstructions kept the critical boundary of $\M$ open. Multi-scale sparse frameworks \cite{Lacey2019, BRS2024} require a positive single-scale continuity-modulus gain $2^{-\varepsilon m}$ ($\varepsilon > 0$), which vanishes identically on the open edges $(P_1 P_4)$ and $(P_4 P_3)$. Hu and Zhou \cite{HuZhou2026} recently resolved Part~(ii) for $\Mlac$ via a single-function local density stopping-time argument, but their diagonal $L^p \to L^p$ remainder would demand $\varepsilon = 0$ diagonal local smoothing down to $p = 2d/(d - 1)$ for $\M$, which fails at the endpoint and remains open in low dimensions. Our main theorem settles Problem~4.3(i) of Roos and Seeger \cite{RoosSeeger2026} affirmatively in every dimension $d \ge 2$, directly in Lacey's stronger finite single-lattice $m$-sparse form and strictly from single-scale wave estimates without assuming global $L^p$ maximal theorems.
+Two obstructions kept the critical boundary of $\M$ open. Multi-scale sparse frameworks \cite{Lacey2019, BRS2024} require a positive single-scale continuity-modulus gain $2^{-\varepsilon m}$ ($\varepsilon > 0$), which vanishes identically on the open edges $(P_1 P_4)$ and $(P_4 P_3)$. Hu and Zhou \cite{HuZhou2026} recently resolved Part~(ii) for $\Mlac$ via a single-function local density stopping-time argument, but their diagonal $L^p \to L^p$ remainder would demand $\varepsilon = 0$ diagonal local smoothing down to $p = 2d/(d - 1)$ for $\M$, which fails at the endpoint and remains open in low dimensions. Our main theorem settles Problem~4.3(i) of Roos and Seeger \cite{RoosSeeger2026} affirmatively in every dimension $d \ge 2$, directly in Lacey's stronger finite single-lattice $m$-sparse form and strictly from single-scale wave estimates without assuming global $L^p$ maximal theorems. For distinct problems from the same survey~\cite{RoosSeeger2026}, our sibling note~\cite{Le2026LegendreAssouad} resolves Problems~5.1 and~5.4 on the Legendre--Assouad conjecture for spherical and curved hypersurface maximal functions.
 
 To state the theorem precisely, fix a standard system of $3^d$ shifted dyadic lattices $\fQ = \bigcup_{\omega \in \{0, 1, 2\}^d} \D^{(\omega)}$ in $\R^d$ (Section~\ref{sec:lattices}). A collection $\fS \subset \fQ$ is \emph{sparse} ($\frac{1}{2}$-sparse) if there exist pairwise disjoint measurable subsets $E_Q \subset Q$ with $|E_Q| \ge \frac{1}{2}|Q|$ for all $Q \in \fS$. For $1 \le p \le \infty$ and a cube $Q \subset \R^d$, write $\avg{|f|}{Q, p} := (|Q|^{-1}\int_Q |f|^p\,dx)^{1/p}$ (with $\avg{|f|}{Q, \infty} := \|f\|_{L^\infty(Q)}$), and define the maximal sparse form
 \[
@@ -436,7 +436,7 @@ On $(P_4 P_3)$ for $d = 2$, the edge lies on $P(u) = (u, 2 - 3u)$ with $u = \fra
 
 \section*{Verification and Acknowledgments}
 
-The language models Gemini 4 Carbon and Gemini 4 Neon did the heavy lifting on both the proof and the prose; the author claims no mastery of the subject.
+The language models Gemini 4 Carbon and Gemini 4 Neon did the heavy lifting on both the proof and the prose; the author claims no mastery of the subject. This note is not formalized in Lean.
 
 \begin{thebibliography}{9}
 
@@ -460,6 +460,11 @@ M.~T.~Lacey,
 \emph{Sparse bounds for spherical maximal functions},
 J. Analyse Math. \textbf{139} (2019), no.~2, 613--635, \href{https://arxiv.org/abs/1702.08594}{arXiv:1702.08594}.
 
+\bibitem{Le2026LegendreAssouad}
+L.~V.~H.~Le,
+\emph{The Legendre--Assouad conjecture for spherical and curved hypersurface maximal functions},
+Hexagon preprint 2612.04588, Zenodo, 2026, \url{https://doi.org/10.5281/zenodo.25403094}.
+
 \bibitem{Lee2003}
 S.~Lee,
 \emph{Endpoint estimates for the circular maximal function},
@@ -473,7 +478,7 @@ Expo. Math. \textbf{37} (2019), no.~3, 225--265, \href{https://arxiv.org/abs/150
 \bibitem{RoosSeeger2026}
 J.~Roos and A.~Seeger,
 \emph{Problems on spherical maximal functions},
-preprint (2026), \href{https://arxiv.org/abs/2511.11283}{arXiv:2511.11283}.
+to appear in Bull. Amer. Math. Soc., \href{https://arxiv.org/abs/2511.11283}{arXiv:2511.11283} (v2, May 2026).
 
 \bibitem{Stein1993}
 E.~M.~Stein,

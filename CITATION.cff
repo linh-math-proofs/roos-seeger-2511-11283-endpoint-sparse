@@ -10,7 +10,7 @@ authors:
 abstract: "We resolve affirmatively Problem 4.3(i) of Roos and Seeger on endpoint sparse domination for the full Euclidean spherical maximal operator M in every dimension d ≥ 2: for all (1/r, 1/s) on either open critical boundary edge (P_1 P_4) or (P_4 P_3) of Lacey's quadrangle, M admits finite single-lattice (r, s)_m-sparse domination, proved directly from single-scale wave estimates without assuming global L^p spherical maximal theorems. The proof combines a two-stage outer-f and inner-g 1_F_Q stopping-time recursion with a two-sided off-diagonal local density estimate that cancels spatial rescaling against good-cube density, followed by affine collinear straddling of ε = 0 single-scale generators across both open edges."
 license: "Apache-2.0"
 repository-code: "https://github.com/linh-math-proofs/roos-seeger-2511-11283-endpoint-sparse"
-date-released: "2026-12-20"
+date-released: "2026-12-24"
 doi: "10.5281/zenodo.25399541"
 identifiers:
   - type: doi
