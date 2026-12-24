@@ -101,9 +101,9 @@ Two distinct barriers blocked endpoint sparse domination for the full operator $
 
 \begin{scope}[xshift=5.15cm]
   \tikzstyle{box}=[draw=black!75, rounded corners=3pt, fill=gray!6, inner sep=3.4pt, text width=9.35cm, align=left, font=\footnotesize]
-  \node[box, anchor=west] (b2) at (0, 1.55) {\textbf{2. Off-diagonal local density (Prop.~3.1):} Spatial shift splitting \emph{inside} frequency annulus $\cP_{k+m'}$ localizes cube-level $L^q(R)$ norms; on winning-scale sets $G^{(k)}$, the $g$-density bound $|G^{(k)}\cap R| \le \delta_G 2^{-kd}$ cancels $2^{\pm kd(1/p - 1/q)}$ identically across every scale $k \ge 0$.};
-  \node[box, above=0.30cm of b2] (b1) {\textbf{1. Two-stage stopping (Prop.~2.2):} Outer $f$-tree yields pairwise disjoint winning sets $F_Q \subseteq Q$; inner $g\one_{F_Q}$-tree collapses via Kolmogorov ($s > 1$) to ancestor-closed good cubes controlling both $f$ and $g\one_{F_Q}$.};
-  \node[box, below=0.30cm of b2] (b3) {\textbf{3. Collinear straddling (Lemmas~4.1 \&~5.1):} Generators map to $W(p, q, \beta_*)$; straddling $W_- = P(w_-)$ and $W_+ = P(w_+)$ ($w_- < u < w_+$) gives exponential decay $2^{-\gamma_*|i - mj|}$ off $i = mj$, summing $(i, j) \in \Z_{\ge 0}^2$ with zero log loss.};
+  \node[box, anchor=west] (b2) at (0, 1.55) {\textbf{2. Off-diagonal local density (Prop.~3.1):} Two-sided off-diagonal extension of Hu--Zhou's local density bound (their Prop.~3.1). Spatial shift splitting \emph{inside} frequency annulus $\cP_{k+m'}$ localizes cube-level $L^q(R)$ norms; on winning-scale sets $G^{(k)}$, the $g$-density bound $|G^{(k)}\cap R| \le \delta_G 2^{-kd}$ cancels $2^{\pm kd(1/p - 1/q)}$ identically across every scale $k \ge 0$.};
+  \node[box, above=0.30cm of b2] (b1) {\textbf{1. Two-stage stopping (Prop.~2.2):} Hu--Zhou's outer $f$-tree (their \S2) yields pairwise disjoint winning sets $F_Q \subseteq Q$; a new inner $g\one_{F_Q}$-tree collapses via Kolmogorov ($s > 1$) to ancestor-closed good cubes controlling both $f$ and $g\one_{F_Q}$.};
+  \node[box, below=0.30cm of b2] (b3) {\textbf{3. Collinear straddling (Lemmas~4.1 \&~5.1):} Generators map to $W(p, q, \beta_*)$; straddling $W_- = P(w_-)$ and $W_+ = P(w_+)$ ($w_- < u < w_+$) gives exponential decay $2^{-\gamma_*|i - \mu j|}$ off $i = \mu j$, summing $(i, j) \in \Z_{\ge 0}^2$ with zero log loss.};
   \draw[->, thick, black!70] (b1.south) -- (b2.north);
   \draw[->, thick, black!70] (b2.south) -- (b3.north);
 \end{scope}
@@ -115,20 +115,20 @@ Two distinct barriers blocked endpoint sparse domination for the full operator $
 
 \section*{3. Key Local Estimate and Critical Vertex Geometry}
 
-Let $M_0 h(x) := \sup_{1/2 < t \le 1} |A_t h(x)|$ be the unit-scale local maximal operator, let $\cP_m$ be the Littlewood--Paley projection to frequency $|\xi| \sim 2^m$, and let $T_S^{\cG_S}$ be the localized maximal operator restricted to dyadic scales in an ancestor-closed good-cube family $\cG_S$ inside $S$. On each good inner cube $S$, any $\varepsilon = 0$ single-scale wave bound ($2 \le p \le q < \infty$, $\beta_* > 0$) of the form $\|M_0\cP_m h\|_{L^q(\R^d)} \le A\,2^{-m\beta_*}\|h\|_{L^p(\R^d)}$ lifts across all good scales---for measurable sets $F \subseteq 3S$ and $G \subseteq S$ with good-cube local densities $\delta_F$ and $\delta_G$---to
+Let $M_0 h(x) := \sup_{1/2 < t \le 1} |A_t h(x)|$ be the unit-scale local maximal operator, let $\cP_m$ be the Littlewood--Paley projection to frequency $|\xi| \sim 2^m$, and let $T_S^{\cG_S}$ be the localized maximal operator restricted to dyadic scales in an ancestor-closed good-cube family $\cG_S$ inside $S$. The key estimate is a two-sided off-diagonal extension of the one-sided diagonal local density bound of Hu and Zhou (arXiv:2611.25511, Prop.~3.1); only the density framework is theirs, while the $G$-density cancellation below is new. On each good inner cube $S$, any $\varepsilon = 0$ single-scale wave bound ($2 \le p \le q < \infty$, $\beta_* > 0$) of the form $\|M_0\cP_m h\|_{L^q(\R^d)} \le A\,2^{-m\beta_*}\|h\|_{L^p(\R^d)}$ lifts across all good scales---for measurable sets $F \subseteq 3S$ and $G \subseteq S$ with good-cube local densities $\delta_F$ and $\delta_G$---to
 \[
 \int_G T_S^{\cG_S}\one_F(x)\,dx \;\lesssim\; N\,\delta_F\,|G| + N^{-\beta_*}\,\delta_G^{\frac{1}{p} - \frac{1}{q}}\,|F|^{\frac{1}{p}}\,|G|^{1 - \frac{1}{p}} \qquad \text{for all } N \ge 1.
 \]
-Balancing the low- and high-pass dyadic prefactors via $N = 2^{\alpha_i i + \alpha_j j}$ maps each generator $(p, q, \beta_*)$ to the critical boundary vertex
+Balancing the low- and high-pass dyadic prefactors via $N = 2^{\lambda_f i + \lambda_g j}$ maps each generator $(p, q, \beta_*)$ to the critical boundary vertex
 \[
 W = (w_1, w_2) = W(p, q, \beta_*) := \Bigl(\frac{\beta_* + 1/p}{1 + \beta_*},\; \frac{q(1 + \beta_*) - 1}{q(1 + \beta_*)}\Bigr),
 \]
-with level-set exponent slopes $\kappa_i(W) := 1 - r w_1$ and $\kappa_j(W) := 1 - s w_2$. Wave Strichartz ($d \ge 3$) and S.~Lee's $(\frac{8}{3}, \frac{24}{5})$ bound ($d = 2$) land at $P_4$, while Plancherel ($d \ge 3$) and Riesz--Thorin interpolation ($d = 2$) supply the $P_3$-direction. On each open boundary edge $P(u) = (u, a - bu)$ with critical ray slope $m := bs/r > 0$, the affine identity $\kappa_i(P(w))i + \kappa_j(P(w))j = -r(w - u)(i - mj)$ makes straddling generators ($w_- < u < w_+$) sum the dyadic level-set plane geometrically.
+with level-set exponent slopes $\kappa_i(W) := 1 - r w_1$ and $\kappa_j(W) := 1 - s w_2$. Wave Strichartz ($d \ge 3$) and S.~Lee's $(\frac{8}{3}, \frac{24}{5})$ bound ($d = 2$) land at $P_4$, while Plancherel ($d \ge 3$) and Riesz--Thorin interpolation ($d = 2$) supply the $P_3$-direction. On each open boundary edge $P(u) = (u, a - bu)$ with critical ray slope $\mu := bs/r > 0$, the affine identity $\kappa_i(P(w))i + \kappa_j(P(w))j = -r(w - u)(i - \mu j)$ makes straddling generators ($w_- < u < w_+$) sum the dyadic level-set plane geometrically.
 
 \section*{4. Trust Boundary and Exact External Dependencies}
 
 \begin{itemize}
-\item \textbf{External theorems used:} Standard Mikhlin--H\"ormander Littlewood--Paley theory, finite Carleson-to-sparse splitting (Lerner--Nazarov 2019, Lemmas~6.3 and~6.6; paired with explicit $1/3$-shifted $2^{-k}$-sidelength dyadic lattices), stationary phase on $\mathbb{S}^{d-1}$ (Stein 1993, Ch.~VIII), wave Strichartz estimates (Strichartz 1977; Keel--Tao 1998) for $d \ge 3$, and S.~Lee's planar bilinear-cone wave bound (2003, eq.~(1.4)) for $d = 2$.
+\item \textbf{External theorems used:} Standard Mikhlin--H\"ormander Littlewood--Paley theory, finite Carleson-to-sparse splitting (Lerner--Nazarov 2019, Lemmas~6.3 and~6.6; paired with explicit $1/3$-shifted $2^{-k}$-sidelength dyadic lattices), stationary phase on $\mathbb{S}^{d-1}$ (Stein 1993, Ch.~VIII), wave Strichartz estimates (Strichartz 1977; Keel--Tao 1998) for $d \ge 3$, and S.~Lee's planar bilinear-cone wave bound (2003, eq.~(1.4)) for $d = 2$. The stopping and level-set density framework is adapted from Hu--Zhou (2026, \S\S2--3) and re-proved in the generality needed here.
 \item \textbf{Zero global maximal prerequisites:} The proof does not invoke Stein's ($d \ge 3$) or Bourgain's ($d = 2$) global $L^p$ spherical maximal theorems, nor any post-2003 endpoint local spherical maximal results.
 \item \textbf{Verification scope:} This is an analytic prose proof (not formalized in a proof assistant). Single-scale measurability and $L^{p_0} \to L^{q_0}$ bounds are proved directly from Lemma~4.1 via outer regularity and $C_c(\R^d)$-approximation.
 \end{itemize}

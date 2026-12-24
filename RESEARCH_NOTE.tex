@@ -34,7 +34,7 @@
 \newcommand{\cP}{\mathcal{P}}
 \newcommand{\cS}{\mathcal{S}}
 \newcommand{\cG}{\mathcal{G}}
-\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cA}{\mathcal{A}}
 \newcommand{\cQ}{\mathcal{Q}}
 \newcommand{\fQ}{\mathfrak{Q}}
 \newcommand{\fS}{\mathfrak{S}}
@@ -73,7 +73,7 @@ For $d \ge 2$, let $\sigma$ denote the completed normalized surface measure on t
 \begin{equation}\label{eq:lacey-vertices}
 P_1 = (0, 1), \quad P_2 = \Bigl(\frac{d - 1}{d}, \frac{1}{d}\Bigr), \quad P_3 = \Bigl(\frac{d - 1}{d}, \frac{d - 1}{d}\Bigr), \quad P_4 = \Bigl(\frac{d^2 - d}{d^2 + 1}, \frac{d^2 - d + 2}{d^2 + 1}\Bigr),
 \end{equation}
-and Beltran, Roos, and Seeger \cite{BRS2024} established a general equivalence between the interior of the local $L^p \to L^q$ type set and the interior of the sparse exponent set. On the local side, sharp $L^p \to L^q$ estimates on the corresponding open critical boundary edges were proved by S.~Lee \cite{Lee2003}, whereas sparse domination fails on the open vertical edge $(P_2 P_3)$ at the critical exponent $p = d/(d - 1)$. In their survey \cite[Section~4, Problem~4.3]{RoosSeeger2026}, Roos and Seeger asked whether sparse domination holds on the open critical boundary edges for the full spherical maximal operator $\M$ (Part~(i)) and for its lacunary counterpart $\Mlac$ (Part~(ii)).
+and Beltran, Roos, and Seeger \cite{BRS2024} established a general equivalence between the interior of the local $L^p \to L^q$ type set and the interior of the sparse exponent set. On the local side, sharp $L^p \to L^q$ estimates on the corresponding open critical boundary edges were proved by S.~Lee \cite{Lee2003}, whereas sparse domination fails on the open vertical edge $(P_2 P_3)$ at the critical exponent $p = d/(d - 1)$ by Stein's example (see \cite[Remark after Problem~4.3]{RoosSeeger2026}). In their survey \cite[Section~4, Problem~4.3]{RoosSeeger2026}, Roos and Seeger asked whether sparse domination holds on the open critical boundary edges for the full spherical maximal operator $\M$ (Part~(i)) and for its lacunary counterpart $\Mlac$ (Part~(ii)).
 
 Two obstructions kept the critical boundary of $\M$ open. Multi-scale sparse frameworks \cite{Lacey2019, BRS2024} require a positive single-scale continuity-modulus gain $2^{-\varepsilon m}$ ($\varepsilon > 0$), which vanishes identically on the open edges $(P_1 P_4)$ and $(P_4 P_3)$. Hu and Zhou \cite{HuZhou2026} recently resolved Part~(ii) for $\Mlac$ via a single-function local density stopping-time argument, but their diagonal $L^p \to L^p$ remainder would demand $\varepsilon = 0$ diagonal local smoothing down to $p = 2d/(d - 1)$ for $\M$, which fails at the endpoint and remains open in low dimensions. Our main theorem settles Problem~4.3(i) of Roos and Seeger \cite{RoosSeeger2026} affirmatively in every dimension $d \ge 2$, directly in Lacey's stronger finite single-lattice $m$-sparse form and strictly from single-scale wave estimates without assuming global $L^p$ maximal theorems. For distinct problems from the same survey~\cite{RoosSeeger2026}, our sibling note~\cite{Le2026LegendreAssouad} resolves Problems~5.1 and~5.4 on the Legendre--Assouad conjecture for spherical and curved hypersurface maximal functions.
 
@@ -86,7 +86,7 @@ For $1 \le r, s \le \infty$, we write $T \in \Sp_m(r, s)$ (Lacey's finite single
 \Bigl|\int_{\R^d} (Tf)(x)\,g(x)\,dx\Bigr| \le C \sum_{Q \in \fS} |Q|\,\avg{|f|}{Q, r}\,\avg{|g|\one_{F_Q}}{Q, s}.
 \]
 
-When $d = 2$, $P_2 = P_3 = (\frac{1}{2}, \frac{1}{2})$ and $P_4 = (\frac{2}{5}, \frac{4}{5})$, so both open segments $(P_1 P_4)$ and $(P_4 P_3)$ of~\eqref{eq:lacey-vertices} are non-degenerate. Writing $(r, s) := (p_1, p_2)$, the two open critical boundary edges are:
+When $d = 2$, $P_2 = P_3 = (\frac{1}{2}, \frac{1}{2})$ and $P_4 = (\frac{2}{5}, \frac{4}{5})$, so both open segments $(P_1 P_4)$ and $(P_4 P_3)$ of~\eqref{eq:lacey-vertices} are non-degenerate. In the coordinates $(\frac{1}{r}, \frac{1}{s})$, the two open critical boundary edges are:
 \begin{itemize}
 \item $(P_1 P_4)$: $\frac{1}{r} \in (0, \frac{d(d - 1)}{d^2 + 1})$ and $\frac{1}{s} = 1 - \frac{1}{dr}$;
 \item $(P_4 P_3)$: $\frac{1}{r} \in (\frac{d(d - 1)}{d^2 + 1}, \frac{d - 1}{d})$ and $\frac{1}{s} = 2 - \frac{d + 1}{d - 1}\frac{1}{r}$.
@@ -99,7 +99,9 @@ Let $d \ge 2$, and let $(\frac{1}{r}, \frac{1}{s})$ belong to either open bounda
 \]
 \end{theorem}
 
-The proof bypasses both the vanishing continuity-modulus barrier and the diagonal local-smoothing obstruction through four interlocking mechanisms (Figure~\ref{fig:overview}). A two-stage stopping-time recursion---an outer tree on $f$ alone fixing pairwise disjoint winning sets $F_Q \subseteq Q$, paired with an inner tree on $g\one_{F_Q}$ collapsed via Kolmogorov's inequality---reduces Theorem~\ref{thm:main} to an ancestor-closed good-cube level-set sum (Section~\ref{sec:prelim}). On each good cube, splitting high-frequency components spatially inside each frequency annulus localizes cube-level $L^q$ norms while preserving off-diagonal Schwartz decay, allowing good-cube $g$-density to cancel the off-diagonal $L^p \to L^q$ rescaling factor across all scales without losing $\varepsilon$ (Section~\ref{sec:density}). Plancherel, wave Strichartz ($d \ge 3$), and S.~Lee's planar bilinear-cone bound interpolated with Plancherel ($d = 2$) supply the $\varepsilon = 0$ single-scale wave decay inputs (Section~\ref{sec:generators}). Finally, balancing low- and high-frequency contributions maps each input to a critical boundary vertex, and collinear pairs straddling any point on $(P_1 P_4)$ or $(P_4 P_3)$ yield exponential decay off a single critical ray, summing the dyadic level-set plane~\eqref{eq:level-sum} geometrically (Section~\ref{sec:main-proof}).
+The skeleton of the proof follows Hu and Zhou \cite{HuZhou2026}. The stopping construction on $f$ with good cubes and the reduction to the level-set sum $\sum_{i, j} 2^{i+j}\int_{G_j} T_S\one_{F_i}$ adapt \cite[Lemma~2.1, Proposition~2.2 and Section~3]{HuZhou2026}. Our Proposition~\ref{prop:density} extends their local density estimate \cite[Proposition~3.1]{HuZhou2026}, which assumes one-sided $F$-density and gives the diagonal $L^p$ form ($1 < p \le 2$) with decay $N^{-(d-1)/p'}$, to a two-sided $(\delta_F, \delta_G)$ off-diagonal form for $2 \le p \le q$ driven by general $\varepsilon = 0$ generators.
+
+The new ingredients, which bypass both the vanishing continuity-modulus barrier and the diagonal local-smoothing obstruction, are the following four (Figure~\ref{fig:overview}). First, an inner stopping tree on $g\one_{F_Q}$, collapsed via Kolmogorov's inequality inside each cube of the outer $f$-tree, yields Lacey's $(r, s)_m$ form with pairwise disjoint winning sets $F_Q \subseteq Q$ and two-sided good-cube density control (Section~\ref{sec:prelim}). Second, on each good cube we split high-frequency components spatially inside each frequency annulus; this localizes cube-level $L^q$ norms while preserving off-diagonal Schwartz decay, so that good-cube $g$-density cancels the off-diagonal rescaling factor $2^{\pm kd(1/p - 1/q)}$ across all scales without losing $\varepsilon$ (Section~\ref{sec:density}). Third, Plancherel, wave Strichartz ($d \ge 3$), and S.~Lee's planar bilinear-cone bound interpolated with Plancherel ($d = 2$) supply the $\varepsilon = 0$ single-scale generators (Lemma~\ref{lem:generators}). Fourth, balancing low- and high-frequency contributions maps each generator to a critical boundary vertex, and collinear pairs straddling any point on $(P_1 P_4)$ or $(P_4 P_3)$ yield exponential decay off a single critical ray, summing the dyadic level-set plane~\eqref{eq:level-sum} geometrically (Lemma~\ref{lem:collinear}).
 
 \begin{figure}[htbp]
 \centering
@@ -147,19 +149,19 @@ The proof bypasses both the vanishing continuity-modulus barrier and the diagona
   \fill[blue!8] (O) -- (3.95, 0) -- (3.95, 3.7) -- (Ray) -- cycle;
   \fill[green!12] (O) -- (Ray) -- (0, 3.7) -- cycle;
 
-  \draw[thick, black!85] (O) -- (Ray) node[above right, font=\scriptsize] {$i = mj$};
+  \draw[thick, black!85] (O) -- (Ray) node[above right, font=\scriptsize] {$i = \mu j$};
 
-  \node[font=\scriptsize, align=center, blue!55!black] at (2.85, 1.05) {$i \le mj$:\\$W_-$ decays\\as $2^{-\gamma_*(mj - i)}$};
-  \node[font=\scriptsize, align=center, green!45!black] at (1.10, 2.75) {$i \ge mj$:\\$W_+$ decays\\as $2^{-\gamma_*(i - mj)}$};
+  \node[font=\scriptsize, align=center, blue!55!black] at (2.85, 1.05) {$i \le \mu j$:\\$W_-$ decays\\as $2^{-\gamma_*(\mu j - i)}$};
+  \node[font=\scriptsize, align=center, green!45!black] at (1.10, 2.75) {$i \ge \mu j$:\\$W_+$ decays\\as $2^{-\gamma_*(i - \mu j)}$};
 \end{scope}
 \end{tikzpicture}
-\caption{Left: Lacey's quadrangle $\cQ_{\mathrm{Lacey}}$ (illustrated for $d = 3$) with both open critical edges $(P_1 P_4)$ and $(P_4 P_3)$ proved $(r, s)_m$-sparse in Theorem~\ref{thm:main} (solid green) and the vertical edge $(P_2 P_3)$ where sparse domination fails (dashed red). Right: on either open edge, collinear straddling generators $W_- = P(w_-)$ and $W_+ = P(w_+)$ with $w_- < u < w_+$ yield exponential decay away from the single critical ray $i = mj$ in the dyadic level-set plane $(i, j) \in \Z_{\ge 0}^2$.}
+\caption{Left: Lacey's quadrangle $\cQ_{\mathrm{Lacey}}$ (illustrated for $d = 3$) with both open critical edges $(P_1 P_4)$ and $(P_4 P_3)$ proved $(r, s)_m$-sparse in Theorem~\ref{thm:main} (solid green) and the vertical edge $(P_2 P_3)$ where sparse domination fails (dashed red). Right: on either open edge, collinear straddling generators $W_- = P(w_-)$ and $W_+ = P(w_+)$ with $w_- < u < w_+$ yield exponential decay away from the single critical ray $i = \mu j$ in the dyadic level-set plane $(i, j) \in \Z_{\ge 0}^2$.}
 \label{fig:overview}
 \end{figure}
 
 \section{Preliminaries and Unified Two-Stage \texorpdfstring{$m$}{m}-Sparse Recursion}\label{sec:prelim}
 
-To obtain null-set invariance, almost-everywhere $t$-continuity and measurability of $\M f$, and Littlewood--Paley convergence in~\eqref{eq:lp-split} without invoking Stein's or Bourgain's global $L^p$ maximal theorems, we first record a single-scale $L^{p_0} \to L^{q_0}$ bound. We choose the $P_4$-generator exponents $(p_0, q_0) := (2, \frac{2(d+1)}{d-1})$ for $d \ge 3$ and $(p_0, q_0) := (\frac{8}{3}, \frac{24}{5})$ for $d = 2$ ($2 \le p_0 < q_0 < \infty$), because Lemma~\ref{lem:generators} supplies positive frequency decay $\beta > 0$ at $(p_0, q_0)$ so that $\sum_{m=1}^\infty 2^{-m\beta}$ converges. For each $k \in \Z$, define the dyadic local maximal function $M_k h(x) := \sup_{2^{-k-1} < t \le 2^{-k}} |(h * \sigma_t)(x)|$.
+To obtain null-set invariance, almost-everywhere $t$-continuity and measurability of $\M f$, and Littlewood--Paley convergence in~\eqref{eq:lp-split} without invoking Stein's or Bourgain's global $L^p$ maximal theorems, we first record a single-scale $L^{p_0} \to L^{q_0}$ bound. We choose the $P_4$-generator exponents $(p_0, q_0) := (2, \frac{2(d+1)}{d-1})$ for $d \ge 3$ and $(p_0, q_0) := (\frac{8}{3}, \frac{24}{5})$ for $d = 2$; in both cases $2 \le p_0 < q_0 < \infty$. We choose these because Lemma~\ref{lem:generators} supplies positive frequency decay $\beta > 0$ at $(p_0, q_0)$, so that the series $\sum_{m=1}^\infty 2^{-m\beta}$ converges. For each $k \in \Z$, define the dyadic local maximal function $M_k h(x) := \sup_{2^{-k-1} < t \le 2^{-k}} |(h * \sigma_t)(x)|$.
 
 Let $\psi_0 \in \mathcal{S}(\R^d)$ and expand $\psi_0 = S_1\psi_0 + \sum_{m=1}^\infty \cP_m\psi_0$ using the Littlewood--Paley operators $S_L, \cP_m$ of Section~\ref{sec:density}. Combining the low-pass kernel bound of Section~\ref{sec:density} with the $\mathcal{S}(\R^d)$ estimates of Lemma~\ref{lem:generators}(ii) ($d \ge 3$) and Lemma~\ref{lem:generators}(iii) at $\theta = 1$ ($d = 2$)---all proved independently of Section~\ref{sec:prelim}---yields by mollification and dilation that every $\phi \in C_c(\R^d)$ and $k \in \Z$ satisfy
 \[
@@ -174,102 +176,114 @@ By $|(f * \sigma_t)(x)| \le (|f| * \sigma_t)(x)$ and this null-set invariance, t
 
 \subsection{Shifted dyadic lattices and finite Carleson-to-sparse splitting}\label{sec:lattices}
 
-When $\frac{1}{r} + \frac{1}{s} > 1$, no \emph{fixed} single dyadic lattice (chosen independently of $f$ and $g$) can dominate $\M$: for $\delta \in (0, \frac{1}{8})$, placing unit-width slabs $S_- := [\frac{1}{2} - \delta, \frac{1}{2}] \times [0, 1]^{d-1}$ and $S_+ := [\frac{1}{2}, \frac{1}{2} + \delta] \times [0, 1]^{d-1}$ on opposite sides of the dyadic hyperplane $\{x_1 = \frac{1}{2}\}$ with $f := \one_{S_+}$ and $g := \delta^{-1}\one_{S_-}$ gives $A_{2\delta} f \gtrsim_d 1$ on $[\frac{1}{2} - \delta, \frac{1}{2}] \times [\frac{1}{4}, \frac{3}{4}]^{d-1}$ and hence $\int_{\R^d} (\M f)g\,dx \gtrsim_d 1$, whereas in the standard dyadic lattice every crossing cube has side length $2^{-k} \ge 1$ ($k \le 0$) and the full sum over all such cubes is $O(\delta^{1/r + 1/s - 1}) \to 0$ as $\delta \to 0^+$. We therefore work with the system $\fQ = \bigcup_{\omega \in \{0, 1, 2\}^d} \D^{(\omega)}$ of $3^d$ shifted dyadic lattices (allowing $\omega$ in Theorem~\ref{thm:main} to depend on $f$ and $g$), defined at generation $k \in \Z$ by
-\[
-\D^{(\omega)}_k := \Bigl\{\prod_{a=1}^d 2^{-k}\bigl[m_a + s_k(\omega_a),\, m_a + s_k(\omega_a) + 1\bigr) : m \in \Z^d\Bigr\}, \qquad \D^{(\omega)} := \bigcup_{k \in \Z} \D^{(\omega)}_k,
-\]
-where $s_k(0) := 0$, $s_k(1) := \frac{1}{3}$ for $k$ even and $\frac{2}{3}$ for $k$ odd, and $s_k(2) := \frac{2}{3}$ for $k$ even and $\frac{1}{3}$ for $k$ odd.
+When $\frac{1}{r} + \frac{1}{s} > 1$, no \emph{fixed} single dyadic lattice, chosen independently of $f$ and $g$, can dominate $\M$. To see this, fix $\delta \in (0, \frac{1}{8})$ and place the slabs $S_- := [\frac{1}{2} - \delta, \frac{1}{2}] \times [0, 1]^{d-1}$ and $S_+ := [\frac{1}{2}, \frac{1}{2} + \delta] \times [0, 1]^{d-1}$ on opposite sides of the dyadic hyperplane $\{x_1 = \frac{1}{2}\}$. With $f := \one_{S_+}$ and $g := \delta^{-1}\one_{S_-}$, we have $A_{2\delta} f \gtrsim_d 1$ on $[\frac{1}{2} - \delta, \frac{1}{2}] \times [\frac{1}{4}, \frac{3}{4}]^{d-1}$, and hence $\int_{\R^d} (\M f)g\,dx \gtrsim_d 1$. On the other hand, every cube of the standard dyadic lattice that meets both slabs crosses $\{x_1 = \frac{1}{2}\}$ and therefore has side length $2^{-k} \ge 1$. The full sparse sum over all such cubes is $O(\delta^{1/r + 1/s - 1})$, which tends to $0$ as $\delta \to 0^+$.
 
-Because $s_{k+1}(\omega_a) - 2s_k(\omega_a) \in \{-1, 0\}$, each $\D^{(\omega)}$ is a nested dyadic lattice whose generation $\D^{(\omega)}_k$ partitions $\R^d$ into half-open cubes of side length $2^{-k}$, and the distinguished lattice $\D := \D^{(1, \dots, 1)}$ exhausts $\R^d$ (since $2^{2n}[-\frac{2}{3}, \frac{1}{3}) \uparrow \R$), so every compact $K \subset \R^d$ lies in a single cube $Q_0 \in \D$ with $\ell(Q_0) > \diam(K)$. At generation $k - 3$ the union of 1D grid endpoints across $\omega_a \in \{0, 1, 2\}$ is $\frac{8}{3}2^{-k}\Z$, so every cube $Q$ of side length $2^{-k}$ has its concentric triple $3Q$ contained in some $\widetilde{Q} \in \D^{(\omega)}_{k-3} \subset \fQ$ of side length $8\ell(Q)$ (for the analogous triple-length $3\ell(Q)$ lattice system, see \cite[Theorem~3.1]{LernerNazarov2019}). By finite Carleson-to-sparse splitting \cite[Lemmas~6.3 and~6.6]{LernerNazarov2019}, any finite subcollection $\cF \subset \D^{(\omega)}$ obeying $\sum_{R \in \cF,\, R \subseteq Q} |R| \le \Lambda|Q|$ for all $Q \in \cF$ ($\Lambda \ge 1$) partitions into $M := \max(1, \lceil \Lambda - 1 \rceil)$ subcollections $\{\cF_i\}_{i=1}^M$ in $\D^{(\omega)}$, each of which is $\frac{1}{2}$-sparse.
+We therefore work with the system $\fQ = \bigcup_{\omega \in \{0, 1, 2\}^d} \D^{(\omega)}$ of $3^d$ shifted dyadic lattices and allow the index $\omega$ in Theorem~\ref{thm:main} to depend on $f$ and $g$. At generation $k \in \Z$, these lattices are
+\[
+\D^{(\omega)}_k := \Bigl\{\prod_{a=1}^d 2^{-k}\bigl[\nu_a + \tau_k(\omega_a),\, \nu_a + \tau_k(\omega_a) + 1\bigr) : \nu \in \Z^d\Bigr\}, \qquad \D^{(\omega)} := \bigcup_{k \in \Z} \D^{(\omega)}_k,
+\]
+where the shifts are $\tau_k(0) := 0$, $\tau_k(1) := \frac{1}{3}$ for $k$ even and $\frac{2}{3}$ for $k$ odd, and $\tau_k(2) := \frac{2}{3}$ for $k$ even and $\frac{1}{3}$ for $k$ odd.
+
+Because $\tau_{k+1}(\omega_a) - 2\tau_k(\omega_a) \in \{-1, 0\}$, each $\D^{(\omega)}$ is a nested dyadic lattice whose generation $\D^{(\omega)}_k$ partitions $\R^d$ into half-open cubes of side length $2^{-k}$. The distinguished lattice $\D := \D^{(1, \dots, 1)}$ exhausts $\R^d$, since $2^{2n}[-\frac{2}{3}, \frac{1}{3}) \uparrow \R$ as $n \to \infty$. Consequently, every compact set $K \subset \R^d$ lies in a single cube $Q_0 \in \D$ with $\ell(Q_0) > \diam(K)$.
+
+The shifted lattices also absorb concentric triples. At generation $k - 3$, the union of the one-dimensional grid endpoints over $\omega_a \in \{0, 1, 2\}$ is $\frac{8}{3}2^{-k}\Z$. Hence every cube $Q$ of side length $2^{-k}$ has its concentric triple $3Q$ contained in a cube $\widetilde{Q} \in \D^{(\omega)}_{k-3}$ of side length $8\ell(Q)$, for some $\omega \in \{0, 1, 2\}^d$. For the analogous system with triple-length cubes, see \cite[Theorem~3.1]{LernerNazarov2019}.
+
+Finally, we use finite Carleson-to-sparse splitting \cite[Lemmas~6.3 and~6.6]{LernerNazarov2019}. Let $\Lambda \ge 1$, and let $\cA \subset \D^{(\omega)}$ be a finite subcollection satisfying the Carleson condition $\sum_{R \in \cA,\, R \subseteq Q} |R| \le \Lambda|Q|$ for every $Q \in \cA$. Then $\cA$ partitions into $M := \max(1, \lceil \Lambda - 1 \rceil)$ subcollections $\{\cA_i\}_{i=1}^M$, each of which is $\frac{1}{2}$-sparse.
 
 \subsection{Two-stage stopping and single-lattice finite \texorpdfstring{$(r, s)_m$}{(r,s)m}-sparse recursion}
 
-Because each winning region $F_Q$ is determined by the outer stopping tree itself, a single joint $(f, g)$ stopping tree would have to stop on the unrestricted average $\avg{g}{3Q, s}$ rather than $\avg{g\one_{F_Q}}{Q, s}$, yielding only an ordinary $(r, s)$-sparse bound by $\Lambda^*_{r, s}(f, g)$ instead of Lacey's $(r, s)_m$-sparse form $\Sp_m(r, s)$. Running the outer tree on $f$ alone fixes pairwise disjoint winning sets $F_Q \subseteq Q$, and collapsing an inner stopping tree on $g\one_{F_Q}$ via Kolmogorov's inequality ($s > 1$) recovers two-sided good-cube density control on every inner cube without altering $\{F_Q\}$.
+Because each winning region $F_Q$ is determined by the outer stopping tree itself, a single joint $(f, g)$ stopping tree would have to stop on the unrestricted average $\avg{g}{3Q, s}$ rather than $\avg{g\one_{F_Q}}{Q, s}$, yielding only an ordinary $(r, s)$-sparse bound by $\Lambda^*_{r, s}(f, g)$ instead of Lacey's $(r, s)_m$-sparse form $\Sp_m(r, s)$. Running the outer tree on $f$ alone, adapting the stopping construction of Hu and Zhou \cite[Section~2]{HuZhou2026}, fixes pairwise disjoint winning sets $F_Q \subseteq Q$, and collapsing an inner stopping tree on $g\one_{F_Q}$ via Kolmogorov's inequality ($s > 1$) recovers two-sided good-cube density control on every inner cube without altering $\{F_Q\}$.
 
 Fix exponents $1 < r, s < \infty$ with $\frac{1}{r} + \frac{1}{s} > 1$. Let $\MHL$ be the uncentered Hardy--Littlewood maximal operator over cubes in $\R^d$ (obeying $|\{\MHL h > \lambda\}| \le 5^d \lambda^{-1}\|h\|_{L^1(\R^d)}$), set $C_0 := 4 \cdot 3^d \cdot 5^d$, and for $S \in \D$ and $\cG_S \subseteq \{R \in \D : R \subseteq S\}$ define
 \[
 T_S^{\cG_S} u(x) := \one_S(x)\sup_{\substack{R \in \cG_S \\ x \in R}} \sup_{\frac{1}{2}\ell(R) < t \le \ell(R)} A_t u(x) \qquad (\sup\emptyset := 0,\ u \ge 0).
 \]
 
+The next lemma adapts \cite[Lemma~2.1]{HuZhou2026}, adding the $g$-level sets $G_j$ needed for two-sided density control.
+
 \begin{lemma}[Ancestor-closed good-cube level-set bounds]\label{lem:goodcube}
-Let $S \in \D$, let $f, h \ge 0$ be bounded measurable with $\supp h \subseteq S$, let $\alpha_0, \beta_0 > 0$, and let $\cG_S \subseteq \{R \in \D : R \subseteq S\}$ contain $S$, be closed under passing to dyadic ancestors inside $S$, and satisfy
+Let $S \in \D$, let $f, h \ge 0$ be bounded measurable with $\supp h \subseteq S$, let $a_0, b_0 > 0$, and let $\cG_S \subseteq \{R \in \D : R \subseteq S\}$ contain $S$, be closed under passing to dyadic ancestors inside $S$, and satisfy
 \begin{equation}\label{eq:good-bounds}
-\frac{1}{|3R|}\int_{3R} \Bigl(\frac{f\one_{3S}}{\alpha_0}\Bigr)^r\,dx \le C_0 \qquad \text{and} \qquad \frac{1}{|3R|}\int_{3R} \Bigl(\frac{h}{\beta_0}\Bigr)^s\,dx \le C_0
+\frac{1}{|3R|}\int_{3R} \Bigl(\frac{f\one_{3S}}{a_0}\Bigr)^r\,dx \le C_0 \qquad \text{and} \qquad \frac{1}{|3R|}\int_{3R} \Bigl(\frac{h}{b_0}\Bigr)^s\,dx \le C_0
 \end{equation}
-for all $R \in \cG_S$. Define the dyadic level sets $F_i := \{x \in 3S : 2^i < f(x)\one_{3S}(x)/\alpha_0 \le 2^{i+1}\}$ ($i \ge 0$), $G_0 := \{x \in S : 0 < h(x) \le 2\beta_0\}$, and $G_j := \{x \in S : 2^j < h(x)/\beta_0 \le 2^{j+1}\}$ ($j \ge 1$), and put $X_i := 2^{ri}|F_i|$ and $Y_j := 2^{sj}|G_j|$. Then $\{F_i\}_{i \ge 0}$ and $\{G_j\}_{j \ge 0}$ are pairwise disjoint, $h \le 2\beta_0\sum_{j=0}^\infty 2^j\one_{G_j}$,
+for all $R \in \cG_S$. Define the dyadic level sets $F_i := \{x \in 3S : 2^i < f(x)\one_{3S}(x)/a_0 \le 2^{i+1}\}$ ($i \ge 0$), $G_0 := \{x \in S : 0 < h(x) \le 2b_0\}$, and $G_j := \{x \in S : 2^j < h(x)/b_0 \le 2^{j+1}\}$ ($j \ge 1$), and put $X_i := 2^{ri}|F_i|$ and $Y_j := 2^{sj}|G_j|$. Then $\{F_i\}_{i \ge 0}$ and $\{G_j\}_{j \ge 0}$ are pairwise disjoint, $h \le 2b_0\sum_{j=0}^\infty 2^j\one_{G_j}$,
 \[
 \sum_{i=0}^\infty X_i \le 3^d C_0 |S|, \qquad \sum_{j=0}^\infty Y_j \le (1 + 3^d C_0)|S|,
 \]
 and for every $R \in \cG_S$:
-\begin{enumerate}[label=\textup{(\arabic*)},ref=\textup{(\arabic*)}]
-\item for every $x \in R$ and every radius $u \ge \ell(R)$, $\sum_{i=0}^\infty 2^{ri}|F_i \cap B(x, u)| \le C_1 u^d$, where $C_1 := 6^d C_0$;
-\item for every $j \ge 0$, $|G_j \cap R| \le 3^d C_0\,2^{-sj}|R|$.
+\begin{enumerate}
+\item\label{it:Fdensity} for every $x \in R$ and every radius $u \ge \ell(R)$, $\sum_{i=0}^\infty 2^{ri}|F_i \cap B(x, u)| \le C_1 u^d$, where $C_1 := 6^d C_0$;
+\item\label{it:Gdensity} for every $j \ge 0$, $|G_j \cap R| \le 3^d C_0\,2^{-sj}|R|$.
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
-We have $(f\one_{3S}/\alpha_0)^r \ge 2^{ri}$ on $F_i$ ($i \ge 0$) and $(h/\beta_0)^s \ge 2^{sj}$ on $G_j$ ($j \ge 1$). Integrating over $3S$ (as $S \in \cG_S$) and adding $|G_0| \le |S|$ yields the $X_i$ and $Y_j$ bounds. For $R \in \cG_S$, $|G_0 \cap R| \le |R| \le 3^d C_0 |R|$, and for $j \ge 1$ Chebyshev's inequality on $3R$ gives~(2). Finally, for $x \in R \in \cG_S$ and $\ell(R) \le u \le \ell(S)$, the unique dyadic ancestor $R' \in \D$ with $R \subseteq R' \subseteq S$ and $u \le \ell(R') < 2u$ lies in $\cG_S$ and obeys $B(x, u) \subseteq 3R'$, yielding~(1) via $|3R'| < 6^d u^d$; when $u > \ell(S)$, the global bound $3^d C_0 \ell(S)^d \le C_1 u^d$ closes~(1).
+We have $(f\one_{3S}/a_0)^r \ge 2^{ri}$ on $F_i$ ($i \ge 0$) and $(h/b_0)^s \ge 2^{sj}$ on $G_j$ ($j \ge 1$). Integrating over $3S$ (as $S \in \cG_S$) and adding $|G_0| \le |S|$ yields the $X_i$ and $Y_j$ bounds. For $R \in \cG_S$, $|G_0 \cap R| \le |R| \le 3^d C_0 |R|$, and for $j \ge 1$ Chebyshev's inequality on $3R$ gives~\ref{it:Gdensity}. Finally, for $x \in R \in \cG_S$ and $\ell(R) \le u \le \ell(S)$, the unique dyadic ancestor $R' \in \D$ with $R \subseteq R' \subseteq S$ and $u \le \ell(R') < 2u$ lies in $\cG_S$ and obeys $B(x, u) \subseteq 3R'$, yielding~\ref{it:Fdensity} via $|3R'| < 6^d u^d$; when $u > \ell(S)$, the global bound $3^d C_0 \ell(S)^d \le C_1 u^d$ closes~\ref{it:Fdensity}.
 \end{proof}
+
+Proposition~\ref{prop:recursion} below is the analogue of \cite[Proposition~2.2]{HuZhou2026} for Lacey's $(r, s)_m$-sparse form.
 
 \begin{proposition}[Two-stage single-lattice finite $(r, s)_m$-sparse recursion]\label{prop:recursion}
 Fix $1 < r, s < \infty$ with $\frac{1}{r} + \frac{1}{s} > 1$. Suppose there exists $C_{\mathrm{loc}} < \infty$ such that under the hypotheses of Lemma~\ref{lem:goodcube},
 \begin{equation}\label{eq:local-goal}
-\int_S T_S^{\cG_S}(f\one_{3S})(x)\,h(x)\,dx \le C_{\mathrm{loc}}\,|S|\,\alpha_0\,\beta_0.
+\int_S T_S^{\cG_S}(f\one_{3S})(x)\,h(x)\,dx \le C_{\mathrm{loc}}\,|S|\,a_0\,b_0.
 \end{equation}
 Then $\M \in \Sp_m(r, s)$ with constant $C := 8 C_{\mathrm{loc}} \frac{s}{s - 1} 5^{d/s} 3^{d(1 - 1/r)} 8^{d(1/r + 1/s)}(2 \cdot 8^d - 1)$.
 \end{proposition}
 
 \begin{proof}
-Set $I := \int_{\R^d} (\M f)(x)\,g(x)\,dx$; if $I = 0$ take $\fS = \emptyset$, so assume $I > 0$. By Section~\ref{sec:lattices}, pick $Q_0 \in \D$ with $K \subset Q_0$ and $\ell(Q_0) > \diam(K)$. Off $Z_f$ (Section~\ref{sec:prelim}), every $x \in K \setminus Z_f$ and $t > \ell(Q_0)$ satisfy $|x - y| \le \diam(K) < t$ on $K$, so $A_t f(x) = 0$. Hence $\alpha_{Q_0} := \avg{f}{3Q_0, r} > 0$. Enumerate $D = \{t_1, t_2, \dots\} := \Q \cap (0, \ell(Q_0)]$; on $E_+ := \{x \in K \setminus Z_f : \M f(x) > 0\}$, a.e.\ continuity in $t$ gives $\M f(x) = \sup_{n \ge 1} A_{t_n} f(x) > 0$, so $n(x) := \min\{n \ge 1 : A_{t_n} f(x) \ge \frac{1}{2}\M f(x)\}$ and $t(x) := t_{n(x)} \in (0, \ell(Q_0)]$ are measurable.
+Set $I := \int_{\R^d} (\M f)(x)\,g(x)\,dx$. If $I = 0$, we take $\fS = \emptyset$; so assume $I > 0$. By Section~\ref{sec:lattices}, we pick $Q_0 \in \D$ with $K \subset Q_0$ and $\ell(Q_0) > \diam(K)$. Large radii do not contribute: for $x \in K \setminus Z_f$ (Section~\ref{sec:prelim}) and $t > \ell(Q_0)$, every $y \in K$ satisfies $|x - y| \le \diam(K) < t$, so $A_t f(x) = 0$. Since $I > 0$, it follows that $a_{Q_0} := \avg{f}{3Q_0, r} > 0$.
 
-We first build the outer stopping tree $\cS_f$ on $f$ alone and extract the disjoint winning partition $\{F_Q\}$. For $Q \in \D$ with $f_Q := f\one_{3Q}$ and $\alpha_Q := \avg{f}{3Q, r} > 0$, let $\mathrm{ch}_f(Q)$ be the maximal proper subcubes $P \subsetneq Q$ ($P \in \D$) satisfying $|3P|^{-1}\int_{3P} (f_Q/\alpha_Q)^r > C_0$ (else $\mathrm{ch}_f(Q) := \emptyset$). By the weak-$(1, 1)$ bound for $\MHL$, $\sum_{P \in \mathrm{ch}_f(Q)} |P| \le \frac{5^d}{C_0}\int_{3Q}(f_Q/\alpha_Q)^r \le \frac{1}{4}|Q|$. Set $\cS_f^{(0)} := \{Q_0\}$, $\cS_f^{(n+1)} := \bigcup_{Q \in \cS_f^{(n)}} \mathrm{ch}_f(Q)$, and $\cS_f := \bigcup_{n=0}^\infty \cS_f^{(n)}$.
+Next we choose a near-optimal radius measurably. Enumerate $D = \{t_1, t_2, \dots\} := \Q \cap (0, \ell(Q_0)]$ and put $E_+ := \{x \in K \setminus Z_f : \M f(x) > 0\}$. For $x \in E_+$, continuity of $t \mapsto A_t f(x)$ gives $\M f(x) = \sup_{n \ge 1} A_{t_n} f(x) > 0$. Hence $n(x) := \min\{n \ge 1 : A_{t_n} f(x) \ge \frac{1}{2}\M f(x)\}$ and $t(x) := t_{n(x)} \in (0, \ell(Q_0)]$ are well defined and measurable on $E_+$.
+
+We first build the outer stopping tree $\cS_f$ on $f$ alone and extract the disjoint winning partition $\{F_Q\}$. For $Q \in \D$ with $f_Q := f\one_{3Q}$ and $a_Q := \avg{f}{3Q, r} > 0$, let $\mathrm{ch}_f(Q)$ be the maximal proper subcubes $P \subsetneq Q$ ($P \in \D$) satisfying $|3P|^{-1}\int_{3P} (f_Q/a_Q)^r > C_0$ (else $\mathrm{ch}_f(Q) := \emptyset$). By the weak-$(1, 1)$ bound for $\MHL$, $\sum_{P \in \mathrm{ch}_f(Q)} |P| \le \frac{5^d}{C_0}\int_{3Q}(f_Q/a_Q)^r \le \frac{1}{4}|Q|$. Set $\cS_f^{(0)} := \{Q_0\}$, $\cS_f^{(n+1)} := \bigcup_{Q \in \cS_f^{(n)}} \mathrm{ch}_f(Q)$, and $\cS_f := \bigcup_{n=0}^\infty \cS_f^{(n)}$.
 
 For each $x \in E_+$, the cubes in $\cS_f$ containing $x$ of side length at least $t(x) > 0$ form a finite chain containing $Q_0$ and hence admit a unique minimal cube $Q(x) \in \cS_f$. The sets $F_Q := \{x \in E_+ \cap Q : Q(x) = Q\}$ ($Q \in \cS_f$) are measurable, pairwise disjoint, and satisfy $F_Q \subseteq Q$. For $x \in F_Q$, the unique $R_x \subseteq Q$ containing $x$ with $\frac{1}{2}\ell(R_x) < t(x) \le \ell(R_x)$ lies in $\cG_Q^{(f)} := \{R \in \D : R \subseteq Q,\ R \not\subseteq P\text{ for all }P \in \mathrm{ch}_f(Q)\}$, and $t(x) \le \ell(Q)$ implies $x - t(x)\omega \in 3Q$ for all $\omega \in \mathbb{S}^{d-1}$. Hence $A_{t(x)} f(x) = A_{t(x)} f_Q(x) \le U_Q(x) := T_Q^{\cG_Q^{(f)}} f_Q(x)$, giving
 \begin{equation}\label{eq:outer-split}
 I = \int_{E_+} (\M f)(x)\,g(x)\,dx \le 2 \sum_{Q \in \cS_f} \int_Q U_Q(x)\,\bigl(g(x)\one_{F_Q}(x)\bigr)\,dx.
 \end{equation}
 
-We next run an inner stopping tree $\cS_h(Q)$ on a fixed $Q \in \cS_f$ ($\alpha_Q > 0$) and bounded measurable $h \ge 0$ with $\supp h \subseteq Q$ and $\tilde{\beta}_Q := \avg{h}{Q, s} > 0$. Root $\cS_h(Q)$ at $Q$: for $S \in \cS_h(Q)$ with $\beta_S := \avg{h}{3S, s} > 0$, let $\mathrm{ch}_h(S)$ be the maximal proper subcubes $P \subsetneq S$ with $|3P|^{-1}\int_{3P}(h\one_{3S}/\beta_S)^s > C_0$, so $\sum_{P \in \mathrm{ch}_h(S)} |P| \le \frac{1}{4}|S|$. Put $\cG_Q^{(f)}(S) := \{R \in \cG_Q^{(f)} : R \subseteq S\}$ and $\cG_S := \{R \in \cG_Q^{(f)}(S) : R \not\subseteq P\text{ for all }P \in \mathrm{ch}_h(S)\}$.
+We next run an inner stopping tree $\cS_h(Q)$ on a fixed $Q \in \cS_f$ ($a_Q > 0$) and bounded measurable $h \ge 0$ with $\supp h \subseteq Q$ and $\tilde{b}_Q := \avg{h}{Q, s} > 0$. Root $\cS_h(Q)$ at $Q$: for $S \in \cS_h(Q)$ with $b_S := \avg{h}{3S, s} > 0$, let $\mathrm{ch}_h(S)$ be the maximal proper subcubes $P \subsetneq S$ with $|3P|^{-1}\int_{3P}(h\one_{3S}/b_S)^s > C_0$, so $\sum_{P \in \mathrm{ch}_h(S)} |P| \le \frac{1}{4}|S|$. Put $\cG_Q^{(f)}(S) := \{R \in \cG_Q^{(f)} : R \subseteq S\}$ and $\cG_S := \{R \in \cG_Q^{(f)}(S) : R \not\subseteq P\text{ for all }P \in \mathrm{ch}_h(S)\}$.
 
-Any $R \in \cG_Q^{(f)}(S)$ containing $x \in S$ either lies in $\cG_S$ (where $t \le \ell(R) \le \ell(S)$ gives $A_t f_Q(x) = A_t(f\one_{3S})(x)$) or lies inside some $P \in \mathrm{ch}_h(S)$. Iterating $m \to \infty$ times (with remainder at most $2^{-m}|Q|\|f\|_{L^\infty}\|h\|_{L^\infty} \to 0$) yields
+Any $R \in \cG_Q^{(f)}(S)$ containing $x \in S$ either lies in $\cG_S$ (where $t \le \ell(R) \le \ell(S)$ gives $A_t f_Q(x) = A_t(f\one_{3S})(x)$) or lies inside some $P \in \mathrm{ch}_h(S)$. Iterating this dichotomy through $n$ generations of $\cS_h(Q)$ leaves a remainder of at most $2^{-n}|Q|\|f\|_{L^\infty}\|h\|_{L^\infty}$, and letting $n \to \infty$ yields
 \[
 \int_Q U_Q\,h\,dx \le \sum_{S \in \cS_h(Q)} \int_S T_S^{\cG_S}(f\one_{3S})\,h_S\,dx, \qquad h_S := h\one_S.
 \]
-Each active term ($S \in \cG_Q^{(f)}$ and $\int_S h > 0$) has $S \in \cG_S$, $\cG_S$ ancestor-closed inside $S$, and satisfies~\eqref{eq:good-bounds} for $(f\one_{3S}, h_S)$ with $\alpha_0 = \alpha_Q$ and $\beta_0 = \beta_S$.
+Each active term ($S \in \cG_Q^{(f)}$ and $\int_S h > 0$) has $S \in \cG_S$, $\cG_S$ ancestor-closed inside $S$, and satisfies~\eqref{eq:good-bounds} for $(f\one_{3S}, h_S)$ with $a_0 = a_Q$ and $b_0 = b_S$.
 
-To sum~\eqref{eq:local-goal} over active $S$, put $H := (h/\tilde{\beta}_Q)^s$ ($\supp H \subseteq Q$, $\int_Q H = |Q|$) and $E'_S := S \setminus \bigcup_{P \in \mathrm{ch}_h(S)} P \subseteq Q$ ($|E'_S| \ge \frac{3}{4}|S| \ge \frac{1}{2}|S|$, pairwise disjoint). For every $x \in E'_S$, we have
+To sum~\eqref{eq:local-goal} over active $S$, put $H := (h/\tilde{b}_Q)^s$ ($\supp H \subseteq Q$, $\int_Q H = |Q|$) and $E'_S := S \setminus \bigcup_{P \in \mathrm{ch}_h(S)} P \subseteq Q$ ($|E'_S| \ge \frac{3}{4}|S| \ge \frac{1}{2}|S|$, pairwise disjoint). For every $x \in E'_S$, we have
 \[
-\beta_S = \tilde{\beta}_Q\Bigl(\frac{1}{|3S|}\int_{3S} H(y)\,dy\Bigr)^{\frac{1}{s}} \le \tilde{\beta}_Q\,(\MHL H(x))^{\frac{1}{s}}.
+b_S = \tilde{b}_Q\Bigl(\frac{1}{|3S|}\int_{3S} H(y)\,dy\Bigr)^{\frac{1}{s}} \le \tilde{b}_Q\,(\MHL H(x))^{\frac{1}{s}}.
 \]
 Combining~\eqref{eq:local-goal}, $|S| \le 2|E'_S|$, and layer-cake integration of $|\{x \in Q : \MHL H(x) > t^s\}| \le \min(|Q|, 5^d|Q|/t^s)$ split at $t = 5^{d/s}$ collapses the inner tree:
 \begin{equation}\label{eq:inner-collapse}
 \begin{aligned}
 \int_Q U_Q(x)\,h(x)\,dx
-  &\le 2 C_{\mathrm{loc}}\,\alpha_Q\,\tilde{\beta}_Q\int_Q (\MHL H(x))^{\frac{1}{s}}\,dx \\
-  &\le 2\frac{s}{s - 1}5^{\frac{d}{s}} C_{\mathrm{loc}}\,|Q|\,\alpha_Q\,\avg{h}{Q, s}.
+  &\le 2 C_{\mathrm{loc}}\,a_Q\,\tilde{b}_Q\int_Q (\MHL H(x))^{\frac{1}{s}}\,dx \\
+  &\le 2\frac{s}{s - 1}5^{\frac{d}{s}} C_{\mathrm{loc}}\,|Q|\,a_Q\,\avg{h}{Q, s}.
 \end{aligned}
 \end{equation}
 Applying~\eqref{eq:inner-collapse} to $h = g\one_{F_Q}$ bounds each nonzero term of~\eqref{eq:outer-split}.
 
 Finally, we pass to a finite single-lattice sparse collection preserving disjointness of the winning sets. Since $\sum_{Q \in \cS_f} |Q| \le 2|Q_0|$, $\avg{f}{3Q, r} \le \|f\|_{L^\infty}$, and $\avg{g\one_{F_Q}}{Q, s} \le \|g\|_{L^\infty}$, choose a finite subset $\cS_{\mathrm{fin}} \subset \cS_f$ capturing at least half of the right-hand side of~\eqref{eq:outer-split}. For each $Q \in \cS_{\mathrm{fin}}$, set $E_Q := Q \setminus \bigcup_{P \in \mathrm{ch}_f(Q)} P$ ($|E_Q| \ge \frac{1}{2}|Q|$, pairwise disjoint) and select by Section~\ref{sec:lattices} an index $\omega(Q) \in \{0, 1, 2\}^d$ and $\widetilde{Q}(Q) \in \D^{(\omega(Q))}$ with $3Q \subseteq \widetilde{Q}(Q)$ and $|\widetilde{Q}(Q)| = 8^d|Q|$.
 
-For each $\omega \in \{0, 1, 2\}^d$ and $J \in \cF^{(\omega)} := \{\widetilde{Q}(Q) : Q \in \cS_{\mathrm{fin}},\, \omega(Q) = \omega\}$, the fiber $\mathcal{C}(\omega, J) := \{Q \in \cS_{\mathrm{fin}} : \omega(Q) = \omega,\, \widetilde{Q}(Q) = J\}$ has cardinality at most $8^d$, and the unions $\widetilde{F}_{\omega, J} := \bigcup_{Q \in \mathcal{C}(\omega, J)} F_Q \subseteq J$ are pairwise disjoint across $J \in \cF^{(\omega)}$. Since $\avg{f}{3Q, r} \le (\frac{8}{3})^{d/r}\avg{f}{J, r}$ and $\avg{g\one_{F_Q}}{Q, s} \le 8^{d/s}\avg{g\one_{\widetilde{F}_{\omega, J}}}{J, s}$, summing over $Q \in \mathcal{C}(\omega, J)$ cancels $8^{-d} = |Q|/|J|$.
+For each $\omega \in \{0, 1, 2\}^d$ and $J \in \cA^{(\omega)} := \{\widetilde{Q}(Q) : Q \in \cS_{\mathrm{fin}},\, \omega(Q) = \omega\}$, the fiber $\mathcal{C}(\omega, J) := \{Q \in \cS_{\mathrm{fin}} : \omega(Q) = \omega,\, \widetilde{Q}(Q) = J\}$ has cardinality at most $8^d$, and the unions $\widetilde{F}_{\omega, J} := \bigcup_{Q \in \mathcal{C}(\omega, J)} F_Q \subseteq J$ are pairwise disjoint across $J \in \cA^{(\omega)}$. Since $\avg{f}{3Q, r} \le (\frac{8}{3})^{d/r}\avg{f}{J, r}$ and $\avg{g\one_{F_Q}}{Q, s} \le 8^{d/s}\avg{g\one_{\widetilde{F}_{\omega, J}}}{J, s}$, summing over $Q \in \mathcal{C}(\omega, J)$ cancels $8^{-d} = |Q|/|J|$.
 
-Picking one representative $Q_*(J) \in \mathcal{C}(\omega, J)$ per $J \in \cF^{(\omega)}$ and using the disjointness of $\{E_{Q_*(J)}\}$ with $E_{Q_*(J)} \subset J$ and $|J| \le 2 \cdot 8^d |E_{Q_*(J)}|$ gives $\sum_{J \in \cF^{(\omega)},\, J \subseteq J_0} |J| \le 2 \cdot 8^d |J_0|$ for all $J_0 \in \cF^{(\omega)}$. Applying Carleson-to-sparse splitting (Section~\ref{sec:lattices}) partitions each $\cF^{(\omega)}$ into $M := 2 \cdot 8^d - 1$ sparse buckets $\{\cF_i^{(\omega)}\}_{i=1}^M$, and picking the maximizing pair $(\omega_*, i_*)$ over all $3^d M$ buckets yields $\fS := \cF_{i_*}^{(\omega_*)} \subset \D^{(\omega_*)}$ and pairwise disjoint sets $F_J := \widetilde{F}_{\omega_*, J} \subseteq J$ with constant $C$.
+Picking one representative $Q_*(J) \in \mathcal{C}(\omega, J)$ per $J \in \cA^{(\omega)}$ and using the disjointness of $\{E_{Q_*(J)}\}$ with $E_{Q_*(J)} \subset J$ and $|J| \le 2 \cdot 8^d |E_{Q_*(J)}|$ gives $\sum_{J \in \cA^{(\omega)},\, J \subseteq J_0} |J| \le 2 \cdot 8^d |J_0|$ for all $J_0 \in \cA^{(\omega)}$. Applying Carleson-to-sparse splitting (Section~\ref{sec:lattices}) partitions each $\cA^{(\omega)}$ into $M := 2 \cdot 8^d - 1$ sparse buckets $\{\cA_i^{(\omega)}\}_{i=1}^M$, and picking the maximizing pair $(\omega_*, i_*)$ over all $3^d M$ buckets yields $\fS := \cA_{i_*}^{(\omega_*)} \subset \D^{(\omega_*)}$ and pairwise disjoint sets $F_J := \widetilde{F}_{\omega_*, J} \subseteq J$ with constant $C$.
 \end{proof}
 
 \section{The Two-Sided Off-Diagonal Local Density Estimate}\label{sec:density}
 
 We adopt the Fourier conventions $\widehat{h}(\xi) := \int_{\R^d} h(x)e^{-ix\cdot\xi}\,dx$ and
 \[
-\mathcal{F}^{-1}[m](x) := (2\pi)^{-d}\int_{\R^d} m(\xi)e^{ix\cdot\xi}\,d\xi.
+\mathcal{F}^{-1}[\Psi](x) := (2\pi)^{-d}\int_{\R^d} \Psi(\xi)e^{ix\cdot\xi}\,d\xi.
 \]
 Fix a radial function $\Phi_0 \in C_c^\infty(\R^d)$ with $0 \le \Phi_0 \le 1$, $\Phi_0(\xi) = 1$ for $|\xi| \le \frac{5}{4}$, and $\supp\Phi_0 \subseteq \{|\xi| \le \frac{7}{4}\}$. Set $\psi(\xi) := \Phi_0(\xi/2) - \Phi_0(\xi)$, supported in $\{\frac{5}{4} \le |\xi| \le \frac{7}{2}\}$, and $\widetilde{\psi}(\xi) := \psi(2\xi) + \psi(\xi) + \psi(\xi/2)$, which equals $1$ on $\supp\psi$. Define $S_L h := \mathcal{F}^{-1}[\Phi_0(2^{-L}\cdot)\widehat{h}]$, $\cP_\ell h := \mathcal{F}^{-1}[\psi(2^{-\ell}\cdot)\widehat{h}]$, and $\widetilde{\cP}_\ell := \cP_{\ell-1} + \cP_\ell + \cP_{\ell+1}$, so $\cP_\ell = \cP_\ell\widetilde{\cP}_\ell$. By the Mikhlin--H\"ormander Littlewood--Paley theorem, for every $1 < p < \infty$,
 \begin{equation}\label{eq:LP}
 \Bigl\|\Bigl(\sum_{\ell \in \Z} |\cP_\ell h|^2\Bigr)^{1/2}\Bigr\|_{L^p(\R^d)} \lesssim_{d, p} \|h\|_{L^p(\R^d)}.
 \end{equation}
 
-Because $\ell^p \subsetneq \ell^q$ whenever $p < q$, one cannot bound the $\ell^p$ sum of cube-level $L^q(R)$ norms directly by a single global $L^q(\R^d)$ norm. To lift an off-diagonal single-scale $L^p \to L^q$ wave estimate across all good scales without losing $\varepsilon$, we localize the high-frequency input spatially to shifted cubes $R + 2^{-k}n$ \emph{inside} the frequency projection $\cP_{k+m'}$, preserving annulus support while gaining rapid Schwartz decay for $|n|_\infty \ge 3$, so that the good-cube $G$-density bound cancels the rescaling factor $2^{\pm kd(1/p - 1/q)}$ identically.
+Proposition~\ref{prop:density} below generalizes the local density estimate of Hu and Zhou \cite[Proposition~3.1]{HuZhou2026}, which assumes only $F$-density and uses diagonal $L^p$ bounds with $1 < p \le 2$. Because $\ell^p \subsetneq \ell^q$ whenever $p < q$, one cannot bound the $\ell^p$ sum of cube-level $L^q(R)$ norms directly by a single global $L^q(\R^d)$ norm. To lift an off-diagonal single-scale $L^p \to L^q$ wave estimate across all good scales without losing $\varepsilon$, we localize the high-frequency input spatially to shifted cubes $R + 2^{-k}n$ \emph{inside} the frequency projection $\cP_{k+m'}$, preserving annulus support while gaining rapid Schwartz decay for $|n|_\infty \ge 3$, so that the good-cube $G$-density bound cancels the rescaling factor $2^{\pm kd(1/p - 1/q)}$ identically.
 
 \begin{proposition}[Two-sided off-diagonal local density estimate]\label{prop:density}
 Let $2 \le p \le q < \infty$ and $\beta > 0$. Suppose there exists $A_{p, q, \beta} < \infty$ such that for every integer $m \ge 1$ and every $h \in L^p(\R^d)$,
@@ -305,9 +319,20 @@ M_k\one_F(x) \le M_k(S_{k+m_0}\one_F)(x) + \sum_{m' = m_0}^\infty M_k(\cP_{k+m'}
 
 We bound the low-pass piece pointwise using $F$-density. Fix $k \ge 0$, $R \in \D_k(Q_0) \cap \cG_{Q_0}$, $x \in G^{(k)} \cap R$, and $t \in (2^{-k-1}, 2^{-k}]$, and write $L_0 := k + m_0$ ($2^{L_0} = 2^k N_0$) and $\varphi_0 := \mathcal{F}^{-1}[\Phi_0] \in \mathcal{S}(\R^d)$. Then $(A_t S_{L_0}\one_F)(x) = \int_F K_{t, L_0}(x - y)\,dy$, where $K_{t, L_0}(z) := \int_{\mathbb{S}^{d-1}} 2^{L_0 d}\varphi_0(2^{L_0}(z - t\omega))\,d\sigma(\omega)$.
 
-Rescaling $z = 2^{-k}\tilde{z}$ and $t = 2^{-k}\tilde{t}$ ($\tilde{t} \in (\frac{1}{2}, 1]$) with $|\varphi_0(w)| \lesssim_d (1 + |w|)^{-2d}$, we distinguish two regimes. When $|\tilde{z}| \notin (\frac{1}{4}, 4]$, $|\tilde{z} - \tilde{t}\omega| \ge \frac{1}{5}(1 + |\tilde{z}|)$ gives $|K_{t, L_0}(z)| \lesssim_d 2^{kd} N_0(1 + |\tilde{z}|)^{-2d}$. When $\frac{1}{4} < |\tilde{z}| \le 4$, the angle $\theta \in [0, \pi]$ between $\omega$ and $\tilde{z}/|\tilde{z}|$ satisfies $|\tilde{z} - \tilde{t}\omega| \ge c_0\theta$ with $c_0 := (\sqrt{2}\pi)^{-1}$, so polar integration on $\mathbb{S}^{d-1}$ gives $|K_{t, L_0}(z)| \lesssim_d 2^{kd} N_0^d \int_0^\pi (1 + c_0 N_0\theta)^{-2d}\theta^{d-2}\,d\theta \lesssim_d 2^{kd} N_0$.
+We rescale $z = 2^{-k}\tilde{z}$ and $t = 2^{-k}\tilde{t}$ with $\tilde{t} \in (\frac{1}{2}, 1]$ and use $|\varphi_0(w)| \lesssim_d (1 + |w|)^{-2d}$. Away from the unit sphere, $|\tilde{z} - \tilde{t}\omega| \ge \frac{1}{5}(1 + |\tilde{z}|)$. Near it, the angle $\theta \in [0, \pi]$ between $\omega$ and $\tilde{z}/|\tilde{z}|$ satisfies $|\tilde{z} - \tilde{t}\omega| \ge c_0\theta$ with $c_0 := (\sqrt{2}\pi)^{-1}$, and we integrate in polar coordinates on $\mathbb{S}^{d-1}$. This gives the two regimes
+\[
+|K_{t, L_0}(z)| \lesssim_d
+\begin{cases}
+2^{kd} N_0(1 + |\tilde{z}|)^{-2d}, & |\tilde{z}| \notin (\frac{1}{4}, 4], \\[2pt]
+2^{kd} N_0^d \displaystyle\int_0^\pi (1 + c_0 N_0\theta)^{-2d}\theta^{d-2}\,d\theta \lesssim_d 2^{kd} N_0, & \frac{1}{4} < |\tilde{z}| \le 4.
+\end{cases}
+\]
 
-Consequently, $|K_{t, L_0}(z)| \lesssim_d 2^{kd} N_0(1 + 2^k|z|)^{-2d}$ uniformly in $t \in (2^{-k-1}, 2^{-k}]$. Summing $|F \cap B(x, 2^{\ell+1}2^{-k})| \le \delta_F(2^{\ell+1}2^{-k})^d$ over $\ell \ge 0$ gives $M_k(S_{k+m_0}\one_F)(x) \lesssim_d N_0\delta_F \lesssim_d N\delta_F$ on $G^{(k)}$, and hence
+Since $1 + |\tilde{z}| \le 5$ in the second regime, both cases combine into the uniform kernel bound
+\begin{equation}\label{eq:kernel}
+|K_{t, L_0}(z)| \lesssim_d 2^{kd} N_0(1 + 2^k|z|)^{-2d} \qquad \bigl(t \in (2^{-k-1}, 2^{-k}],\ z \in \R^d\bigr).
+\end{equation}
+We insert~\eqref{eq:kernel} and sum the $F$-density bounds $|F \cap B(x, 2^{\ell+1}2^{-k})| \le \delta_F\,(2^{\ell+1}2^{-k})^d$ over dyadic shells $\ell \ge 0$. This gives $M_k(S_{k+m_0}\one_F)(x) \lesssim_d N_0\delta_F \lesssim_d N\delta_F$ on $G^{(k)}$, and hence
 \begin{equation}\label{eq:low-pass}
 \sum_{k=0}^\infty \int_{G^{(k)}} M_k(S_{k+m_0}\one_F)(x)\,dx \lesssim_d N\,\delta_F \sum_{k=0}^\infty |G^{(k)}| \le N\,\delta_F\,|G|.
 \end{equation}
@@ -316,7 +341,9 @@ We now sum the high-pass terms via inner spatial shift splitting, $G$-density ca
 \begin{equation}\label{eq:rescaled-gen}
 2^{-kd(\frac{1}{p} - \frac{1}{q})}\|M_k(\cP_{k+m'} v)\|_{L^q(\R^d)} \le A_{p, q, \beta}\,2^{-m'\beta}\,\|v\|_{L^p(\R^d)}.
 \end{equation}
-Set $v_{k, m'} := \widetilde{\cP}_{k+m'}\one_F \in L^p(\R^d)$, so $\cP_{k+m'}\one_F = \cP_{k+m'} v_{k, m'}$. For each $R \in \D_k(Q_0)$ and $n \in \Z^d$, define $v_{k, m'}^{(R, n)} := \one_{R + 2^{-k}n} v_{k, m'}$. Since $\sum_{|n|_\infty \le L'} v_{k, m'}^{(R, n)} \to v_{k, m'}$ in $L^p(\R^d)$ as $L' \to \infty$, convolving with $\mathcal{F}^{-1}[\psi(2^{-(k+m')}\cdot)] \in \mathcal{S}(\R^d) \subset L^{p'}(\R^d)$ gives uniform convergence on $\R^d$ by H\"older's inequality, whence $M_k(\cP_{k+m'}\one_F)(x) \le \sum_{n \in \Z^d} M_k(\cP_{k+m'} v_{k, m'}^{(R, n)})(x)$ everywhere. For near shifts ($|n|_\infty \le 2$),~\eqref{eq:rescaled-gen} gives
+Set $v_{k, m'} := \widetilde{\cP}_{k+m'}\one_F \in L^p(\R^d)$, so that $\cP_{k+m'}\one_F = \cP_{k+m'} v_{k, m'}$. For each $R \in \D_k(Q_0)$ and $n \in \Z^d$, we localize $v_{k, m'}$ to the shifted cube $R + 2^{-k}n$ by setting $v_{k, m'}^{(R, n)} := \one_{R + 2^{-k}n} v_{k, m'}$.
+
+These pieces recombine pointwise. Indeed, $\sum_{|n|_\infty \le L'} v_{k, m'}^{(R, n)} \to v_{k, m'}$ in $L^p(\R^d)$ as $L' \to \infty$. The kernel $\mathcal{F}^{-1}[\psi(2^{-(k+m')}\cdot)]$ lies in $\mathcal{S}(\R^d) \subset L^{p'}(\R^d)$, so by H\"older's inequality this convergence becomes uniform on $\R^d$ after convolution. Therefore $M_k(\cP_{k+m'}\one_F)(x) \le \sum_{n \in \Z^d} M_k(\cP_{k+m'} v_{k, m'}^{(R, n)})(x)$ for every $x \in R$. For near shifts ($|n|_\infty \le 2$),~\eqref{eq:rescaled-gen} gives
 \[
 2^{-kd(\frac{1}{p} - \frac{1}{q})}\|M_k(\cP_{k+m'} v_{k, m'}^{(R, n)})\|_{L^q(R)} \le A_{p, q, \beta}\,2^{-m'\beta}\,\|v_{k, m'}\|_{L^p(R + 2^{-k}n)}.
 \]
@@ -333,7 +360,11 @@ For each $k \ge 0$ and $R \in \D_k(Q_0)$ with $|G^{(k)} \cap R| > 0$ (hence $R \
 \[
 \int_{G^{(k)} \cap R} M_k(\cP_{k+m'}\one_F)(x)\,dx \le \delta_G^{\frac{1}{p} - \frac{1}{q}}\Bigl[2^{-kd(\frac{1}{p} - \frac{1}{q})}\|M_k(\cP_{k+m'}\one_F)\|_{L^q(R)}\Bigr]|G^{(k)} \cap R|^{1 - \frac{1}{p}}.
 \]
-Summing over $(k, R)$ via H\"older $(p, p')$, inserting~\eqref{eq:cube-lp-lq}, and applying $\ell^2 \hookrightarrow \ell^p$ ($p \ge 2$) together with~\eqref{eq:LP} yields $\sum_{k=0}^\infty \int_{G^{(k)}} M_k(\cP_{k+m'}\one_F) \lesssim_{d, p, \beta, A_{p, q, \beta}} 2^{-m'\beta}\delta_G^{1/p - 1/q}|F|^{1/p}|G|^{1 - 1/p}$. Summing geometrically over $m' \ge m_0$ ($2^{m_0} > N$) and combining with~\eqref{eq:win-scale}, \eqref{eq:lp-split}, and~\eqref{eq:low-pass} proves~\eqref{eq:density-est}.
+We now sum over $(k, R)$. Applying H\"older's inequality with exponents $(p, p')$, inserting~\eqref{eq:cube-lp-lq}, and then using the embedding $\ell^2 \hookrightarrow \ell^p$ (valid since $p \ge 2$) together with~\eqref{eq:LP}, we obtain the high-pass bound
+\begin{equation}\label{eq:high-pass}
+\sum_{k=0}^\infty \int_{G^{(k)}} M_k(\cP_{k+m'}\one_F)(x)\,dx \lesssim_{d, p, \beta, A_{p, q, \beta}} 2^{-m'\beta}\,\delta_G^{\frac{1}{p} - \frac{1}{q}}\,|F|^{\frac{1}{p}}\,|G|^{1 - \frac{1}{p}}.
+\end{equation}
+Finally, we sum~\eqref{eq:high-pass} geometrically over $m' \ge m_0$, where $2^{m_0} > N$. Combining the result with~\eqref{eq:win-scale}, \eqref{eq:lp-split}, and~\eqref{eq:low-pass} proves~\eqref{eq:density-est}.
 \end{proof}
 
 \section{Single-Scale \texorpdfstring{$\varepsilon = 0$}{eps=0} Frequency-Localized Generators}\label{sec:generators}
@@ -380,18 +411,20 @@ Thus a spacetime estimate $\|e^{\pm it\sqrt{-\Delta}} g\|_{L^q(\R^d \times [1/2,
 
 In~(i), Plancherel gives $\rho = 0$ at $p = q = 2$, so $\beta = \frac{d - 2}{2}$. In~(ii), for $d \ge 3$ and $q_c = \frac{2(d+1)}{d-1}$, wave Strichartz \cite[Theorem~1]{Strichartz1977} (see also \cite[Corollary~1.3]{KeelTao1998}) gives $\rho = \frac{1}{2}$ at $p = 2$, yielding $\beta = \frac{d}{q_c} - \frac{1}{2} = \beta_c > 0$.
 
-In~(iii), for $d = 2$ and any $q \in (\frac{14}{3}, 5)$ with $\frac{1}{p} = 1 - \frac{3}{q}$ (in particular $(p_1, q_1) = (\frac{8}{3}, \frac{24}{5})$), S.~Lee \cite[eq.~(1.4)]{Lee2003} gives $\rho = \frac{1}{2} + \frac{1}{p} - \frac{3}{q}$, hence $\beta = \frac{2}{q} - \frac{1}{p} = \frac{5}{q} - 1 > 0$ (giving $\beta_1 = \frac{1}{24}$ at $\theta = 1$). Linearizing $M_0\cP_m$ over finite subsets $E' \subset (\frac{1}{2}, 1]$, interpolating between $\theta = 0$ from~(i) and $\theta = 1$ via Riesz--Thorin, and letting $E' \uparrow (\frac{1}{2}, 1] \cap \Q$ establishes~(iii) on $\mathcal{S}(\R^2)$.
+In~(iii), let $d = 2$ and take any $q \in (\frac{14}{3}, 5)$ with $\frac{1}{p} = 1 - \frac{3}{q}$; this range includes the pair $(p, q) = (\frac{8}{3}, \frac{24}{5})$. For such pairs, S.~Lee \cite[eq.~(1.4)]{Lee2003} gives $\rho = \frac{1}{2} + \frac{1}{p} - \frac{3}{q}$, hence $\beta = \frac{2}{q} - \frac{1}{p} = \frac{5}{q} - 1 > 0$. At $(\frac{8}{3}, \frac{24}{5})$ this is the exponent $\beta_1 = \frac{1}{24}$ of the case $\theta = 1$.
+
+To reach the intermediate exponents, we linearize $M_0\cP_m$ over finite subsets $E' \subset (\frac{1}{2}, 1]$ and interpolate via Riesz--Thorin between the Plancherel bound~(i) at $\theta = 0$ and Lee's bound at $\theta = 1$. Letting $E' \uparrow (\frac{1}{2}, 1] \cap \Q$ establishes~(iii) on $\mathcal{S}(\R^2)$.
 
 Finally, for general $h \in L^p(\R^d)$, approximating by $h_n \in \mathcal{S}(\R^d)$ gives $\|A_t\cP_m(h_n - h)\|_{L^\infty} \lesssim_{d, p, m} \|h_n - h\|_{L^p} \to 0$ uniformly in $(x, t)$, so Fatou's lemma extends~(i)--(iii) to $L^p(\R^d)$.
 \end{proof}
 
 \section{Proof of Theorem~\ref{thm:main}: Affine Collinearity and Cone Summation}\label{sec:main-proof}
 
-Let $d \ge 2$ and $(\frac{1}{r}, \frac{1}{s}) \in (P_1 P_4) \cup (P_4 P_3)$. By Proposition~\ref{prop:recursion}, it suffices to fix $S \in \D$, bounded measurable $f, h \ge 0$ with $\supp h \subseteq S$, $\alpha_0, \beta_0 > 0$, and $\cG_S$ obeying Lemma~\ref{lem:goodcube}, and show $\int_S T_S^{\cG_S}(f\one_{3S}) h \lesssim_{d, r, s} \alpha_0\beta_0|S|$.
+Let $d \ge 2$ and $(\frac{1}{r}, \frac{1}{s}) \in (P_1 P_4) \cup (P_4 P_3)$. By Proposition~\ref{prop:recursion}, it suffices to fix $S \in \D$, bounded measurable $f, h \ge 0$ with $\supp h \subseteq S$, $a_0, b_0 > 0$, and $\cG_S$ obeying Lemma~\ref{lem:goodcube}, and show $\int_S T_S^{\cG_S}(f\one_{3S}) h \lesssim_{d, r, s} a_0b_0|S|$.
 
-Write $f_S := f\one_{3S}$ and $T_S := T_S^{\cG_S}$, and split $f_S$ at height $\alpha_0$ without invoking global $L^r$ boundedness of $\M$. On $\{f_S \le \alpha_0\}$, $T_S(f_S\one_{\{f_S \le \alpha_0\}}) \le \alpha_0$ pointwise, so H\"older's inequality and~\eqref{eq:good-bounds} give $\int_S T_S(f_S\one_{\{f_S \le \alpha_0\}}) h \le \alpha_0|S|^{1 - 1/s}\|h\|_{L^s(3S)} \le (3^d C_0)^{1/s}\alpha_0\beta_0|S|$. On $\{f_S > \alpha_0\}$, boundedness of $f, h$ leaves only finitely many level sets $F_i, G_j$ of Lemma~\ref{lem:goodcube} nonempty (with $G_0 = \{x \in S : 0 < h(x) \le 2\beta_0\}$), so subadditivity yields
+Write $f_S := f\one_{3S}$ and $T_S := T_S^{\cG_S}$, and split $f_S$ at height $a_0$ without invoking global $L^r$ boundedness of $\M$. On $\{f_S \le a_0\}$, $T_S(f_S\one_{\{f_S \le a_0\}}) \le a_0$ pointwise, so H\"older's inequality and~\eqref{eq:good-bounds} give $\int_S T_S(f_S\one_{\{f_S \le a_0\}}) h \le a_0|S|^{1 - 1/s}\|h\|_{L^s(3S)} \le (3^d C_0)^{1/s}a_0b_0|S|$. On $\{f_S > a_0\}$, boundedness of $f, h$ leaves only finitely many level sets $F_i, G_j$ of Lemma~\ref{lem:goodcube} nonempty (with $G_0 = \{x \in S : 0 < h(x) \le 2b_0\}$), so subadditivity yields
 \[
-\int_S T_S(f_S\one_{\{f_S > \alpha_0\}})\,h\,dx \le 4\alpha_0\beta_0 \sum_{i=0}^\infty \sum_{j=0}^\infty 2^{i+j} \int_{G_j} T_S \one_{F_i}(x)\,dx.
+\int_S T_S(f_S\one_{\{f_S > a_0\}})\,h\,dx \le 4a_0b_0 \sum_{i=0}^\infty \sum_{j=0}^\infty 2^{i+j} \int_{G_j} T_S \one_{F_i}(x)\,dx.
 \]
 Setting $X_i := 2^{ri}|F_i|$ and $Y_j := 2^{sj}|G_j|$, Lemma~\ref{lem:goodcube} gives $\sum_{i \ge 0} X_i \le 3^d C_0|S|$ and $\sum_{j \ge 0} Y_j \le (1 + 3^d C_0)|S|$, reducing~\eqref{eq:local-goal} to proving
 \begin{equation}\label{eq:level-sum}
@@ -402,28 +435,28 @@ Now let $(p, q, \beta_*)$ be any generator satisfying $2 \le p \le q < \infty$, 
 \begin{equation}\label{eq:vertex-map}
 W = (w_1, w_2) = W(p, q, \beta_*) := \Bigl(\frac{\beta_* + \frac{1}{p}}{1 + \beta_*},\, \frac{q(1 + \beta_*) - 1}{q(1 + \beta_*)}\Bigr)
 \end{equation}
-together with the exponent slopes $\kappa_i(W) := 1 - r w_1$ and $\kappa_j(W) := 1 - s w_2$. Apply Proposition~\ref{prop:density} to $F = F_i$ and $G = G_j$ ($\delta_F = C_1 2^{-ri}$ and $\delta_G = 3^d C_0 2^{-sj}$ by Lemma~\ref{lem:goodcube}) at the optimizing scale $N := 2^{\alpha_i i + \alpha_j j} \ge 1$ ($i, j \ge 0$) obtained by equating the dyadic prefactors of the low-pass and high-pass terms in~\eqref{eq:density-est}, namely $N^{1 + \beta_*} = 2^{r(1 - 1/p)i + (s/q)j}$, which gives $\alpha_i := \frac{r(1 - 1/p)}{1 + \beta_*} > 0$ and $\alpha_j := \frac{s/q}{1 + \beta_*} > 0$. Substituting $|F_i| = 2^{-ri} X_i$, $|G_j| = 2^{-sj} Y_j$, and Young's inequality $X_i^{1/p} Y_j^{1 - 1/p} \le X_i + Y_j$ into~\eqref{eq:density-est} produces the master level-set bound
+together with the exponent slopes $\kappa_i(W) := 1 - r w_1$ and $\kappa_j(W) := 1 - s w_2$. Apply Proposition~\ref{prop:density} to $F = F_i$ and $G = G_j$ with $\delta_F = C_1 2^{-ri}$ and $\delta_G = 3^d C_0 2^{-sj}$ supplied by Lemma~\ref{lem:goodcube}\ref{it:Fdensity} and~\ref{it:Gdensity}, at the optimizing scale $N := 2^{\lambda_f i + \lambda_g j} \ge 1$ ($i, j \ge 0$) obtained by equating the dyadic prefactors of the low-pass and high-pass terms in~\eqref{eq:density-est}, namely $N^{1 + \beta_*} = 2^{r(1 - 1/p)i + (s/q)j}$, which gives $\lambda_f := \frac{r(1 - 1/p)}{1 + \beta_*} > 0$ and $\lambda_g := \frac{s/q}{1 + \beta_*} > 0$. Substituting $|F_i| = 2^{-ri} X_i$, $|G_j| = 2^{-sj} Y_j$, and Young's inequality $X_i^{1/p} Y_j^{1 - 1/p} \le X_i + Y_j$ into~\eqref{eq:density-est} produces the master level-set bound
 \begin{equation}\label{eq:master-level}
 2^{i+j}\int_{G_j} T_S^{\cG_S} \one_{F_i}(x)\,dx \lesssim_{d, p, \beta_*, A_{p, q, \beta_*}} 2^{\kappa_i(W)\,i + \kappa_j(W)\,j}\bigl(X_i + Y_j\bigr) \qquad (i, j \in \Z_{\ge 0}).
 \end{equation}
 Notice that $W = P_1 = (0, 1)$ satisfies~\eqref{eq:master-level} trivially with constant $1$, since $T_S^{\cG_S}\one_{F_i} \le 1$ implies $2^{i+j}\int_{G_j} T_S^{\cG_S}\one_{F_i} \le 2^{i + (1-s)j} Y_j$. Moreover, the vertex mapping~\eqref{eq:vertex-map} shows that $W = P_4$ satisfies~\eqref{eq:master-level} in every dimension $d \ge 2$ via Lemma~\ref{lem:generators}(ii) ($d \ge 3$) and Lemma~\ref{lem:generators}(iii) at $\theta = 1$ ($d = 2$).
 
-The geometric reason open boundary edges sum without logarithmic loss is that collinearity of $W_-$, $P(u)$, and $W_+$ along the boundary line makes the exponent forms $\kappa_i(W)i + \kappa_j(W)j$ vanish along the same critical ray $i = mj$ with opposite signs on the two sides of $u$.
+The geometric reason open boundary edges sum without logarithmic loss is that collinearity of $W_-$, $P(u)$, and $W_+$ along the boundary line makes the exponent forms $\kappa_i(W)i + \kappa_j(W)j$ vanish along the same critical ray $i = \mu j$ with opposite signs on the two sides of $u$.
 
 \begin{lemma}[Affine collinearity and cone summation]\label{lem:collinear}
-Let $a, b \in \R$ with $b > 0$, set $P(u) := (u, a - bu)$, let $(\frac{1}{r}, \frac{1}{s}) = P(u)$ with $r, s > 0$, and put $m := bs/r > 0$.
-\begin{enumerate}[label=\textup{(\arabic*)},ref=\textup{(\arabic*)}]
-\item For every point $W = P(w)$ on the line, $\kappa_i(P(w))\,i + \kappa_j(P(w))\,j = -r(w - u)(i - mj)$ for all $i, j \in \R$.
-\item Under the hypotheses of Lemma~\ref{lem:goodcube} (with $S \in \D$, $\cG_S$, $F_i$, $G_j$, and $X_i, Y_j$ satisfying $\sum_{i=0}^\infty X_i \le 3^d C_0|S|$ and $\sum_{j=0}^\infty Y_j \le (1 + 3^d C_0)|S|$), if two vertices $W_- = P(w_-)$ and $W_+ = P(w_+)$ with $w_- < u < w_+$ satisfy~\eqref{eq:master-level} with constants $C_-, C_+$, then setting $\gamma_* := r\min(u - w_-,\, w_+ - u) > 0$ yields
+Let $a, b \in \R$ with $b > 0$, set $P(u) := (u, a - bu)$, let $(\frac{1}{r}, \frac{1}{s}) = P(u)$ with $r, s > 0$, and put $\mu := bs/r > 0$.
+\begin{enumerate}
+\item\label{it:collinear-identity} For every point $W = P(w)$ on the line, $\kappa_i(P(w))\,i + \kappa_j(P(w))\,j = -r(w - u)(i - \mu j)$ for all $i, j \in \R$.
+\item\label{it:cone-sum} Under the hypotheses of Lemma~\ref{lem:goodcube} (with $S \in \D$, $\cG_S$, $F_i$, $G_j$, and $X_i, Y_j$ satisfying $\sum_{i=0}^\infty X_i \le 3^d C_0|S|$ and $\sum_{j=0}^\infty Y_j \le (1 + 3^d C_0)|S|$), if two vertices $W_- = P(w_-)$ and $W_+ = P(w_+)$ with $w_- < u < w_+$ satisfy~\eqref{eq:master-level} with constants $C_-, C_+$, then setting $\gamma_* := r\min(u - w_-,\, w_+ - u) > 0$ yields
 \[
-2^{i+j}\int_{G_j} T_S^{\cG_S}\one_{F_i}(x)\,dx \le \max(C_-, C_+)\,2^{-\gamma_*|i - mj|}\bigl(X_i + Y_j\bigr) \qquad ((i, j) \in \Z_{\ge 0}^2),
+2^{i+j}\int_{G_j} T_S^{\cG_S}\one_{F_i}(x)\,dx \le \max(C_-, C_+)\,2^{-\gamma_*|i - \mu j|}\bigl(X_i + Y_j\bigr) \qquad ((i, j) \in \Z_{\ge 0}^2),
 \]
 and summing over $(i, j) \in \Z_{\ge 0}^2$ establishes~\eqref{eq:level-sum}.
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
-Since $ru = 1$ and $s(a - bu) = 1$, we have $\kappa_i(P(w)) = 1 - rw = -r(w - u)$ and $\kappa_j(P(w)) = 1 - s(a - bw) = bs(w - u) = r(w - u)m$, proving~(1). For~(2), apply $W_-$ when $i \le mj$ and $W_+$ when $i \ge mj$, and sum using $\sup_{x_0 \in \R}\sum_{n \in \Z} 2^{-\delta|n - x_0|} \le \frac{2}{1 - 2^{-\delta}}$ for $\delta \in \{\gamma_* m, \gamma_*\}$ together with the global bounds on $\sum_i X_i$ and $\sum_j Y_j$.
+Since $ru = 1$ and $s(a - bu) = 1$, we have $\kappa_i(P(w)) = 1 - rw = -r(w - u)$ and $\kappa_j(P(w)) = 1 - s(a - bw) = bs(w - u) = r(w - u)\mu$, proving~\ref{it:collinear-identity}. For~\ref{it:cone-sum}, apply $W_-$ when $i \le \mu j$ and $W_+$ when $i \ge \mu j$, and sum using $\sup_{x_0 \in \R}\sum_{n \in \Z} 2^{-\delta|n - x_0|} \le \frac{2}{1 - 2^{-\delta}}$ for $\delta \in \{\gamma_* \mu, \gamma_*\}$ together with the global bounds on $\sum_i X_i$ and $\sum_j Y_j$.
 \end{proof}
 
 \begin{proof}[Completion of the proof of Theorem~\ref{thm:main}]
@@ -436,7 +469,7 @@ On $(P_4 P_3)$ for $d = 2$, the edge lies on $P(u) = (u, 2 - 3u)$ with $u = \fra
 
 \section*{Verification and Acknowledgments}
 
-The language models Gemini 4 Carbon and Gemini 4 Neon did the heavy lifting on both the proof and the prose; the author claims no mastery of the subject. This note is not formalized in Lean.
+The language models Gemini 4 Carbon, Gemini 4 Neon, and Claude Opus 5.5 did the heavy lifting on both the proof and the prose; the author claims no mastery of the subject. This note is not formalized in Lean.
 
 \begin{thebibliography}{9}
 
